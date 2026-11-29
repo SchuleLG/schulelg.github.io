@@ -12,16 +12,16 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Grund,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
 button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-text-fill-color:currentColor}
-.app{height:100vh;display:flex;flex-direction:column;padding:1.6vh 2.4vw}
-header{display:flex;align-items:center;justify-content:space-between;gap:2vw;flex-wrap:wrap}
-h1{font-size:clamp(28px,3.4vw,52px);font-weight:400;margin:0}
-.nums{display:flex;gap:12px;align-items:center;font-size:clamp(18px,1.8vw,26px)}
-.nums button{width:clamp(54px,5vw,76px);height:clamp(54px,5vw,76px);border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:clamp(28px,3vw,44px);padding:0}
+.app{height:900px;display:flex;flex-direction:column;padding:14.4px 38.4px}
+header{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+h1{font-size:clamp(28px,54.4px,52px);font-weight:400;margin:0}
+.nums{display:flex;gap:12px;align-items:center;font-size:clamp(18px,28.8px,26px)}
+.nums button{width:clamp(54px,80px,76px);height:clamp(54px,80px,76px);border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:clamp(28px,48px,44px);padding:0}
 .nums button.on{background:var(--ink);color:#fff;-webkit-text-fill-color:#fff}
-main{flex:1;display:flex;gap:3vw;min-height:0;margin-top:1.5vh}
-.left{flex:0 0 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+main{flex:1;display:flex;gap:48px;min-height:0;margin-top:13.5px}
+.left{flex:0 0 48%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .right{flex:1;display:flex;flex-direction:column;min-height:0}
-.right h2{font-size:clamp(22px,2.2vw,34px);font-weight:400;margin:0 0 1vh}
+.right h2{font-size:clamp(22px,35.2px,34px);font-weight:400;margin:0 0 9px}
 
 /* Box (groß und klein) */
 .box{position:relative;width:100%;aspect-ratio:2.05;background:var(--box);border:14px solid var(--box2);border-radius:20px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.08),0 10px 22px rgba(0,0,0,.15)}
@@ -32,21 +32,21 @@ main{flex:1;display:flex;gap:3vw;min-height:0;margin-top:1.5vh}
 .slot{aspect-ratio:1;border-radius:50%;border:2.5px dashed rgba(255,240,210,.8);position:relative}
 .slot.f{border:none;background:radial-gradient(circle at 35% 30%,#FFE2A8 0 18%,var(--wood) 45%,var(--wood2) 100%);box-shadow:0 2px 3px rgba(0,0,0,.28)}
 .slot.hl{box-shadow:0 0 0 3px #fff,0 0 10px 4px rgba(255,212,59,.95)}
-.bigwrap{width:min(46vw,calc((100vh - 330px) * 2.05));position:relative}
+.bigwrap{width:min(736px,calc((900px - 330px) * 2.05));position:relative}
 .labels,.cnt{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
-.labels{font-size:clamp(22px,2.4vw,34px);margin-top:6px}
+.labels{font-size:clamp(22px,38.4px,34px);margin-top:6px}
 .labels .l{color:var(--lila)}.labels .r{color:var(--rot)}
-.cnt{font-size:clamp(44px,5vw,80px);line-height:1.1}
+.cnt{font-size:clamp(44px,80px,80px);line-height:1.1}
 .cnt .l{color:var(--lila)}.cnt .r{color:var(--rot)}
 .btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.go{font-size:clamp(22px,2.4vw,34px);padding:.35em 1.1em;border-radius:2em;border:3px solid var(--ink);background:#fff}
+.go{font-size:clamp(22px,38.4px,34px);padding:.35em 1.1em;border-radius:2em;border:3px solid var(--ink);background:#fff}
 .go.main{background:var(--ink);color:#fff;-webkit-text-fill-color:#fff}
 .go:disabled{opacity:.3;cursor:default}
 .flyer{position:fixed;z-index:50;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE2A8 0 18%,var(--wood) 45%,var(--wood2) 100%);box-shadow:0 0 0 3px #fff,0 0 14px 5px rgba(255,212,59,.9);pointer-events:none}
 
 /* Sammlung */
 .list{flex:1;display:flex;flex-direction:column;gap:0;min-height:0;justify-content:flex-start}
-.rowm{display:flex;align-items:center;gap:1.2vw;animation:in .45s ease-out}
+.rowm{display:flex;align-items:center;gap:19.2px;animation:in .45s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 .rowm .box{border-width:5px;border-radius:8px;box-shadow:none;flex:0 0 auto}
 .rowm .box .wall{width:5px}.rowm .box .side{width:calc(50% - 2.5px)}
@@ -57,10 +57,38 @@ main{flex:1;display:flex;gap:3vw;min-height:0;margin-top:1.5vh}
 .rowm .d{font-size:calc(var(--nf) * .55);width:2em;line-height:1}
 .rowm .d.l{color:var(--lila);text-align:right}.rowm .d.r{color:var(--rot)}
 .rowm.last .box{outline:3px solid var(--gold);outline-offset:2px}
-.done{font-size:clamp(22px,2.4vw,34px);text-align:center;color:#3E9B4F;min-height:1.3em}
+.done{font-size:clamp(22px,38.4px,34px);text-align:center;color:#3E9B4F;min-height:1.3em}
 </style>
+<style id="fit-css">
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+#fit{position:fixed!important;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;box-sizing:border-box}
+</style>
+<script id="fit-js">
+(function(){
+  var W=1600,H=900,g=Element.prototype.getBoundingClientRect;
+  // Koordinaten innerhalb der Bühne in Bühnen-Pixeln liefern (unabhängig von der Skalierung)
+  Element.prototype.getBoundingClientRect=function(){
+    var r=g.call(this),f=document.getElementById('fit');
+    if(!f||this===f||!f.contains(this))return r;
+    var fr=g.call(f),s=fr.width/W||1;
+    return new DOMRect((r.left-fr.left)/s,(r.top-fr.top)/s,r.width/s,r.height/s);
+  };
+  function fit(){
+    var f=document.getElementById('fit');if(!f)return;
+    var vw=window.innerWidth,vh=window.innerHeight;
+    if(window.visualViewport){vw=visualViewport.width;vh=visualViewport.height;}
+    var s=Math.min(vw/W,vh/H);
+    f.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  document.addEventListener('DOMContentLoaded',fit);
+  window.__fit=fit;
+})();
+</script>
 </head>
 <body>
+<div id="fit">
 <div class="app">
   <header>
     <h1>Alle Möglichkeiten</h1>
@@ -150,5 +178,7 @@ document.getElementById('step').onclick=step;
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step();if(e.key==='ArrowLeft')document.getElementById('undo').click();});
 start();
 </script>
+</div>
+<script>window.__fit&&window.__fit();</script>
 </body>
 </html>

@@ -9,16 +9,16 @@
 :root{color-scheme:light;--bg:#FBF6EC;--ink:#2b2b2b;--wood:#E9A23B;--wood2:#B87318;--red:#E5533D;--blue:#3D7BE5;--line:#C9B99A;--box:#C98B4A;--box2:#8A5A2B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Grund,system-ui,sans-serif;overflow:hidden;user-select:none}
-.screen{position:absolute;inset:0 0 96px 0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2vh 3vw;text-align:center}
+.screen{position:absolute;inset:0 0 96px 0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px 48px;text-align:center}
 .screen.on{display:flex;animation:fade .4s}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-h2{font-size:clamp(30px,4vw,58px);margin:0 0 1.5vh;font-weight:400}
-p.say{font-size:clamp(20px,2.3vw,34px);line-height:1.4;margin:.5vh 0 1.5vh;max-width:1300px}
-.row{display:flex;gap:1.2vw;justify-content:center;align-items:center;flex-wrap:wrap}
-.btn{font-family:inherit;font-size:clamp(22px,2.3vw,34px);padding:.4em 1.2em;border-radius:2em;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+h2{font-size:clamp(30px,64px,58px);margin:0 0 13.5px;font-weight:400}
+p.say{font-size:clamp(20px,36.8px,34px);line-height:1.4;margin:4.5px 0 13.5px;max-width:1300px}
+.row{display:flex;gap:19.2px;justify-content:center;align-items:center;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:clamp(22px,36.8px,34px);padding:.4em 1.2em;border-radius:2em;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .btn.fill{background:var(--ink);color:#fff}
 .btn:disabled{opacity:.3;cursor:default}
-nav{position:fixed;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;background:#F1E8D6}
+nav{position:fixed;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:#F1E8D6}
 nav button{font-family:inherit;color:var(--ink);font-size:30px;width:150px;height:70px;border-radius:36px;border:3px solid var(--ink);background:#fff;cursor:pointer}
 nav button:disabled{opacity:.2}
 .dots{display:flex;gap:14px}
@@ -26,9 +26,9 @@ nav button:disabled{opacity:.2}
 .dots span.on{background:var(--ink)}
 
 /* Schüttelbox */
-.box{position:relative;width:min(40vw,640px);aspect-ratio:1.55;background:var(--box);border:clamp(8px,1vw,14px) solid var(--box2);border-radius:18px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.15)}
-.box .wall{position:absolute;left:50%;top:0;bottom:0;width:clamp(8px,1vw,14px);transform:translateX(-50%);background:var(--box2)}
-.box .side{position:absolute;bottom:-2.4em;font-size:clamp(18px,1.8vw,26px)}
+.box{position:relative;width:min(640px,640px);aspect-ratio:1.55;background:var(--box);border:clamp(8px,16px,14px) solid var(--box2);border-radius:18px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.15)}
+.box .wall{position:absolute;left:50%;top:0;bottom:0;width:clamp(8px,16px,14px);transform:translateX(-50%);background:var(--box2)}
+.box .side{position:absolute;bottom:-2.4em;font-size:clamp(18px,28.8px,26px)}
 .box .side.l{left:22%;color:var(--red)}.box .side.r{right:22%;color:var(--blue)}
 .box.shake{animation:shake .7s ease-in-out 2}
 @keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-18px,-6px) rotate(-4deg)}30%{transform:translate(16px,8px) rotate(3deg)}45%{transform:translate(-14px,4px) rotate(-3deg)}60%{transform:translate(12px,-8px) rotate(4deg)}80%{transform:translate(-6px,2px) rotate(-1deg)}}
@@ -36,10 +36,10 @@ nav button:disabled{opacity:.2}
 .bead::after{content:"";position:absolute;left:38%;top:38%;width:24%;height:24%;border-radius:50%;background:rgba(90,50,10,.55)}
 .bead.used{opacity:.18;cursor:default}
 .bead.lit{box-shadow:0 0 0 5px #fff,0 0 18px 6px rgba(255,200,80,.9)}
-.bead .n{position:absolute;inset:-70% 0 auto 0;text-align:center;font-size:clamp(18px,2vw,30px);color:var(--ink)}
+.bead .n{position:absolute;inset:-70% 0 auto 0;text-align:center;font-size:clamp(18px,32px,30px);color:var(--ink)}
 
 /* Zehnerfeld: zwei Fünferreihen */
-.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,.8vw,12px);padding:clamp(8px,1vw,14px);background:#fff;border:3px solid var(--ink);border-radius:14px;width:min(36vw,560px)}
+.tf{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,12.8px,12px);padding:clamp(8px,16px,14px);background:#fff;border:3px solid var(--ink);border-radius:14px;width:min(576px,560px)}
 .tf .slot{aspect-ratio:1;border-radius:50%;border:3px dashed var(--line);position:relative}
 .tf .slot:nth-child(5n){}
 .tf.split{column-gap:0}
@@ -51,14 +51,14 @@ nav button:disabled{opacity:.2}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 
 /* Zahlen */
-.nums{display:flex;gap:2vw;align-items:center;justify-content:center;margin:2vh 0 1vh}
-.num{-webkit-text-fill-color:var(--ink);width:clamp(70px,7vw,110px);height:clamp(70px,7vw,110px);border-radius:16px;border:4px solid;background:#fff;font-family:inherit;font-size:clamp(40px,4.4vw,70px);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.nums{display:flex;gap:32px;align-items:center;justify-content:center;margin:18px 0 9px}
+.num{-webkit-text-fill-color:var(--ink);width:clamp(70px,112px,110px);height:clamp(70px,112px,110px);border-radius:16px;border:4px solid;background:#fff;font-family:inherit;font-size:clamp(40px,70.4px,70px);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 .num.l{border-color:var(--red)}.num.r{border-color:var(--blue)}
 .num.ok{background:#E3F4DA}
 .num.bad{animation:wig .45s}
 @keyframes wig{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.numlab{font-size:clamp(16px,1.6vw,24px)}
-.msg{min-height:1.6em;font-size:clamp(20px,2.2vw,32px);margin:.6vh 0}
+.numlab{font-size:clamp(16px,25.6px,24px)}
+.msg{min-height:1.6em;font-size:clamp(20px,35.2px,32px);margin:5.4px 0}
 
 /* Ziffernblock */
 .pad{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:30}
@@ -68,35 +68,63 @@ nav button:disabled{opacity:.2}
 .pad button.x{grid-column:span 2;width:auto;font-size:30px}
 
 /* Layout Schüttel-Folie */
-.two{display:flex;gap:4vw;align-items:center;justify-content:center;width:100%}
+.two{display:flex;gap:64px;align-items:center;justify-content:center;width:100%}
 .col{display:flex;flex-direction:column;align-items:center}
 
 /* Sammlung */
-.coll{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vw;width:min(94vw,1500px)}
-.card{width:calc((min(94vw,1500px) - 5 * 1.6vw) / 6);display:flex;flex-direction:column;align-items:center;gap:.6vh;padding:.8vh .6vw;border-radius:14px;transition:.3s}
+.coll{display:flex;flex-wrap:wrap;justify-content:center;gap:25.6px;width:min(1504px,1500px)}
+.card{width:calc((min(1504px,1500px) - 5 * 25.6px) / 6);display:flex;flex-direction:column;align-items:center;gap:5.4px;padding:7.2px 9.6px;border-radius:14px;transition:.3s}
 .card .tf{width:100%;border-width:2px;padding:6px;gap:5px;border-radius:10px}
 .card .tf .slot{border-width:2px}
-.card .lbl{font-size:clamp(20px,2.2vw,34px);height:1.3em;display:flex;gap:.8em}
+.card .lbl{font-size:clamp(20px,35.2px,34px);height:1.3em;display:flex;gap:.8em}
 .card .lbl .a{color:var(--red)}.card .lbl .c{color:var(--blue)}
 .card.hl{background:#FFF0C2;box-shadow:0 0 0 4px #F5B800}
-.ov{position:fixed;inset:0 0 96px 0;background:var(--bg);text-align:center;padding:1.5vh 3vw;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:25}
+.ov{position:fixed;inset:0 0 96px 0;background:var(--bg);text-align:center;padding:13.5px 48px;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:25}
 .ov.on{display:flex}
-.ov h2{margin-bottom:.5vh;font-size:clamp(28px,3.4vw,50px)}
-.ov .say{font-size:clamp(18px,1.9vw,28px)}
-.ov .box{width:min(36vw,560px)}
+.ov h2{margin-bottom:4.5px;font-size:clamp(28px,54.4px,50px)}
+.ov .say{font-size:clamp(18px,30.4px,28px)}
+.ov .box{width:min(576px,560px)}
 .ov .row{flex-wrap:nowrap}
-.ov .btn,.ov .addbtn{font-size:clamp(18px,1.8vw,28px);padding:.35em .9em;white-space:nowrap}
-.ov .tf{width:min(30vw,460px)}
+.ov .btn,.ov .addbtn{font-size:clamp(18px,28.8px,28px);padding:.35em .9em;white-space:nowrap}
+.ov .tf{width:min(480px,460px)}
 .box .half{position:absolute;top:0;bottom:0;width:50%;cursor:pointer;z-index:1}
 .box .half.l{left:0}.box .half.r{right:0}
 #box2 .bead{cursor:default;z-index:2;pointer-events:none}
-.ov .nums{margin:1.5vh 0 .5vh}
-.ov .msg{margin:.3vh 0}
-.addbtn{font-family:inherit;font-size:clamp(22px,2.3vw,34px);padding:.35em 1em;border-radius:2em;border:4px solid;background:#fff;cursor:pointer;color:var(--ink)}
+.ov .nums{margin:13.5px 0 4.5px}
+.ov .msg{margin:2.7px 0}
+.addbtn{font-family:inherit;font-size:clamp(22px,36.8px,34px);padding:.35em 1em;border-radius:2em;border:4px solid;background:#fff;cursor:pointer;color:var(--ink)}
 .addbtn.l{border-color:var(--red)}.addbtn.r{border-color:var(--blue)}
 .dot{display:inline-block;width:.8em;height:.8em;border-radius:50%;vertical-align:-.08em;margin-right:.3em}
-.count{font-size:clamp(20px,2vw,30px);margin-top:1.5vh}
-</style></head><body>
+.count{font-size:clamp(20px,32px,30px);margin-top:13.5px}
+</style><style id="fit-css">
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+#fit{position:fixed!important;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;box-sizing:border-box}
+</style>
+<script id="fit-js">
+(function(){
+  var W=1600,H=900,g=Element.prototype.getBoundingClientRect;
+  // Koordinaten innerhalb der Bühne in Bühnen-Pixeln liefern (unabhängig von der Skalierung)
+  Element.prototype.getBoundingClientRect=function(){
+    var r=g.call(this),f=document.getElementById('fit');
+    if(!f||this===f||!f.contains(this))return r;
+    var fr=g.call(f),s=fr.width/W||1;
+    return new DOMRect((r.left-fr.left)/s,(r.top-fr.top)/s,r.width/s,r.height/s);
+  };
+  function fit(){
+    var f=document.getElementById('fit');if(!f)return;
+    var vw=window.innerWidth,vh=window.innerHeight;
+    if(window.visualViewport){vw=visualViewport.width;vh=visualViewport.height;}
+    var s=Math.min(vw/W,vh/H);
+    f.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  document.addEventListener('DOMContentLoaded',fit);
+  window.__fit=fit;
+})();
+</script>
+</head><body>
+<div id="fit">
 
 <!-- 1 Box kennenlernen -->
 <section class="screen on" id="s0">
@@ -106,7 +134,7 @@ nav button:disabled{opacity:.2}
     <div class="col"><div class="box" id="box0"><div class="wall"></div><span class="side l">links</span><span class="side r">rechts</span></div></div>
     <div class="col">
       <div class="tf" id="tf0"></div>
-      <div class="msg" id="msg0" style="margin-top:2vh"></div>
+      <div class="msg" id="msg0" style="margin-top:18px"></div>
       <div class="row"><button class="btn fill" id="count0">Zählen</button></div>
     </div>
   </div>
@@ -118,10 +146,10 @@ nav button:disabled{opacity:.2}
   <div class="two">
     <div class="col">
       <div class="box" id="box1"><div class="wall"></div><span class="side l">links</span><span class="side r">rechts</span></div>
-      <div class="row" style="margin-top:4.5vh"><button class="btn fill" id="shake">Schütteln!</button></div>
+      <div class="row" style="margin-top:40.5px"><button class="btn fill" id="shake">Schütteln!</button></div>
     </div>
     <div class="col">
-      <p class="say" style="margin:0 0 1.2vh;font-size:clamp(18px,1.9vw,28px)">Tippe die Perlen in der Box an.<br>Sie wandern in die Fünferreihen.</p>
+      <p class="say" style="margin:0 0 10.8px;font-size:clamp(18px,30.4px,28px)">Tippe die Perlen in der Box an.<br>Sie wandern in die Fünferreihen.</p>
       <div class="tf" id="tf1"></div>
       <div class="nums">
         <div class="col"><button class="num l" id="nl"></button><span class="numlab" style="color:var(--red)">links</span></div>
@@ -136,19 +164,19 @@ nav button:disabled{opacity:.2}
 <!-- 3 Sammlung -->
 <section class="screen" id="s2">
   <h2>Unsere Sammlung</h2>
-  <p class="say" style="margin-bottom:2vh">So sind die 10 Perlen schon gefallen. Welche fehlen noch?</p>
+  <p class="say" style="margin-bottom:18px">So sind die 10 Perlen schon gefallen. Welche fehlen noch?</p>
   <div class="coll" id="coll"></div>
   <div class="count" id="collCount"></div>
-  <div class="row" style="margin-top:1.5vh"><button class="btn fill" id="selfOpen">Selbst eintragen</button></div>
+  <div class="row" style="margin-top:13.5px"><button class="btn fill" id="selfOpen">Selbst eintragen</button></div>
 </section>
 
 <div class="ov" id="ov">
   <h2>Selbst eintragen</h2>
-  <p class="say" style="margin:0 0 3vh">Wie können die 10 Perlen noch fallen? Lege sie in die Box und schreibe die Zahlen dazu.</p>
+  <p class="say" style="margin:0 0 27px">Wie können die 10 Perlen noch fallen? Lege sie in die Box und schreibe die Zahlen dazu.</p>
   <div class="two">
     <div class="col">
       <div class="box" id="box2"><div class="wall"></div><div class="half l" id="h2l"></div><div class="half r" id="h2r"></div><span class="side l">links</span><span class="side r">rechts</span></div>
-      <div class="row" style="margin-top:6vh">
+      <div class="row" style="margin-top:54px">
         <button class="addbtn l" id="addL"><span class="dot" style="background:var(--red)"></span>Perle links</button>
         <button class="addbtn r" id="addR"><span class="dot" style="background:var(--blue)"></span>Perle rechts</button>
         <button class="btn" id="undo2">Zurück</button>
@@ -334,4 +362,6 @@ selfAdd.onclick=()=>{
 };
 go(0);
 </script>
+</div>
+<script>window.__fit&&window.__fit();</script>
 </body></html>
