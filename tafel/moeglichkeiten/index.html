@@ -32,7 +32,7 @@ main{flex:1;display:flex;gap:48px;min-height:0;margin-top:13.5px}
 .slot{box-sizing:border-box;width:16%;height:0;padding-bottom:16%;margin:2%;border-radius:50%;border:2.5px dashed rgba(255,240,210,.8);position:relative}
 .slot.f{border:none;background:radial-gradient(circle at 35% 30%,#FFE2A8 0 18%,var(--wood) 45%,var(--wood2) 100%);box-shadow:0 2px 3px rgba(0,0,0,.28)}
 .slot.hl{box-shadow:0 0 0 3px #fff,0 0 10px 4px rgba(255,212,59,.95)}
-.bigwrap{width:min(736px,calc((900px - 330px) * 2.05));position:relative}
+.bigwrap{width:min(640px,calc((900px - 400px) * 2.05));position:relative}
 .labels,.cnt{display:grid;grid-template-columns:1fr 1fr;justify-items:center}
 .labels{font-size:clamp(22px,38.4px,34px);margin-top:6px}
 .labels .l{color:var(--lila)}.labels .r{color:var(--rot)}
@@ -56,6 +56,12 @@ main{flex:1;display:flex;gap:48px;min-height:0;margin-top:13.5px}
 .rowm .n.l{color:var(--lila)}.rowm .n.r{color:var(--rot)}
 .rowm .d{font-size:calc(var(--nf) * .55);width:2em;line-height:1}
 .rowm .d.l{color:var(--lila);text-align:right}.rowm .d.r{color:var(--rot)}
+.list:not(.fm) .rowm .d{visibility:hidden}
+.list:not(.fm) .rowm .slot.hl{box-shadow:0 2px 3px rgba(0,0,0,.28)}
+.list.fm .rowm .d{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.go.fm{border-color:#C98A00;background:#FFF4D1}
+.go.fm.on{background:var(--gold)}
 .rowm.last .box{outline:3px solid var(--gold);outline-offset:2px}
 .done{font-size:clamp(22px,38.4px,34px);text-align:center;color:#3E9B4F;min-height:1.3em}
 </style>
@@ -110,6 +116,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
         <button class="go main" id="step">Eine Perle rüber</button>
         <button class="go" id="reset">Neu</button>
       </div>
+      <div class="btns"><button class="go fm" id="fm" disabled>Forschermittel</button></div>
       <div class="done" id="done"></div>
     </section>
     <section class="right">
@@ -134,7 +141,9 @@ function fill(slotsL,slotsR,l,r,hl){
 const bL=makeSlots(document.getElementById('bL')),bR=makeSlots(document.getElementById('bR'));
 function drawBig(){fill(bL,bR,N-R,R,false);document.getElementById('cL').textContent=N-R;document.getElementById('cR').textContent=R;
   document.getElementById('step').disabled=R>=N;document.getElementById('undo').disabled=R===0;
-  document.getElementById('done').textContent=R>=N?'Alle Möglichkeiten gefunden! Es sind '+(N+1)+'.':'';}
+  document.getElementById('done').textContent=R>=N?'Alle Möglichkeiten gefunden! Es sind '+(N+1)+'.':'';
+  const fm=document.getElementById('fm');fm.disabled=R<N;
+  if(R<N){fm.classList.remove('on');list.classList.remove('fm');}}
 function addRow(r){
   const row=document.createElement('div');row.className='rowm';
   const bx=document.createElement('div');bx.className='box';
@@ -175,6 +184,7 @@ async function step(){
   busy=false;
 }
 document.getElementById('step').onclick=step;
+document.getElementById('fm').onclick=function(){if(this.disabled)return;const on=!list.classList.contains('fm');list.classList.toggle('fm',on);this.classList.toggle('on',on);};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step();if(e.key==='ArrowLeft')document.getElementById('undo').click();});
 start();
 </script>
