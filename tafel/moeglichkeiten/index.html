@@ -56,10 +56,12 @@ main{flex:1;display:flex;gap:48px;min-height:0;margin-top:13.5px}
 .rowm .n.l{color:var(--lila)}.rowm .n.r{color:var(--rot)}
 .rowm .d{font-size:calc(var(--nf) * .55);width:2em;line-height:1}
 .rowm .d.l{color:var(--lila);text-align:right}.rowm .d.r{color:var(--rot)}
-.list:not(.fm) .rowm .d{visibility:hidden}
+.rowm .d{visibility:hidden}
 .list:not(.fm) .rowm .slot.hl{box-shadow:0 2px 3px rgba(0,0,0,.28)}
-.list.fm .rowm .d{animation:pop .5s}
-@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.list{position:relative}
+svg.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.arrows g{animation:pop .5s ease-out both}
+@keyframes pop{0%{opacity:0}100%{opacity:1}}
 .go.fm{border-color:#C98A00;background:#FFF4D1}
 .go.fm.on{background:var(--gold)}
 .rowm.last .box{outline:3px solid var(--gold);outline-offset:2px}
@@ -161,7 +163,7 @@ function drawBig(){fill(bL,bR,N-R,R,false);document.getElementById('cL').textCon
   document.getElementById('step').disabled=R>=N;document.getElementById('undo').disabled=R===0;
   document.getElementById('done').textContent=R>=N?'Alle Möglichkeiten gefunden! Es sind '+(N+1)+'.':'';
   const fm=document.getElementById('fm');fm.disabled=R<N;
-  if(R<N){fm.classList.remove('on');list.classList.remove('fm');}}
+  if(R<N){fm.classList.remove('on');list.classList.remove('fm');drawArrows();}}
 function addRow(r){
   const row=document.createElement('div');row.className='rowm';
   const bx=document.createElement('div');bx.className='box';
@@ -176,9 +178,39 @@ function addRow(r){
   list.querySelectorAll('.rowm.last').forEach(x=>x.classList.remove('last'));row.classList.add('last');
   list.appendChild(row);sizeRows();
 }
+const SVGNS='http://www.w3.org/2000/svg';
+function drawArrows(){
+  let sv=list.querySelector('svg.arrows');
+  if(!sv){sv=document.createElementNS(SVGNS,'svg');sv.setAttribute('class','arrows');
+    sv.innerHTML='<defs><marker id="ahL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8E44AD"/></marker><marker id="ahR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E03E2D"/></marker></defs>';
+    list.appendChild(sv);}
+  sv.querySelectorAll('g').forEach(g=>g.remove());
+  if(!list.classList.contains('fm'))return;
+  const lr=list.getBoundingClientRect(),rows=[...list.querySelectorAll('.rowm')];
+  const fs=parseFloat(getComputedStyle(list).getPropertyValue('--nf'))||40;
+  for(let i=1;i<rows.length;i++){
+    const g=document.createElementNS(SVGNS,'g');g.style.animationDelay=(i*0.12)+'s';
+    [['l','#8E44AD','ahL','−1'],['r','#E03E2D','ahR','+1']].forEach(([side,col,mk,txt])=>{
+      const a=rows[i-1].querySelector('.n.'+side).getBoundingClientRect(),b=rows[i].querySelector('.n.'+side).getBoundingClientRect();
+      const dir=side==='l'?-1:1;
+      const x=(side==='l'?a.left:a.right)-lr.left+dir*2;
+      const y1=a.top+a.height*0.72-lr.top,y2=b.top+b.height*0.3-lr.top,bulge=fs*0.6;
+      const p=document.createElementNS(SVGNS,'path');
+      p.setAttribute('d',`M${x} ${y1} C${x+dir*bulge} ${y1} ${x+dir*bulge} ${y2} ${x+dir*3} ${y2}`);
+      p.setAttribute('fill','none');p.setAttribute('stroke',col);p.setAttribute('stroke-width',Math.max(2,fs*0.07));p.setAttribute('marker-end',`url(#${mk})`);
+      const t=document.createElementNS(SVGNS,'text');
+      t.setAttribute('x',x+dir*(bulge*0.75+fs*0.12));t.setAttribute('y',(y1+y2)/2);
+      t.setAttribute('text-anchor',side==='l'?'end':'start');t.setAttribute('dominant-baseline','middle');
+      t.setAttribute('fill',col);t.setAttribute('font-size',fs*0.5);t.setAttribute('font-family','Grund, sans-serif');t.textContent=txt;
+      g.append(p,t);
+    });
+    sv.appendChild(g);
+  }
+}
 function sizeRows(){ // alle N+1 Zeilen sollen ohne Scrollen passen
   const H=list.clientHeight,rows=N+1,h=Math.min(H/rows,110);
   list.style.setProperty('--nf',Math.max(18,h*0.62)+'px');
+  requestAnimationFrame(drawArrows);
   list.querySelectorAll('.rowm').forEach(r=>{r.style.height=h+'px';r.querySelector('.box').style.height=(h*0.9)+'px';r.querySelector('.box').style.width=(h*0.9*2.05)+'px';});
 }
 addEventListener('resize',sizeRows);
@@ -202,7 +234,7 @@ async function step(){
   busy=false;
 }
 document.getElementById('step').onclick=step;
-document.getElementById('fm').onclick=function(){if(this.disabled)return;const on=!list.classList.contains('fm');list.classList.toggle('fm',on);this.classList.toggle('on',on);};
+document.getElementById('fm').onclick=function(){if(this.disabled)return;const on=!list.classList.contains('fm');list.classList.toggle('fm',on);this.classList.toggle('on',on);drawArrows();};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')step();if(e.key==='ArrowLeft')document.getElementById('undo').click();});
 start();
 {const g=document.querySelectorAll('#startBox .grid5');const a=makeSlots(g[0]),c=makeSlots(g[1]);fill(a,c,4,3,false);}
