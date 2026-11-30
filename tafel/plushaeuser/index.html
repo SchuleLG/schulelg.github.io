@@ -188,37 +188,47 @@ function msg(t,warn){const m=$('msg');m.textContent=(t||'').replace(/ ([+=]) /g,
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ---------- Zehnerfeld ----------
-// Kinder tippen auf den blauen oder roten Vorrat; das Plättchen erscheint im nächsten freien Feld.
-// Regel: erst alle blauen, danach die roten.
-const feld=$('feld');const cells=[];let placed=[];const flying=new Set();
+// Kinder tippen auf den blauen oder roten Vorrat; das Plättchen fliegt ins Zehnerfeld.
+// Im Feld liegen immer erst die blauen, danach die roten Plättchen:
+// kommt ein blaues dazu, rutscht es hinter die blauen und die roten rücken nach rechts.
+const feld=$('feld');const cells=[];let placed=[];let hist=[];
+const flying={size:0};
 for(let i=0;i<10;i++){const c=document.createElement('div');c.className='cell';feld.appendChild(c);cells.push(c);}
 function drawField(){
-  L=placed.filter(x=>x==='b').length;R=placed.length-L;
+  L=placed.filter(x=>x.c==='b').length;R=placed.length-L;
+  flying.size=placed.filter(x=>x.fly).length;
   cells.forEach((c,i)=>{
     c.innerHTML='';c.classList.toggle('off',i>=N);
-    if(i<placed.length){const p=document.createElement('div');p.className='pl '+placed[i];if(flying.has(i))p.style.visibility='hidden';c.appendChild(p);}
+    if(i<placed.length){const ch=placed[i];const p=document.createElement('div');p.className='pl '+ch.c;if(ch.fly)p.style.visibility='hidden';ch.el=p;c.appendChild(p);}
   });
   const full=placed.length===N;
   $('eq').innerHTML=full?'<span class="l">'+L+'</span> + <span class="r">'+R+'</span> = '+N:'<span class="q">? + ? = '+N+'</span>';
-  $('srcB').classList.toggle('dis',full||R>0);
+  $('srcB').classList.toggle('dis',full);
   $('srcR').classList.toggle('dis',full);
   updateButtons();
 }
 function addChip(c){
   if(placed.length>=N){msg('Das Zehnerfeld ist fertig. Es sind '+N+' Plättchen.',true);return;}
-  if(c==='b'&&R>0){msg('Erst blau, dann rot!',true);return;}
   const from=$(c==='b'?'srcB':'srcR').getBoundingClientRect();
-  placed.push(c);const idx=placed.length-1;flying.add(idx);drawField();
-  const tgt=cells[idx].querySelector('.pl');const to=tgt.getBoundingClientRect();
+  const idx=c==='b'?L:placed.length;
+  // alte Positionen der Plättchen merken, die gleich nach rechts rutschen
+  const moving=placed.slice(idx).filter(x=>x.el).map(x=>[x,x.el.getBoundingClientRect()]);
+  const chip={c,fly:true};placed.splice(idx,0,chip);hist.push(chip);drawField();
+  // rutschen lassen (FLIP)
+  moving.forEach(([x,old])=>{const nw=x.el.getBoundingClientRect();const el=x.el;
+    el.style.transition='none';el.style.transform='translate('+(old.left-nw.left)+'px,'+(old.top-nw.top)+'px)';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='transform .4s ease-in-out';el.style.transform='';}));});
+  const to=chip.el.getBoundingClientRect();
   const f=document.createElement('div');f.className='chipfly '+c;
   Object.assign(f.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});
   $('fit').appendChild(f);
   requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(f.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'})));
-  setTimeout(()=>{f.remove();flying.delete(idx);const t=cells[idx].querySelector('.pl');if(t)t.style.visibility='';
+  setTimeout(()=>{f.remove();chip.fly=false;flying.size=placed.filter(x=>x.fly).length;
+    if(chip.el&&placed.includes(chip))chip.el.style.visibility='';
     if(placed.length===N&&!flying.size)msg(L+' blaue und '+R+' rote Plättchen: '+L+' + '+R+' = '+N);else msg('');},420);
 }
-function undoChip(){if(flying.size||!placed.length)return;placed.pop();drawField();msg('');}
-function clearField(){flying.clear();placed=[];drawField();msg('');}
+function undoChip(){if(flying.size||!hist.length)return;const ch=hist.pop();placed=placed.filter(x=>x!==ch);drawField();msg('');}
+function clearField(){placed=[];hist=[];drawField();msg('');}
 $('srcB').onclick=()=>addChip('b');$('srcR').onclick=()=>addChip('r');
 // ---------- Haus ----------
 let H=60;
@@ -243,7 +253,7 @@ function floorEl(l,r,idx){
 // ---------- Modus: Entdecken ----------
 function initEntdecken(){
   floors=Array(F()).fill(null);ordered=false;tint=false;
-  buildHouse();placed=[];drawField();
+  buildHouse();placed=[];hist=[];drawField();
   msg('Lege '+N+' Plättchen: erst blaue, dann rote.');
 }
 function insert(){
@@ -258,7 +268,7 @@ function insert(){
   const n=floors.filter(x=>x!==null).length;
   if(n===F())msg('Das Haus ist voll! '+n+' Plusaufgaben wohnen im '+N+'er-Haus.');
   else msg(L+' + '+R+' ist eingezogen. Noch '+(F()-n)+' frei.');
-  placed=[];drawField();
+  placed=[];hist=[];drawField();
 }
 function doOrder(){
   ordered=true;floors=Array(F()).fill(null);
@@ -272,7 +282,7 @@ function toggleTint(){tint=!tint;$('hbody').querySelectorAll('.fl').forEach(appl
 
 // ---------- Modus: Rätselhaus ----------
 function initRaetsel(){
-  buildHouse();placed=[];drawField();
+  buildHouse();placed=[];hist=[];drawField();
   const ls=lefts();const pos=shuffled?shuffle([...Array(ls.length).keys()]):[...Array(ls.length).keys()];
   ls.forEach((l,i)=>{
     const el=floorEl(l,N-l,pos[i]);
@@ -287,7 +297,7 @@ function revealAll(){$('hbody').querySelectorAll('.hid').forEach(n=>{n.textConte
 
 // ---------- Modus: Fehlerhaus ----------
 function initFehler(){
-  buildHouse();placed=[];drawField();
+  buildHouse();placed=[];hist=[];drawField();
   const ls=lefts();const k=Math.min(errCount,ls.length);
   const wrong=shuffle([...ls.keys()]).slice(0,k);
   ls.forEach((l,i)=>{
