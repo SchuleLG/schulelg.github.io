@@ -101,6 +101,13 @@ main{flex:1;display:flex;gap:40px;min-height:0;margin-top:8px}
 .fl.drag{cursor:grab;touch-action:none}
 .fl.dragging{transition:none!important;z-index:20;transform:scale(1.04);box-shadow:0 8px 22px rgba(0,0,0,.3);background:#fffbe8;cursor:grabbing;animation:none}
 .sl.target{background:#FFF4D1}
+.fl.sel{background:#FFF4D1}
+.fl .n.hid.sel{border-color:#C98A00;color:#C98A00;background:#FFF4D1}
+.picker{position:absolute;z-index:60;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px;display:grid;grid-template-columns:repeat(6,72px);gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.picker button{height:72px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:44px;padding:0;line-height:1}
+.picker button.no{background:#eee;color:#aaa;-webkit-text-fill-color:#aaa;border-color:#ccc}
+.picker.shake{animation:wig .4s}
+.picker .x{grid-column:6;font-size:30px;background:#f3f3f3}
 .mini{transform:scale(.62);transform-origin:50% 50%;margin:-70px 0 -80px}
 </style>
 <style id="fit-css">
@@ -326,18 +333,48 @@ function toggleTint(){tint=!tint;$('hbody').querySelectorAll('.fl').forEach(appl
 
 // ---------- Modus: Rätselhaus ----------
 function initRaetsel(){
+  closePicker();
   buildHouse();placed=[];hist=[];drawField();
   const ls=lefts();const pos=shuffled?shuffle([...Array(ls.length).keys()]):[...Array(ls.length).keys()];
   ls.forEach((l,i)=>{
     const el=floorEl(l,N-l,pos[i]);
     const side=Math.random()<.5?'l':'r';const n=el.querySelector('.n.'+side);
     n.dataset.v=n.textContent;n.textContent='?';n.classList.add('hid');
-    el.onclick=()=>{if(!n.classList.contains('hid'))return;n.textContent=n.dataset.v;n.classList.remove('hid');n.classList.add('show');checkSolved();};
+    el.onclick=e=>{e.stopPropagation();if(!n.classList.contains('hid'))return;openPicker(el,n);};
   });
-  msg('Welche Zahl fehlt? Tippe auf das Fragezeichen.');
+  msg('Welche Zahl fehlt? Tippe auf ein Fragezeichen und wähle die Zahl.');
 }
+// Zahlenauswahl für das Rätselhaus
+let picker=null;
+function closePicker(){if(picker){picker.remove();picker=null;}$('hbody').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));}
+function openPicker(el,n){
+  closePicker();el.classList.add('sel');n.classList.add('sel');
+  const pk=document.createElement('div');pk.className='picker';picker=pk;
+  pk.onclick=e=>e.stopPropagation();pk.addEventListener('pointerdown',e=>e.stopPropagation());
+  const l=+el.dataset.l,r=+el.dataset.r,side=n.classList.contains('l')?'l':'r';
+  for(let v=0;v<=10;v++){
+    const b=document.createElement('button');b.textContent=v;
+    b.onclick=()=>{
+      if(v===+n.dataset.v){
+        n.textContent=v;n.classList.remove('hid','sel');n.classList.add('show');closePicker();
+        if($('hbody').querySelector('.hid'))msg('Richtig! '+l+' + '+r+' = '+N);else msg('Richtig! Alle Rätsel gelöst!');
+      }else{
+        b.classList.add('no');pk.classList.remove('shake');void pk.offsetWidth;pk.classList.add('shake');
+        const a=side==='l'?v:l,c=side==='l'?r:v;
+        msg(a+' + '+c+' = '+(a+c)+', nicht '+N+'. Probier es noch einmal!',true);
+      }
+    };
+    pk.appendChild(b);
+  }
+  const x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=closePicker;pk.appendChild(x);
+  $('fit').appendChild(pk);
+  const hr=$('house').getBoundingClientRect(),fr=el.getBoundingClientRect(),pr=pk.getBoundingClientRect();
+  const top=Math.max(20,Math.min(900-pr.height-20,fr.top+fr.height/2-pr.height/2));
+  pk.style.left=(hr.left-pr.width-24)+'px';pk.style.top=top+'px';
+}
+document.addEventListener('pointerdown',()=>closePicker());
 function checkSolved(){if(!$('hbody').querySelector('.hid'))msg('Alle Rätsel gelöst!');else msg('');}
-function revealAll(){$('hbody').querySelectorAll('.hid').forEach(n=>{n.textContent=n.dataset.v;n.classList.remove('hid');n.classList.add('show');});checkSolved();}
+function revealAll(){closePicker();$('hbody').querySelectorAll('.hid').forEach(n=>{n.textContent=n.dataset.v;n.classList.remove('hid');n.classList.add('show');});checkSolved();}
 
 // ---------- Modus: Fehlerhaus ----------
 function initFehler(){
@@ -404,7 +441,7 @@ const nums=$('nums');
 for(let n=2;n<=10;n++){const b=document.createElement('button');b.textContent=n;b.className='nb';b.onclick=()=>{N=n;initMode();};nums.appendChild(b);}
 $('nullBtn').onclick=()=>{WITH0=!WITH0;$('nullBtn').classList.toggle('on',WITH0);$('nullBtn').textContent=WITH0?'mit 0':'ohne 0';initMode();};
 function initMode(){
-  busy=false;
+  busy=false;closePicker();
   nums.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',+b.textContent===N));
   $('title').textContent={entdecken:'Plushaus entdecken',raetsel:'Rätselhaus',fehler:'Fehlerhaus'}[MODE];
   setupButtons();
