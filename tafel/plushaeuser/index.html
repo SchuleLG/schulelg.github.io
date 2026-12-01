@@ -98,6 +98,9 @@ main{flex:1;display:flex;gap:40px;min-height:0;margin-top:8px}
 .homebtn{width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;margin-right:14px;flex:0 0 auto}
 .homebtn svg{width:28px;height:28px}
 .mini .fl{animation:none}
+.fl.drag{cursor:grab;touch-action:none}
+.fl.dragging{transition:none!important;z-index:20;transform:scale(1.04);box-shadow:0 8px 22px rgba(0,0,0,.3);background:#fffbe8;cursor:grabbing;animation:none}
+.sl.target{background:#FFF4D1}
 .mini{transform:scale(.62);transform-origin:50% 50%;margin:-70px 0 -80px}
 </style>
 <style id="fit-css">
@@ -256,7 +259,7 @@ function floorEl(l,r,idx){
 function initEntdecken(){
   floors=Array(F()).fill(null);ordered=false;tint=false;
   buildHouse();placed=[];hist=[];drawField();
-  msg('Lege '+N+' Plättchen: erst blaue, dann rote.');
+  msg('Lege '+N+' Plättchen: erst blaue, dann rote. Die Aufgaben im Haus kannst du verschieben.');
 }
 function insert(){
   if(busy||flying.size)return;
@@ -266,11 +269,50 @@ function insert(){
   if(ex){ex.classList.remove('flash');void ex.offsetWidth;ex.classList.add('flash');msg(L+' + '+R+' wohnt schon im Haus!',true);return;}
   let idx=ordered?posOf(L):floors.indexOf(null);
   if(idx<0)return;
-  floors[idx]=L;const el=floorEl(L,R,idx);if(tint)applyTint(el);
+  floors[idx]=L;const el=floorEl(L,R,idx);if(tint)applyTint(el);makeDraggable(el);
   const n=floors.filter(x=>x!==null).length;
   if(n===F())msg('Das Haus ist voll! '+n+' Plusaufgaben wohnen im '+N+'er-Haus.');
   else msg(L+' + '+R+' ist eingezogen. Noch '+(F()-n)+' frei.');
   placed=[];hist=[];drawField();
+}
+// ---------- Selbst ordnen: Stockwerke ziehen ----------
+function stageY(e){const fr=$('fit').getBoundingClientRect();return (e.clientY-fr.top)/(fr.width/1600);}
+function makeDraggable(el){
+  el.classList.add('drag');
+  let from=-1,off=0,bodyTop=0,moved=false;
+  const slots=()=>[...$('hbody').querySelectorAll('.sl')];
+  el.addEventListener('pointerdown',e=>{
+    if(MODE!=='entdecken')return;
+    e.preventDefault();el.setPointerCapture(e.pointerId);
+    from=floors.indexOf(+el.dataset.l);bodyTop=$('hbody').getBoundingClientRect().top;
+    off=stageY(e)-bodyTop-from*H;moved=false;
+  });
+  el.addEventListener('pointermove',e=>{
+    if(from<0)return;
+    let y=stageY(e)-bodyTop-off;y=Math.max(0,Math.min((F()-1)*H,y));
+    if(!moved&&Math.abs(y-from*H)<6)return;
+    moved=true;el.classList.add('dragging');el.style.top=y+'px';
+    const t=Math.round(y/H);slots().forEach((sl,i)=>sl.classList.toggle('target',i===t));
+  });
+  const end=e=>{
+    if(from<0)return;
+    el.classList.remove('dragging');slots().forEach(sl=>sl.classList.remove('target'));
+    if(!moved){from=-1;return;}
+    const y=parseFloat(el.style.top);const t=Math.max(0,Math.min(F()-1,Math.round(y/H)));
+    const l=+el.dataset.l,other=floors[t];
+    if(t!==from){
+      floors[from]=other;floors[t]=l;
+      if(other!==null){const oel=$('hbody').querySelector('.fl[data-l="'+other+'"]');oel.style.animation='none';oel.style.top=(from*H)+'px';}
+      ordered=false;updateButtons();
+    }
+    el.style.top=(t*H)+'px';from=-1;checkOrder();
+  };
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function checkOrder(){
+  if(floors.some(x=>x===null)){msg('');return;}
+  const up=floors.every((x,i)=>i===0||x===floors[i-1]+1),down=floors.every((x,i)=>i===0||x===floors[i-1]-1);
+  msg(up||down?'Super geordnet! Was fällt euch auf?':'Noch nicht ganz geordnet.',!(up||down));
 }
 function doOrder(){
   ordered=true;floors=Array(F()).fill(null);
