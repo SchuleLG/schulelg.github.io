@@ -71,6 +71,11 @@ main{flex:1;display:flex;gap:30px;min-height:0}
 .fl .zus{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:14px;font-size:26px;color:#777;white-space:nowrap}
 .fl .zus b{font-weight:400;color:var(--ink);font-size:34px}
 .empty{height:76px;border-bottom:3px dashed #e3dccf}
+.fl{cursor:grab;touch-action:none;background:#fff}
+.fl.lift{transform:scale(1.04);box-shadow:0 8px 22px rgba(0,0,0,.3);background:#fffbe8;border-bottom:none}
+.hb>.target{background:#FFF4D1}
+.fl.flash{animation:flash 1.2s ease-out}
+@keyframes flash{0%,60%{background:#FFD43B}100%{background:#fff}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .msg{font-size:28px;color:#B4690E;min-height:1.3em}
 .tag{position:absolute;right:38px;bottom:12px;font-size:20px;color:#aaa}
@@ -104,7 +109,7 @@ function sel(){$('roomB').classList.toggle('sel',cur==='b');$('roomR').classList
 function reset(){chips=Array(N).fill('n');draw();drawHouse();nums.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.textContent===N));
   $('msg').textContent='Zähle alle auf dem Dach. Dann tippe sie in ein Zimmer.';}
 function draw(){
-  $('dz').textContent=N;$('dz2').textContent=N;
+  $('dz').textContent=N;$('dz2').textContent=N;$('dz').style.fontSize=N>9?'42px':'';$('dz2').style.fontSize=N>9?'36px':'';$('dz').style.top=N>9?'14px':'';
   const rc=$('rchips');rc.innerHTML='';rc.style.gridTemplateColumns='repeat('+Math.min(5,N)+',52px)';
   chips.forEach((c,i)=>{const d=document.createElement('div');d.className='chip '+(c==='n'?'n':'n ghost');d.onpointerdown=e=>startDrag(e,i,d);rc.appendChild(d);});
   ['b','r'].forEach(k=>{const cs=$('cs'+k.toUpperCase());cs.innerHTML='';
@@ -145,19 +150,38 @@ function startDrag(e,i,el){
     hl(null);g.remove();const z=zone(x,y);if(z)chips[i]=z;draw();};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
+// Plushaus rechts: Aufgaben ziehen in das oberste freie Stockwerk ein und werden von Hand per Ziehen geordnet
+let H=76;
 function drawHouse(){
-  const hb=$('hb');hb.innerHTML='';
-  for(let k=0;k<=N;k++){
-    const l=found.find(x=>x===N-k);
-    if(l===undefined){const e=document.createElement('div');e.className='empty';hb.appendChild(e);continue;}
-    const r=N-l,d=document.createElement('div');d.className='fl';
-    const dots=(n,c)=>'<div class="dots">'+('<i class="'+c+'"></i>').repeat(n)+'</div>';
-    d.innerHTML='<div class="s l">'+dots(l,'b')+'<span class="num">'+l+'</span></div><div class="s r">'+dots(r,'r')+'<span class="num">'+r+'</span></div><div class="plus"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v14M3 10h14" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg></div>';
+  if(found.length!==N+1)found=Array(N+1).fill(null);
+  const hb=$('hb');hb.innerHTML='';H=Math.min(76,Math.floor(640/(N+1)));
+  found.forEach((l,k)=>{
+    if(l===null){const e=document.createElement('div');e.className='empty';e.style.height=H+'px';hb.appendChild(e);return;}
+    const r=N-l,d=document.createElement('div');d.className='fl';d.style.height=H+'px';d.dataset.k=k;
+    const ds=H<70?10:13;
+    const dots=(n,c)=>'<div class="dots">'+('<i class="'+c+'" style="width:'+ds+'px;height:'+ds+'px"></i>').repeat(n)+'</div>';
+    d.innerHTML='<div class="s l">'+dots(l,'b')+'<span class="num" style="font-size:'+Math.round(H*0.52)+'px">'+l+'</span></div><div class="s r">'+dots(r,'r')+'<span class="num" style="font-size:'+Math.round(H*0.52)+'px">'+r+'</span></div><div class="plus"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v14M3 10h14" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg></div>';
+    d.onpointerdown=e=>dragFloor(e,k,d);
     hb.appendChild(d);
-  }
+  });
 }
-$('ins').onclick=()=>{const b=chips.filter(c=>c==='b').length;if(found.includes(b)){$('msg').textContent=b+' + '+(N-b)+' wohnt schon im Haus!';return;}found.push(b);drawHouse();chips=Array(N).fill('n');draw();$('msg').textContent='Eingezogen! Alle wieder aufs Dach.';};
+function dragFloor(e,from,el){
+  e.preventDefault();
+  const fr=$('fit').getBoundingClientRect(),s=fr.width/1600,hr=$('hb').getBoundingClientRect();
+  const top0=(hr.top-fr.top)/s+5,left0=(hr.left-fr.left)/s+5;
+  const g=el.cloneNode(true);g.classList.add('lift');Object.assign(g.style,{position:'absolute',left:left0+'px',width:(hr.width/s-10)+'px',top:(top0+from*H)+'px',zIndex:60,animation:'none'});
+  $('fit').appendChild(g);el.style.visibility='hidden';
+  const y0=(e.clientY-fr.top)/s,kids=[...$('hb').children];let to=from;
+  const mv=ev=>{const y=(ev.clientY-fr.top)/s;let t=top0+from*H+(y-y0);t=Math.max(top0,Math.min(top0+N*H,t));g.style.top=t+'px';
+    to=Math.round((t-top0)/H);kids.forEach((c,i)=>c.classList.toggle('target',i===to&&i!==from));};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    g.remove();[found[from],found[to]]=[found[to],found[from]];drawHouse();};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+}
+$('ins').onclick=()=>{const b=chips.filter(c=>c==='b').length;
+  if(found.includes(b)){const k=found.indexOf(b),el=$('hb').querySelector('.fl[data-k="'+k+'"]');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}return;}
+  const k=found.indexOf(null);if(k<0)return;found[k]=b;drawHouse();chips=Array(N).fill('n');draw();};
 $('neu').onclick=()=>{chips=Array(N).fill('n');draw();};
 reset();
-window.demo=(arr,f)=>{chips=arr;found=f;draw();drawHouse();};
+window.demo=(arr,f)=>{chips=arr;found=Array(N+1).fill(null);f.forEach((l,i)=>found[i]=l);draw();drawHouse();};
 </script></body></html>
