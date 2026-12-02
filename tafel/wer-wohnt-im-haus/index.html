@@ -83,7 +83,8 @@ main{flex:1;display:flex;gap:30px;min-height:0}
 .start{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;z-index:40}
 .start.off{display:none}
 .start h1{font-size:84px}
-.start .row{display:flex;gap:36px}
+.start .row{display:flex;gap:90px}
+.start .card{display:flex;flex-direction:column;align-items:center;gap:26px}
 .start .go{font-size:44px;padding:.4em 1.3em}
 .homebtn{width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;margin-right:14px;flex:0 0 auto}
 .homebtn svg{width:28px;height:28px}
@@ -107,7 +108,25 @@ main{flex:1;display:flex;gap:30px;min-height:0}
 <body><div id="fit"><div class="app" style="position:relative">
 <div class="start" id="start">
   <h1>Wer wohnt im Haus?</h1>
-  <div class="row"><button class="go main" data-mode="entdecken">Entdecken</button><button class="go" data-mode="raetsel">Rätselhaus</button><button class="go" data-mode="fehler">Fehlerhaus</button></div>
+  <div class="row"><div class="card"><button class="go main" data-mode="entdecken">Entdecken</button><svg viewBox="0 0 240 200" width="300" height="250" aria-hidden="true">
+<defs><radialGradient id="gn" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#E9E4D8"/><stop offset="1" stop-color="#B9B09C"/></radialGradient>
+<radialGradient id="gb" cx="35%" cy="30%"><stop offset="0" stop-color="#8DBDFF"/><stop offset=".5" stop-color="#2F7FE0"/><stop offset="1" stop-color="#1556A8"/></radialGradient>
+<radialGradient id="gr" cx="35%" cy="30%"><stop offset="0" stop-color="#FFA79C"/><stop offset=".5" stop-color="#E8473A"/><stop offset="1" stop-color="#A8251A"/></radialGradient></defs>
+<polygon points="10,90 120,10 230,90" fill="#5B7DB1"/>
+<circle cx="120" cy="42" r="17" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><text class="mini5" data-cx="120" data-cy="42" x="120" y="51" text-anchor="middle" font-family="Grund" font-size="26" fill="#2b2b2b">5</text>
+<circle cx="102" cy="76" r="9" fill="url(#gn)"/><circle cx="124" cy="76" r="9" fill="url(#gn)"/>
+<rect x="35" y="90" width="85" height="95" fill="#E6F0FD"/><rect x="120" y="90" width="85" height="95" fill="#FDE8E6"/>
+<rect x="35" y="90" width="170" height="95" fill="none" stroke="#2b2b2b" stroke-width="4"/><line x1="120" y1="90" x2="120" y2="185" stroke="#2b2b2b" stroke-width="4"/>
+<circle cx="60" cy="120" r="10" fill="url(#gb)"/><circle cx="84" cy="120" r="10" fill="url(#gb)"/><circle cx="146" cy="120" r="10" fill="url(#gr)"/>
+<path d="M150 64 C175 70 178 100 160 118" fill="none" stroke="#C98A00" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+<marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C98A00"/></marker>
+<text x="77" y="168" text-anchor="middle" font-family="Grund" font-size="30" fill="#1F6FD1">2</text><text x="162" y="168" text-anchor="middle" font-family="Grund" font-size="30" fill="#E03E2D">1</text>
+</svg></div><div class="card"><button class="go" data-mode="raetsel">Rätselhaus</button><svg viewBox="0 0 240 200" width="300" height="250" aria-hidden="true">
+<polygon points="20,80 120,10 220,80" fill="#5B7DB1"/>
+<circle cx="120" cy="50" r="17" fill="#fff" stroke="#2b2b2b" stroke-width="3"/><text class="mini5" data-cx="120" data-cy="50" x="120" y="59" text-anchor="middle" font-family="Grund" font-size="26" fill="#2b2b2b">5</text>
+<rect x="40" y="80" width="160" height="112" fill="#fff"/><line x1="120" y1="80" x2="120" y2="192" stroke="#2b2b2b" stroke-width="3"/>
+<text x="80" y="102" text-anchor="middle" font-family="Grund" font-size="22" fill="#1F6FD1">5</text><rect x="148" y="84" width="24" height="20" rx="5" fill="#fafafa" stroke="#bbb" stroke-dasharray="4 3" stroke-width="2"/><text x="160" y="101" text-anchor="middle" font-family="Grund" font-size="17" fill="#aaa">?</text><line x1="40" y1="108" x2="200" y2="108" stroke="#d9cfbf" stroke-width="2"/><circle cx="120" cy="94" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M116 94h8M120 90v8" stroke="#2b2b2b" stroke-width="2"/><rect x="68" y="112" width="24" height="20" rx="5" fill="#fafafa" stroke="#bbb" stroke-dasharray="4 3" stroke-width="2"/><text x="80" y="129" text-anchor="middle" font-family="Grund" font-size="17" fill="#aaa">?</text><text x="160" y="130" text-anchor="middle" font-family="Grund" font-size="22" fill="#E03E2D">1</text><line x1="40" y1="136" x2="200" y2="136" stroke="#d9cfbf" stroke-width="2"/><circle cx="120" cy="122" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M116 122h8M120 118v8" stroke="#2b2b2b" stroke-width="2"/><text x="80" y="158" text-anchor="middle" font-family="Grund" font-size="22" fill="#1F6FD1">3</text><rect x="148" y="140" width="24" height="20" rx="5" fill="#fafafa" stroke="#bbb" stroke-dasharray="4 3" stroke-width="2"/><text x="160" y="157" text-anchor="middle" font-family="Grund" font-size="17" fill="#aaa">?</text><line x1="40" y1="164" x2="200" y2="164" stroke="#d9cfbf" stroke-width="2"/><circle cx="120" cy="150" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M116 150h8M120 146v8" stroke="#2b2b2b" stroke-width="2"/><rect x="68" y="168" width="24" height="20" rx="5" fill="#fafafa" stroke="#bbb" stroke-dasharray="4 3" stroke-width="2"/><text x="80" y="185" text-anchor="middle" font-family="Grund" font-size="17" fill="#aaa">?</text><text x="160" y="186" text-anchor="middle" font-family="Grund" font-size="22" fill="#E03E2D">3</text><circle cx="120" cy="178" r="8" fill="#fff" stroke="#2b2b2b" stroke-width="2"/><path d="M116 178h8M120 174v8" stroke="#2b2b2b" stroke-width="2"/><rect x="40" y="80" width="160" height="112" fill="none" stroke="#2b2b2b" stroke-width="4"/>
+</svg></div></div>
 </div>
 <header><div class="hl"><button class="homebtn" id="homeBtn" aria-label="Startseite"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button><h1 id="title">Wer wohnt im Haus?</h1></div><div class="nums" id="nums"><span>Dach:</span></div></header>
 <main>
@@ -138,7 +157,10 @@ function dachZahl(el,n){
   el.dataset.n=t;
   el.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block"><text x="'+(50-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2)+'" y="'+y+'" text-anchor="start" font-family="Grund" font-size="'+fs+'" fill="#2b2b2b" style="font-kerning:none">'+t+'</text></svg>';
 }
-function dachZahlenNeu(){document.querySelectorAll('[data-n]').forEach(el=>dachZahl(el,el.dataset.n));}
+function miniZahlen(){document.querySelectorAll('text.mini5').forEach(t=>{_cv.font='26px Grund';const m=_cv.measureText('5');
+  t.setAttribute('text-anchor','start');t.setAttribute('x',+t.dataset.cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2);
+  t.setAttribute('y',+t.dataset.cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);});}
+function dachZahlenNeu(){miniZahlen();document.querySelectorAll('[data-n]').forEach(el=>dachZahl(el,el.dataset.n));}
 if(document.fonts){document.fonts.load('64px Grund').then(dachZahlenNeu);}
 
 const $=id=>document.getElementById(id)||{set textContent(v){}};
