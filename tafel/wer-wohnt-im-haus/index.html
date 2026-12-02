@@ -92,11 +92,12 @@ main{flex:1;display:flex;gap:30px;min-height:0}
     <div class="room r" id="roomR"><span class="lab">rot</span><div class="cs" id="csR"></div><div class="cnt" id="cR"></div></div>
    </div>
   </div>
-  <div class="btns"><button class="go" id="neu">Alle aufs Dach</button><button class="go main" id="ins" disabled>Ins Haus</button><button class="go" id="tausch">Tauschaufgaben</button></div>
+  <div class="btns"><button class="go" id="neu">Alle aufs Dach</button><button class="go main" id="ins" disabled>Ins Haus</button></div>
  </section>
  <section class="right">
   <div class="roof"><div class="tri"></div><div class="dz" id="dz2"></div></div>
   <div class="hb" id="hb"></div>
+  <button class="go" id="tausch" style="margin-top:16px">Tauschaufgaben</button>
  </section>
 </main>
 </div></div>
@@ -169,7 +170,7 @@ const TINTS=['#FFF1B8','#D7EEFF','#DDF3D5','#FFE0E8','#EADFFF','#FFE6C7'];
 $('tausch').onclick=()=>{tausch=!tausch;$('tausch').classList.toggle('on',tausch);drawHouse();};
 function drawHouse(){
   if(found.length!==N+1)found=Array(N+1).fill(null);
-  const hb=$('hb');hb.innerHTML='';H=Math.min(76,Math.floor(640/(N+1)));
+  const hb=$('hb');hb.innerHTML='';H=Math.min(76,Math.floor(560/(N+1)));
   found.forEach((l,k)=>{
     if(l===null){const e=document.createElement('div');e.className='empty';e.style.height=H+'px';hb.appendChild(e);return;}
     const r=N-l,d=document.createElement('div');d.className='fl';d.style.height=H+'px';d.dataset.k=k;
