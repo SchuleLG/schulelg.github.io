@@ -80,9 +80,36 @@ main{flex:1;display:flex;gap:30px;min-height:0}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .msg{font-size:28px;color:#B4690E;min-height:1.3em}
 .tag{position:absolute;right:38px;bottom:12px;font-size:20px;color:#aaa}
+.start{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;z-index:40}
+.start.off{display:none}
+.start h1{font-size:84px}
+.start .row{display:flex;gap:36px}
+.start .go{font-size:44px;padding:.4em 1.3em}
+.homebtn{width:56px;height:56px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;margin-right:14px;flex:0 0 auto}
+.homebtn svg{width:28px;height:28px}
+.hl{display:flex;align-items:center}
+.lbtns{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fl .q{display:inline-block;border:3px dashed #bbb;border-radius:12px;color:#aaa;background:#fafafa;min-width:1.3em;text-align:center;line-height:1.1}
+.fl.sel .q{border-color:#C98A00;color:#C98A00;background:#FFF4D1}
+.fl .num.show{animation:pop .45s ease-out}
+.fl.ok{box-shadow:inset 0 0 0 5px var(--gruen)}
+.fl .old{position:absolute;font-size:30px;color:#999;text-decoration:line-through;top:4px}
+.fl .old.l{left:14px}.fl .old.r{right:14px}
+.fl.wig{animation:wig .5s}
+@keyframes wig{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fl.tap{cursor:pointer}
+.picker{position:absolute;z-index:60;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:14px;display:grid;grid-template-columns:repeat(6,72px);gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.picker button{height:72px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-size:44px;padding:0;line-height:1}
+.picker button.no{background:#eee;color:#aaa;-webkit-text-fill-color:#aaa;border-color:#ccc}
+.picker.wig{animation:wig .4s}
+.picker .x{font-size:30px;background:#f3f3f3}
 </style></head>
-<body><div id="fit"><div class="app">
-<header><h1>Wer wohnt im Haus?</h1><div class="nums" id="nums"><span>Dach:</span></div></header>
+<body><div id="fit"><div class="app" style="position:relative">
+<div class="start" id="start">
+  <h1>Wer wohnt im Haus?</h1>
+  <div class="row"><button class="go main" data-mode="entdecken">Entdecken</button><button class="go" data-mode="raetsel">Rätselhaus</button><button class="go" data-mode="fehler">Fehlerhaus</button></div>
+</div>
+<header><div class="hl"><button class="homebtn" id="homeBtn" aria-label="Startseite"><svg viewBox="0 0 24 24" fill="none" stroke="#2b2b2b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button><h1 id="title">Wer wohnt im Haus?</h1></div><div class="nums" id="nums"><span>Dach:</span></div></header>
 <main>
  <section class="left">
   <div class="big" id="big">
@@ -92,7 +119,7 @@ main{flex:1;display:flex;gap:30px;min-height:0}
     <div class="room r" id="roomR"><span class="lab">rot</span><div class="cs" id="csR"></div><div class="cnt" id="cR"></div></div>
    </div>
   </div>
-  <div class="btns"><button class="go" id="neu">Alle aufs Dach</button><button class="go main" id="ins" disabled>Ins Haus</button></div>
+  <div class="lbtns" id="lbtns"></div>
  </section>
  <section class="right">
   <div class="roof"><div class="tri"></div><div class="dz" id="dz2"></div></div>
@@ -117,7 +144,7 @@ if(document.fonts){document.fonts.load('64px Grund').then(dachZahlenNeu);}
 const $=id=>document.getElementById(id)||{set textContent(v){}};
 let N=5,chips=[],cur='b',found=[];
 (function fit(){const f=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);$('fit').style.transform='translate(-50%,-50%) scale('+s+')';};addEventListener('resize',f);f();})();
-const nums=$('nums');for(let n=2;n<=10;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{N=n;found=[];reset();};nums.appendChild(b);}
+const nums=$('nums');for(let n=2;n<=10;n++){const b=document.createElement('button');b.textContent=n;b.onclick=()=>{N=n;found=[];initMode();};nums.appendChild(b);}
 
 function sel(){$('roomB').classList.toggle('sel',cur==='b');$('roomR').classList.toggle('sel',cur==='r');}
 function reset(){chips=Array(N).fill('n');draw();drawHouse();nums.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.textContent===N));
@@ -133,7 +160,7 @@ function draw(){
   if(false){const g=(v,cl)=>'<span class="gap '+cl+'">'+(done?v:'&nbsp;')+'</span>';
   const vb=done&&b===1?'ist':'sind',vr=done&&r===1?'ist':'sind';
   $('satz').innerHTML='Im Haus wohnen <b>'+N+'</b>.<br>'+g(b,'b')+' '+vb+' blau. '+g(r,'r')+' '+vr+' rot.<br>Zusammen sind es '+(done?'<span class="ok">'+N+'</span>':g('',''))+'.';}
-  $('ins').disabled=!done;
+  if($('ins'))$('ins').disabled=!done;
 }
 function move(i,to,el){
   const from=el.getBoundingClientRect();chips[i]=to;draw();
@@ -168,18 +195,33 @@ function startDrag(e,i,el){
 let H=76,tausch=false;
 const TINTS=['#FFF1B8','#D7EEFF','#DDF3D5','#FFE0E8','#EADFFF','#FFE6C7'];
 $('tausch').onclick=()=>{tausch=!tausch;$('tausch').classList.toggle('on',tausch);drawHouse();};
+function floorEl(l,r,k,o){
+  const d=document.createElement('div');d.className='fl';d.style.height=H+'px';d.dataset.k=k;
+  const ds=H<70?10:13,fs=Math.round(H*0.52);
+  const dots=(n,c)=>'<div class="dots">'+('<i class="'+c+'" style="width:'+ds+'px;height:'+ds+'px"></i>').repeat(n)+'</div>';
+  const side=(v,c,cls)=>{
+    if(o&&o.hide===cls)return '<div class="s '+cls+'"><span class="num q" style="font-size:'+fs+'px">?</span></div>';
+    return '<div class="s '+cls+'">'+dots(v,c)+'<span class="num'+(o&&o.justShown&&o.hideWas===cls?' show':'')+'" style="font-size:'+fs+'px">'+v+'</span></div>';};
+  d.innerHTML=side(l,'b','l')+side(r,'r','r')+'<div class="plus"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v14M3 10h14" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg></div>';
+  if(o&&o.done){d.classList.add('ok');const ol=document.createElement('span');ol.className='old '+o.oldSide;ol.textContent=o.old;d.appendChild(ol);}
+  if(tausch)d.style.background=TINTS[Math.min(l,r)%TINTS.length];
+  return d;
+}
 function drawHouse(){
-  if(found.length!==N+1)found=Array(N+1).fill(null);
   const hb=$('hb');hb.innerHTML='';H=Math.min(76,Math.floor(560/(N+1)));
-  found.forEach((l,k)=>{
-    if(l===null){const e=document.createElement('div');e.className='empty';e.style.height=H+'px';hb.appendChild(e);return;}
-    const r=N-l,d=document.createElement('div');d.className='fl';d.style.height=H+'px';d.dataset.k=k;
-    const ds=H<70?10:13;
-    const dots=(n,c)=>'<div class="dots">'+('<i class="'+c+'" style="width:'+ds+'px;height:'+ds+'px"></i>').repeat(n)+'</div>';
-    d.innerHTML='<div class="s l">'+dots(l,'b')+'<span class="num" style="font-size:'+Math.round(H*0.52)+'px">'+l+'</span></div><div class="s r">'+dots(r,'r')+'<span class="num" style="font-size:'+Math.round(H*0.52)+'px">'+r+'</span></div><div class="plus"><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 3v14M3 10h14" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></svg></div>';
-    if(tausch)d.style.background=TINTS[Math.min(l,r)%TINTS.length];
-    d.onpointerdown=e=>dragFloor(e,k,d);
-    hb.appendChild(d);
+  if(MODE==='entdecken'){
+    if(found.length!==N+1)found=Array(N+1).fill(null);
+    found.forEach((l,k)=>{
+      if(l===null){const e=document.createElement('div');e.className='empty';e.style.height=H+'px';hb.appendChild(e);return;}
+      const d=floorEl(l,N-l,k);d.onpointerdown=e=>dragFloor(e,k,d);hb.appendChild(d);});
+    return;
+  }
+  puzzle.forEach((o,k)=>{
+    const d=floorEl(o.l,o.r,k,o);
+    if(MODE==='raetsel'&&o.hide){d.classList.add('tap');d.onpointerdown=e=>e.stopPropagation();d.onclick=()=>{o.hideWas=o.hide;openPicker(d,o);};}
+    if(MODE==='fehler'&&!o.done){d.classList.add('tap');d.onclick=()=>{
+      if(o.wrong){fix(o);drawHouse();}else{d.classList.remove('wig');void d.offsetWidth;d.classList.add('wig');}};}
+    hb.appendChild(d);o.justShown=false;
   });
 }
 function dragFloor(e,from,el){
@@ -195,10 +237,56 @@ function dragFloor(e,from,el){
     g.remove();[found[from],found[to]]=[found[to],found[from]];drawHouse();};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
-$('ins').onclick=()=>{const b=chips.filter(c=>c==='b').length;
+// ---------- Modi ----------
+let MODE='entdecken',puzzle=[],shuffled=false,errCount=1;
+function btn(t,fn,cls,id){const b=document.createElement('button');b.className='go '+(cls||'');b.textContent=t;b.onclick=fn;if(id)b.id=id;return b;}
+function row(...bs){const d=document.createElement('div');d.className='btns';d.append(...bs);return d;}
+function setupButtons(){
+  const L=$('lbtns');L.innerHTML='';const dach=btn('Alle aufs Dach',()=>{chips=Array(N).fill('n');draw();});
+  if(MODE==='entdecken'){L.append(row(dach,btn('Ins Haus',insert,'main','ins')));}
+  else if(MODE==='raetsel'){L.append(row(dach,btn('Neues Rätsel',initMode,'main')),row(btn('Durcheinander',()=>{shuffled=!shuffled;initMode();},shuffled?'on':''),btn('Alle zeigen',()=>{closePicker();puzzle.forEach(x=>x&&(x.hide=null));drawHouse();})));}
+  else{L.append(row(dach,btn('Neues Haus',initMode,'main')),row(btn('1 Fehler',()=>{errCount=1;initMode();},errCount===1?'on':''),btn('2 Fehler',()=>{errCount=2;initMode();},errCount===2?'on':''),btn('Auflösen',()=>{puzzle.forEach(x=>{if(x&&x.wrong&&!x.done)fix(x);});drawHouse();})));}
+}
+function initMode(){
+  closePicker();nums.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.textContent===N));
+  $('title').textContent={entdecken:'Wer wohnt im Haus?',raetsel:'Rätselhaus',fehler:'Fehlerhaus'}[MODE];
+  setupButtons();chips=Array(N).fill('n');draw();
+  const ls=[];for(let l=N;l>=0;l--)ls.push(l);
+  if(MODE==='entdecken'){found=Array(N+1).fill(null);}
+  else if(MODE==='raetsel'){const order=shuffled?shuffle(ls.slice()):ls;puzzle=order.map(l=>({l,r:N-l,hide:Math.random()<.5?'l':'r'}));}
+  else{
+    const k=Math.min(errCount,ls.length),wrong=shuffle([...ls.keys()]).slice(0,k);
+    puzzle=ls.map((l,i)=>{const o={l,r:N-l,cl:l,cr:N-l,wrong:false,done:false};
+      if(wrong.includes(i)){o.wrong=true;const side=Math.random()<.5?'l':'r',v=o[side];
+        const opts=[v-1,v+1,v+2,v-2].filter(x=>x>=0&&x<=10);o[side]=opts[Math.floor(Math.random()*Math.min(2,opts.length))];}
+      return o;});
+  }
+  drawHouse();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function insert(){const b=chips.filter(c=>c==='b').length;if(chips.includes('n'))return;
   if(found.includes(b)){const k=found.indexOf(b),el=$('hb').querySelector('.fl[data-k="'+k+'"]');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}return;}
-  const k=found.indexOf(null);if(k<0)return;found[k]=b;drawHouse();chips=Array(N).fill('n');draw();};
-$('neu').onclick=()=>{chips=Array(N).fill('n');draw();};
-reset();
+  const k=found.indexOf(null);if(k<0)return;found[k]=b;drawHouse();chips=Array(N).fill('n');draw();}
+// Rätselhaus: Zahl auswählen
+let picker=null;
+function closePicker(){if(picker){picker.remove();picker=null;}document.querySelectorAll('.fl.sel').forEach(x=>x.classList.remove('sel'));}
+function openPicker(el,o){
+  closePicker();el.classList.add('sel');
+  const pk=document.createElement('div');pk.className='picker';picker=pk;pk.addEventListener('pointerdown',e=>e.stopPropagation());
+  for(let v=0;v<=10;v++){const b=btn(String(v),()=>{
+      if(v===o[o.hide]){o.hideWas=o.hide;o.hide=null;o.justShown=true;closePicker();drawHouse();}
+      else{b.classList.add('no');pk.classList.remove('wig');void pk.offsetWidth;pk.classList.add('wig');}});b.className='';pk.appendChild(b);}
+  const x=btn('✕',closePicker);x.className='x';pk.appendChild(x);
+  $('fit').appendChild(pk);
+  const fr=$('fit').getBoundingClientRect(),s=fr.width/1600,hr=$('hb').getBoundingClientRect(),er=el.getBoundingClientRect(),pr=pk.getBoundingClientRect();
+  const ph=pr.height/s,pw=pr.width/s,cy=(er.top-fr.top)/s+er.height/s/2;
+  pk.style.left=((hr.left-fr.left)/s-pw-24)+'px';pk.style.top=Math.max(20,Math.min(880-ph,cy-ph/2))+'px';
+}
+document.addEventListener('pointerdown',()=>closePicker());
+// Fehlerhaus
+function fix(o){o.oldSide=o.l!==o.cl?'l':'r';o.old=o[o.oldSide];o.l=o.cl;o.r=o.cr;o.done=true;}
+document.querySelectorAll('#start [data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;$('start').classList.add('off');initMode();});
+$('homeBtn').onclick=()=>{closePicker();$('start').classList.remove('off');};
+initMode();
 window.demo=(arr,f)=>{chips=arr;found=Array(N+1).fill(null);f.forEach((l,i)=>found[i]=l);draw();drawHouse();};
 </script></body></html>
