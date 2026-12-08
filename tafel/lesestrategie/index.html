@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../assets/biene.png">
+<title>Die 6-Schritt-Lesestrategie</title>
+<style>:root{--night:#34476E;--night2:#43588A;--orange:#F2A65A;--orange2:#E07A1F;--soft:#C9D3EA;--paper:#FBF6EC;--ink:#1F2A44;--blue:#5B9BE0;--green:#6BBF59;--grey:#9AA5C0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--night);color:#fff;font-family:"Andika","Nunito",ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none}
+.screen{position:absolute;inset:0 0 96px 0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:27px 80px;text-align:center;gap:19.8px}
+.screen.on{display:flex;animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+h1{font-size:clamp(44px,112px,104px);margin:0;color:var(--orange);line-height:1.05}
+h2{font-size:clamp(30px,67.2px,60px);margin:0;color:var(--orange)}
+p.say{font-size:clamp(22px,41.6px,40px);line-height:1.4;max-width:1400px;margin:0;color:#EEF2FB}
+.hint{font-size:clamp(16px,25.6px,24px);color:var(--soft);margin:0}
+nav{position:fixed;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(0,0,0,.18)}
+nav button{font-family:inherit;font-size:30px;width:150px;height:70px;border-radius:36px;border:3px solid var(--soft);background:transparent;color:#fff;cursor:pointer}
+nav button:disabled{opacity:.25}
+.dots{display:flex;gap:14px}
+.dots span{width:18px;height:18px;border-radius:50%;background:#6A7DA8;cursor:pointer}
+.dots span.on{background:var(--orange);box-shadow:0 0 12px var(--orange)}
+.btn{font-family:inherit;font-size:clamp(20px,35.2px,32px);padding:.45em 1.2em;border-radius:2em;border:3px solid var(--orange);background:transparent;color:var(--orange);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.fill{background:var(--orange);color:var(--ink)}
+.row{display:flex;gap:19.2px;justify-content:center;align-items:center;flex-wrap:wrap}
+.steps{display:flex;gap:32px;width:100%;max-width:1600px}
+.step{flex:1;background:var(--night2);border-radius:26px;padding:27px 24px;border-top:14px solid var(--blue);opacity:.12;transform:translateY(20px);transition:.5s;cursor:pointer}
+.step.on{opacity:1;transform:none}
+.step .num{font-size:clamp(56px,96px,96px);color:var(--orange);font-weight:700;line-height:1}
+.step h3{font-size:clamp(22px,36.8px,36px);margin:9px 0}
+.step p{font-size:clamp(18px,28.8px,28px);margin:0;color:var(--soft)}
+.checks{display:flex;flex-direction:column;gap:18px;width:100%;max-width:1300px}
+.check{display:flex;align-items:center;gap:24px;background:var(--night2);border-radius:20px;padding:18px 32px;font-size:clamp(24px,44.8px,44px);cursor:pointer;text-align:left;border-left:14px solid var(--blue);transition:.3s}
+.check i{width:1.3em;height:1.3em;border-radius:.3em;border:4px solid var(--soft);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink)}
+.check.on{border-left-color:var(--green)}
+.check.on i{background:var(--green);border-color:var(--green)}
+.check.on i::after{content:"✓";font-size:.8em;font-weight:700}
+ol.auftrag{text-align:left;font-size:clamp(26px,51.2px,50px);line-height:1.55;margin:0;padding-left:1.4em}
+ol.auftrag li{opacity:1}
+ol.auftrag li.on{opacity:1}
+#tOwn{width:4.2em;font-family:inherit;font-size:clamp(18px,32px,28px);padding:.35em .6em;border-radius:1.5em;border:3px solid var(--soft);text-align:center}
+.btn.tmin{padding:.3em .8em}
+.timer{font-size:clamp(28px,48px,46px);font-variant-numeric:tabular-nums;color:var(--orange)}
+.tbox{display:flex;align-items:center;gap:40px}
+.sand{width:clamp(70px,104px,120px);height:auto}
+.tctl{display:flex;flex-direction:column;align-items:center;gap:9px}
+.sbtn{font-family:inherit;font-size:clamp(14px,20.8px,20px);padding:.3em .9em;border-radius:2em;border:2px solid var(--orange);background:transparent;color:var(--orange);cursor:pointer}
+.sbtn.fill{background:var(--orange);color:var(--ink)}
+.auftragrow{display:flex;align-items:center;gap:48px}
+.abthumb{background:none;border:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5.4px;font-family:inherit;color:var(--soft);font-size:clamp(14px,22.4px,20px)}
+.abthumb img{height:clamp(140px,216px,260px);width:auto;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,.35);transform:rotate(2deg);transition:.25s}
+.abthumb:hover img{transform:rotate(0) scale(1.04)}
+.abover{position:fixed;inset:0;background:rgba(20,28,48,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:50}
+.abover.on{display:flex;animation:fade .3s}
+.abover img{max-height:756px;max-width:1472px;background:#fff;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.abbar{display:flex;gap:16px}
+.abbar a{text-decoration:none}
+.teacher{position:fixed;top:12px;right:18px;font-size:15px;color:#7D8AB0}
+@font-face{font-family:"Andika";src:url("../../assets/fonts/Andika-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Andika";src:url("../../assets/fonts/Andika-Bold.ttf") format("truetype");font-weight:700}
+.screen.top{justify-content:flex-start;padding-top:22px;gap:14px}
+.gep{width:300px;height:auto}
+.shead{display:flex;align-items:center;gap:26px;align-self:stretch;justify-content:center}
+.badge{white-space:nowrap;flex:none;display:flex;align-items:center;gap:12px;background:var(--orange);color:var(--ink);border-radius:2em;padding:6px 22px 6px 14px;font-size:30px;font-weight:700}
+.badge svg{width:54px;height:40px;color:var(--ink)}
+.shead h2{font-size:48px;white-space:nowrap}
+.lf{list-style:none;margin:0;padding:0;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:1450px}
+.lf li{background:var(--night2);border-radius:1em;padding:.2em .8em;font-size:21px;color:var(--soft)}
+.lf li::before{content:"✔ ";color:var(--orange)}
+/* Uebersicht */
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;width:100%;max-width:1450px}
+.ov .step{display:flex;align-items:center;gap:20px;text-align:left;padding:20px 26px;border-top:none;border-left:14px solid var(--blue)}
+.ov .step .num{font-size:72px}
+.ov .step svg{width:70px;height:52px;color:#fff;flex:none}
+.ov .step h3{font-size:34px;margin:0}
+/* Textblatt */
+.blatt{background:#FFFDF8;color:var(--ink);border-radius:18px;padding:22px 30px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.blatt h3{margin:0 0 6px;font-size:36px;color:#B3541E}
+.blatt h4{margin:0 0 4px;font-size:25px}
+.ganz{width:1460px;display:grid;grid-template-columns:1fr 1fr 300px;gap:8px 30px;font-size:18px;line-height:1.4;padding:16px 28px}
+.ganz h3{grid-column:1/4}
+.ganz .gep{grid-column:3;grid-row:2/4;width:290px;align-self:center}
+.ganz p{margin:0}
+.blur .fz{filter:blur(6px);transition:filter .6s}
+.ganz b{font-weight:700}
+/* Abschnitte */
+.tabs{display:flex;gap:12px}
+.tabs button{font-family:inherit;font-size:24px;padding:.25em .9em;border-radius:2em;border:3px solid var(--soft);background:transparent;color:#fff;cursor:pointer}
+.tabs button.on{background:var(--soft);color:var(--ink);font-weight:700}
+.tabs button.ok{border-color:var(--green)}
+.lesen{display:flex;gap:28px;align-items:stretch;width:1480px}
+.lesen .blatt{flex:1;font-size:33px;line-height:1.5}
+.rand{width:420px;flex:none;border:4px dashed var(--soft);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;font-size:22px;color:var(--soft)}
+.rand .wq{background:#fff;color:var(--ink);font-size:32px;font-weight:700;border-radius:14px;padding:.4em .6em;line-height:1.25}
+.rand.good{border-color:var(--green);border-style:solid}
+.pool{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:1480px}
+.pool button{font-family:inherit;font-size:27px;padding:.3em .9em;border-radius:1em;border:3px solid var(--orange);background:transparent;color:#fff;cursor:pointer}
+.pool button.used{opacity:.3;pointer-events:none}
+.pool button.wrong{animation:shake .45s;border-color:#E06A6A}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.wwords{font-size:24px;color:var(--soft)}
+.wwords b{color:var(--orange);margin:0 .25em}
+.fb{font-size:28px;min-height:1.3em;color:#FFE2C2;margin:0}
+/* Markieren */
+.w{cursor:pointer;border-radius:.15em;padding:0 .05em;transition:background .2s}
+.w.m{background:#F6E05E}
+.w.sol{outline:3px dashed #E07A1F;outline-offset:1px}
+.cnt{font-size:28px;color:var(--soft)}
+.cnt b{color:var(--orange)}
+/* Fragen sammeln */
+.own{display:flex;gap:16px;width:100%;max-width:1200px}
+.own input{flex:1;font-family:inherit;font-size:34px;padding:.35em .8em;border-radius:1.5em;border:3px solid var(--soft);background:#fff;color:var(--ink)}
+.qlist{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:1450px;min-height:80px}
+.qc{background:#fff;color:var(--ink);font-size:30px;border-radius:1em;padding:.3em .5em .3em .9em;display:flex;align-items:center;gap:.4em}
+.qc button{font-family:inherit;border:none;background:#E6EAF4;color:var(--ink);border-radius:50%;width:1.3em;height:1.3em;font-size:.8em;cursor:pointer}
+/* Mindmap */
+#mm{flex:none;width:1370px;height:563px;background:#FFFDF8;border-radius:18px}
+#mm .n{transition:opacity .5s}
+#mm .hide{opacity:0;pointer-events:none}
+#mm text{font-family:"Andika",sans-serif}
+/* Pruefen */
+.pr{display:flex;gap:30px;width:1480px;align-items:flex-start}
+.pr>div{flex:1;display:flex;flex-direction:column;gap:12px}
+.pr h3{margin:0;font-size:32px;color:var(--orange);text-align:left}
+.qa{display:flex;align-items:center;gap:16px;background:var(--night2);border-radius:16px;padding:10px 18px;font-size:28px;text-align:left;cursor:pointer;border-left:12px solid var(--grey)}
+.qa .st{margin-left:auto;font-size:22px;border-radius:1em;padding:.15em .7em;background:#5A6478;white-space:nowrap}
+.qa.yes{border-left-color:var(--green)} .qa.yes .st{background:var(--green);color:var(--ink)}
+.qa.no{border-left-color:var(--orange)} .qa.no .st{background:var(--orange);color:var(--ink)}
+.checks .check{font-size:28px;padding:12px 22px}
+.more{background:#fff;color:var(--ink);border-radius:16px;padding:12px 18px;font-size:24px;text-align:left;display:none}
+.more.on{display:block}
+.more a{color:#2B6CB0;font-weight:700}
+/* Merkkarte */
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:1480px}
+.mk div{background:var(--night2);border-radius:20px;padding:16px 20px;text-align:left;border-top:10px solid var(--orange)}
+.mk h3{margin:0 0 6px;font-size:30px;display:flex;align-items:center;gap:12px}
+.mk h3 svg{width:48px;height:36px;color:var(--orange)}
+.mk p{margin:0;font-size:22px;color:var(--soft);line-height:1.35}
+</style><style id="fit-css">
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
+#fit{position:fixed!important;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;box-sizing:border-box}
+</style>
+<script id="fit-js">
+(function(){
+  var W=1600,H=900,g=Element.prototype.getBoundingClientRect;
+  // Koordinaten innerhalb der Bühne in Bühnen-Pixeln liefern (unabhängig von der Skalierung)
+  Element.prototype.getBoundingClientRect=function(){
+    var r=g.call(this),f=document.getElementById('fit');
+    if(!f||this===f||!f.contains(this))return r;
+    var fr=g.call(f),s=fr.width/W||1;
+    return new DOMRect((r.left-fr.left)/s,(r.top-fr.top)/s,r.width/s,r.height/s);
+  };
+  function fit(){
+    var f=document.getElementById('fit');if(!f)return;
+    var vw=window.innerWidth,vh=window.innerHeight;
+    if(window.visualViewport){vw=visualViewport.width;vh=visualViewport.height;}
+    var s=Math.min(vw/W,vh/H);
+    f.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  window.addEventListener('resize',fit);
+  if(window.visualViewport)visualViewport.addEventListener('resize',fit);
+  document.addEventListener('DOMContentLoaded',fit);
+  window.__fit=fit;
+})();
+</script>
+</head><body>
+<div id="fit">
+<div class="teacher">← → oder Pfeile unten zum Blättern</div>
+
+<section class="screen on" id="s0">
+  <svg class="gep" viewBox="0 0 100 70" style="width:200px;color:#F2A65A"><path d="M50 12 Q30 2 6 8 V62 Q30 56 50 66 Q70 56 94 62 V8 Q70 2 50 12Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><line x1="50" y1="12" x2="50" y2="66" stroke="currentColor" stroke-width="5"/></svg>
+  <h1>Die 6-Schritt-Lesestrategie</h1>
+  <p class="say">So verstehe ich einen Sachtext – Schritt für Schritt.</p>
+</section>
+
+<section class="screen" id="s1">
+  <h2>Sechs Schritte zum Textverstehen</h2>
+  <div class="ov" id="ov"><div class="step"><span class="num">1</span><svg viewBox="0 0 100 60"><path d="M5 30 Q50 -10 95 30 Q50 70 5 30Z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="30" r="12" fill="currentColor"/></svg><h3>Überfliegen</h3></div><div class="step"><span class="num">2</span><svg viewBox="0 0 100 80"><ellipse cx="55" cy="32" rx="40" ry="26" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="20" cy="66" r="7" fill="currentColor"/><circle cx="8" cy="76" r="4" fill="currentColor"/><text x="55" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">?</text></svg><h3>Gedanken machen</h3></div><div class="step"><span class="num">3</span><svg viewBox="0 0 100 70"><path d="M50 12 Q30 2 6 8 V62 Q30 56 50 66 Q70 56 94 62 V8 Q70 2 50 12Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><line x1="50" y1="12" x2="50" y2="66" stroke="currentColor" stroke-width="5"/></svg><h3>Lesen + W-Fragen</h3></div><div class="step"><span class="num">4</span><svg viewBox="0 0 100 80"><rect x="6" y="50" width="70" height="18" rx="4" fill="#F6E05E"/><path d="M60 8 L90 30 L58 66 L40 66 L40 48Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg><h3>Schlüsselwörter markieren</h3></div><div class="step"><span class="num">5</span><svg viewBox="0 0 100 80"><ellipse cx="50" cy="40" rx="16" ry="11" fill="currentColor"/><g stroke="currentColor" stroke-width="5"><line x1="36" y1="34" x2="14" y2="14"/><line x1="64" y1="34" x2="86" y2="14"/><line x1="36" y1="46" x2="14" y2="66"/><line x1="64" y1="46" x2="86" y2="66"/></g><g fill="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="88" cy="12" r="8"/><circle cx="12" cy="68" r="8"/><circle cx="88" cy="68" r="8"/></g></svg><h3>Mindmap</h3></div><div class="step"><span class="num">6</span><svg viewBox="0 0 100 80"><rect x="4" y="8" width="56" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M14 44 L10 58 L26 44Z" fill="currentColor"/><rect x="40" y="34" width="56" height="34" rx="10" fill="currentColor"/><text x="68" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#34476E">✓</text></svg><h3>Prüfen + teilen</h3></div></div>
+  <div class="row"><button class="btn fill" id="ovBtn">Nächster Schritt</button></div>
+</section>
+
+<section class="screen" id="s2">
+  <h2>Unser Beispieltext</h2>
+  <div class="blatt" style="display:flex;align-items:center;gap:40px;padding:30px 50px"><svg class="gep" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
+<path d="M72 64 C45 62 30 82 16 116" fill="none" stroke="#E8B04A" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#1F2A44" stroke-width="4"><line x1="22" y1="104" x2="30" y2="108"/><line x1="18" y1="112" x2="26" y2="116"/></g>
+<g stroke="#E8B04A" stroke-width="10" stroke-linecap="round"><line x1="92" y1="80" x2="80" y2="140"/><line x1="108" y1="84" x2="116" y2="140"/><line x1="190" y1="80" x2="198" y2="140"/><line x1="206" y1="74" x2="226" y2="136"/></g>
+<path d="M70 56 C100 40 170 40 206 52 C222 58 224 76 212 82 C180 94 110 94 80 86 C64 82 60 64 70 56Z" fill="#E8B04A"/>
+<path d="M200 60 C212 46 224 38 240 38" fill="none" stroke="#E8B04A" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="250" cy="42" rx="20" ry="15" fill="#E8B04A"/><circle cx="240" cy="28" r="6" fill="#E8B04A"/><circle cx="240" cy="28" r="2.5" fill="#1F2A44"/>
+<circle cx="256" cy="38" r="2.8" fill="#1F2A44"/><path d="M256 41 C257 48 259 53 264 57" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/><circle cx="269" cy="46" r="3" fill="#1F2A44"/>
+<g fill="#1F2A44"><circle cx="95" cy="60" r="3"/><circle cx="112" cy="52" r="3"/><circle cx="128" cy="62" r="3"/><circle cx="145" cy="50" r="3"/><circle cx="160" cy="64" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="192" cy="64" r="3"/><circle cx="105" cy="74" r="3"/><circle cx="138" cy="76" r="3"/><circle cx="170" cy="76" r="3"/><circle cx="84" cy="70" r="2.5"/><circle cx="200" cy="56" r="2.5"/><circle cx="215" cy="48" r="2.5"/></g>
+</svg><div><h3 style="font-size:48px">Der Gepard – das schnellste Tier an Land</h3><p style="font-size:28px;margin:.4em 0 0">Ein Sachtext mit 4 Abschnitten</p></div></div>
+  <p class="say">Wir probieren alle sechs Schritte gemeinsam an diesem Text aus.<br>Ihr habt den Text auch auf eurem Arbeitsblatt.</p>
+</section>
+
+<section class="screen top" id="s3">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 60"><path d="M5 30 Q50 -10 95 30 Q50 70 5 30Z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="30" r="12" fill="currentColor"/></svg><span>Schritt 1</span></div><h2>Ich überfliege den Text</h2></div>
+  <ul class="lf"><li>Ich achte auf Überschriften, hervorgehobene Wörter und Abschnitte.</li><li>Ich sehe mir die Bilder an.</li><li>Passt der Text zu meinem Thema?</li></ul>
+  <div class="blatt ganz blur" id="ganz"><h3>Der Gepard – das schnellste Tier an Land</h3><div><h4>Aussehen</h4><p data-t="0"></p></div><div><h4>Lebensraum</h4><p data-t="1"></p></div><div><h4>Ein schneller Jäger</h4><p data-t="2"></p></div><div><h4>Junge Geparden</h4><p data-t="3"></p></div><svg class="gep" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
+<path d="M72 64 C45 62 30 82 16 116" fill="none" stroke="#E8B04A" stroke-width="9" stroke-linecap="round"/>
+<g stroke="#1F2A44" stroke-width="4"><line x1="22" y1="104" x2="30" y2="108"/><line x1="18" y1="112" x2="26" y2="116"/></g>
+<g stroke="#E8B04A" stroke-width="10" stroke-linecap="round"><line x1="92" y1="80" x2="80" y2="140"/><line x1="108" y1="84" x2="116" y2="140"/><line x1="190" y1="80" x2="198" y2="140"/><line x1="206" y1="74" x2="226" y2="136"/></g>
+<path d="M70 56 C100 40 170 40 206 52 C222 58 224 76 212 82 C180 94 110 94 80 86 C64 82 60 64 70 56Z" fill="#E8B04A"/>
+<path d="M200 60 C212 46 224 38 240 38" fill="none" stroke="#E8B04A" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="250" cy="42" rx="20" ry="15" fill="#E8B04A"/><circle cx="240" cy="28" r="6" fill="#E8B04A"/><circle cx="240" cy="28" r="2.5" fill="#1F2A44"/>
+<circle cx="256" cy="38" r="2.8" fill="#1F2A44"/><path d="M256 41 C257 48 259 53 264 57" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/><circle cx="269" cy="46" r="3" fill="#1F2A44"/>
+<g fill="#1F2A44"><circle cx="95" cy="60" r="3"/><circle cx="112" cy="52" r="3"/><circle cx="128" cy="62" r="3"/><circle cx="145" cy="50" r="3"/><circle cx="160" cy="64" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="192" cy="64" r="3"/><circle cx="105" cy="74" r="3"/><circle cx="138" cy="76" r="3"/><circle cx="170" cy="76" r="3"/><circle cx="84" cy="70" r="2.5"/><circle cx="200" cy="56" r="2.5"/><circle cx="215" cy="48" r="2.5"/></g>
+</svg></div>
+  <div class="row"><button class="btn" id="ganzBtn">Ganzen Text zeigen</button><span class="hint">Was fällt euch auf? Worum geht es wohl?</span></div>
+</section>
+
+<section class="screen top" id="s4">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><ellipse cx="55" cy="32" rx="40" ry="26" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="20" cy="66" r="7" fill="currentColor"/><circle cx="8" cy="76" r="4" fill="currentColor"/><text x="55" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">?</text></svg><span>Schritt 2</span></div><h2>Ich mache mir Gedanken zum Text</h2></div>
+  <ul class="lf"><li>Warum sollte ich den Text lesen?</li><li>Was möchte ich Neues erfahren?</li><li>Habe ich schon Fragen im Kopf?</li></ul>
+  <p class="say" style="font-size:34px">Was möchtet ihr über den Gepard erfahren? Sammelt eure Fragen!</p>
+  <div class="own"><input id="qIn" placeholder="Unsere Frage …" autocomplete="off"><button class="btn fill" id="qAdd">Dazu</button></div>
+  <div class="qlist" id="qList"></div>
+  <div class="row"><button class="sbtn" id="qEx">Beispiel-Fragen</button></div>
+</section>
+
+<section class="screen top" id="s5">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 70"><path d="M50 12 Q30 2 6 8 V62 Q30 56 50 66 Q70 56 94 62 V8 Q70 2 50 12Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><line x1="50" y1="12" x2="50" y2="66" stroke="currentColor" stroke-width="5"/></svg><span>Schritt 3</span></div><h2>Ich lese und schreibe W-Fragen an den Rand</h2></div>
+  <div class="tabs" id="tabs3"></div>
+  <div class="lesen"><div class="blatt" id="txt3"></div><div class="rand" id="rand3"><span>Welche Frage beantwortet dieser Abschnitt?</span></div></div>
+  <div class="pool" id="pool"></div>
+  <p class="fb" id="fb3"></p>
+  <p class="wwords">W-Fragen: <b>Wer?</b><b>Was?</b><b>Wo?</b><b>Wann?</b><b>Wie?</b><b>Warum?</b><b>Wozu?</b></p>
+</section>
+
+<section class="screen top" id="s6">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><rect x="6" y="50" width="70" height="18" rx="4" fill="#F6E05E"/><path d="M60 8 L90 30 L58 66 L40 66 L40 48Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg><span>Schritt 4</span></div><h2>Ich markiere Schlüsselwörter</h2></div>
+  <div class="tabs" id="tabs4"></div>
+  <div class="lesen"><div class="blatt" id="txt4"></div><div class="rand good" id="rand4"></div></div>
+  <div class="row"><span class="cnt" id="cnt4"></span><button class="sbtn" id="sol4">Lösungsvorschlag</button><button class="sbtn" id="clr4">Löschen</button></div>
+  <p class="hint">Tippe auf ein Wort, um es zu markieren. Markiere nur Wörter, die die W-Frage beantworten!</p>
+</section>
+
+<section class="screen top" id="s7">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><ellipse cx="50" cy="40" rx="16" ry="11" fill="currentColor"/><g stroke="currentColor" stroke-width="5"><line x1="36" y1="34" x2="14" y2="14"/><line x1="64" y1="34" x2="86" y2="14"/><line x1="36" y1="46" x2="14" y2="66"/><line x1="64" y1="46" x2="86" y2="66"/></g><g fill="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="88" cy="12" r="8"/><circle cx="12" cy="68" r="8"/><circle cx="88" cy="68" r="8"/></g></svg><span>Schritt 5</span></div><h2>Ich fasse den Inhalt in einer Mindmap zusammen</h2></div>
+  <svg id="mm" viewBox="0 0 1460 600"></svg>
+  <div class="row"><button class="btn fill" id="mmNext">Nächster Ast</button><button class="sbtn" id="mmAll">Alles zeigen</button><button class="sbtn" id="mmReset">Von vorn</button><span class="hint">Hauptäste = W-Fragen · Nebenäste = Schlüsselwörter</span></div>
+</section>
+
+<section class="screen top" id="s8">
+  <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><rect x="4" y="8" width="56" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M14 44 L10 58 L26 44Z" fill="currentColor"/><rect x="40" y="34" width="56" height="34" rx="10" fill="currentColor"/><text x="68" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#34476E">✓</text></svg><span>Schritt 6</span></div><h2>Ich überprüfe und teile mein neues Wissen</h2></div>
+  <div class="pr">
+    <div><h3>Sind unsere Fragen beantwortet?</h3><div id="prList"></div><div class="more" id="more">Für offene Fragen brauchen wir einen weiteren Text, zum Beispiel: <a href="https://klexikon.zum.de/wiki/Gepard" target="_blank" rel="noopener">Klexikon: Gepard</a></div></div>
+    <div><h3>Checkliste</h3><div class="checks">
+      <div class="check"><i></i>Fehlt etwas aus dem Text in der Mindmap?</div>
+      <div class="check"><i></i>Ich stelle meine Mindmap einem Partner vor.</div>
+      <div class="check"><i></i>Welche Texte brauche ich noch?</div></div></div>
+  </div>
+  <p class="hint">Tippe auf eine Frage: ✓ beantwortet → ? noch offen</p>
+</section>
+
+<section class="screen" id="s9">
+  <h2>Die 6 Schritte auf einen Blick</h2>
+  <div class="mk"><div><h3><svg viewBox="0 0 100 60"><path d="M5 30 Q50 -10 95 30 Q50 70 5 30Z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="30" r="12" fill="currentColor"/></svg>1. Überfliegen</h3><p>Ich achte auf Überschriften, hervorgehobene Wörter und Abschnitte.<br>Ich sehe mir die Bilder an.</p></div><div><h3><svg viewBox="0 0 100 80"><ellipse cx="55" cy="32" rx="40" ry="26" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="20" cy="66" r="7" fill="currentColor"/><circle cx="8" cy="76" r="4" fill="currentColor"/><text x="55" y="44" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">?</text></svg>2. Gedanken machen</h3><p>Warum sollte ich den Text lesen?<br>Was möchte ich Neues erfahren?</p></div><div><h3><svg viewBox="0 0 100 70"><path d="M50 12 Q30 2 6 8 V62 Q30 56 50 66 Q70 56 94 62 V8 Q70 2 50 12Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><line x1="50" y1="12" x2="50" y2="66" stroke="currentColor" stroke-width="5"/></svg>3. Lesen + W-Fragen</h3><p>Ich lese den Text abschnittsweise genau durch.<br>Ich schreibe W-Fragen an den Rand, die im Abschnitt beantwortet werden.</p></div><div><h3><svg viewBox="0 0 100 80"><rect x="6" y="50" width="70" height="18" rx="4" fill="#F6E05E"/><path d="M60 8 L90 30 L58 66 L40 66 L40 48Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>4. Schlüsselwörter markieren</h3><p>Ich markiere Schlüsselwörter.<br>Welche Wörter beantworten meine W-Fragen?</p></div><div><h3><svg viewBox="0 0 100 80"><ellipse cx="50" cy="40" rx="16" ry="11" fill="currentColor"/><g stroke="currentColor" stroke-width="5"><line x1="36" y1="34" x2="14" y2="14"/><line x1="64" y1="34" x2="86" y2="14"/><line x1="36" y1="46" x2="14" y2="66"/><line x1="64" y1="46" x2="86" y2="66"/></g><g fill="currentColor"><circle cx="12" cy="12" r="8"/><circle cx="88" cy="12" r="8"/><circle cx="12" cy="68" r="8"/><circle cx="88" cy="68" r="8"/></g></svg>5. Mindmap</h3><p>Ich erstelle eine Mindmap.<br>Hauptäste = W-Fragen, Nebenäste = Schlüsselwörter.</p></div><div><h3><svg viewBox="0 0 100 80"><rect x="4" y="8" width="56" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M14 44 L10 58 L26 44Z" fill="currentColor"/><rect x="40" y="34" width="56" height="34" rx="10" fill="currentColor"/><text x="68" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#34476E">✓</text></svg>6. Prüfen + teilen</h3><p>Sind alle meine Fragen beantwortet?<br>Fehlt etwas in meiner Mindmap?</p></div></div>
+</section>
+
+<section class="screen" id="s10">
+  <h2>Jetzt bist du dran!</h2>
+  <div class="auftragrow">
+    <ol class="auftrag">
+      <li>Nimm einen Infotext zu deinem Thema.</li>
+      <li>Gehe die 6 Schritte durch.</li>
+      <li>Schreibe W-Fragen an den Rand.</li>
+      <li>Markiere Schlüsselwörter.</li>
+      <li>Erstelle eine Mindmap.</li>
+    </ol>
+    <button class="abthumb" id="abOpen" aria-label="Arbeitsblatt öffnen"><img src="ab_lesestrategie.png" alt="Arbeitsblatt"><span>Arbeitsblatt</span></button>
+  </div>
+  <div class="tbox">
+    <svg class="sand" viewBox="0 0 100 160" aria-label="Sanduhr">
+      <defs>
+        <clipPath id="cTop"><path d="M18 14 H82 Q82 52 54 76 L50 80 L46 76 Q18 52 18 14Z"/></clipPath>
+        <clipPath id="cBot"><path d="M46 84 L50 80 L54 84 Q82 108 82 146 H18 Q18 108 46 84Z"/></clipPath>
+      </defs>
+      <rect x="10" y="4" width="80" height="10" rx="4" fill="#F2A65A"/>
+      <rect x="10" y="146" width="80" height="10" rx="4" fill="#F2A65A"/>
+      <path d="M18 14 H82 Q82 52 54 76 L50 80 L54 84 Q82 108 82 146 H18 Q18 108 46 84 L50 80 L46 76 Q18 52 18 14Z" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/>
+      <rect id="sTop" clip-path="url(#cTop)" x="0" y="14" width="100" height="66" fill="#F6D28B"/>
+      <rect id="sBot" clip-path="url(#cBot)" x="0" y="146" width="100" height="0" fill="#F6D28B"/>
+      <line id="sStream" x1="50" y1="80" x2="50" y2="146" stroke="#F6D28B" stroke-width="2.5" opacity="0"/>
+    </svg>
+    <div class="tctl">
+      <div class="row"><span class="hint">Arbeitszeit:</span><input id="tOwn" type="number" min="1" max="90" value="40" aria-label="Minuten"><span class="hint">Min.</span></div>
+      <span class="timer" id="timer">40:00</span>
+      <div class="row"><button class="sbtn fill" id="tStart">Start</button><button class="sbtn" id="tPause">Pause</button><button class="sbtn" id="tReset">Zurücksetzen</button></div>
+    </div>
+  </div>
+
+</section>
+
+<section class="screen" id="s11">
+  <h2>Abschlussrunde</h2>
+  <p class="say" style="font-size:52px">Welcher Schritt hat dir am meisten geholfen?</p>
+  <p class="say" style="font-size:52px">Welcher Schritt war schwierig?</p>
+</section>
+
+<div class="abover" id="abOver">
+  <img src="ab_lesestrategie.png" alt="Arbeitsblatt">
+  <div class="abbar"><a class="sbtn fill" href="AB_Lesestrategie_Gepard.pdf" target="_blank" rel="noopener">Als PDF öffnen</a><button class="sbtn" id="abClose">Schließen ✕</button></div>
+</div>
+<nav><button id="prev" aria-label="zurück">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="weiter">›</button></nav>
+
+<script>
+const SEC=[{"h": "Aussehen", "t": "Der Gepard ist eine **Raubkatze**. Er hat einen schlanken Körper, lange, dünne Beine und einen kleinen Kopf. Sein Fell ist gelb mit vielen schwarzen Punkten. Vom Auge bis zum Maul läuft ein schwarzer Streifen. Er sieht aus wie eine Träne.", "q": "Wie sieht der Gepard aus?", "keys": ["Raubkatze", "schlanken", "Körper", "lange", "Beine", "gelb", "Punkten", "Streifen", "Träne"], "mm": ["Raubkatze", "schlanker Körper", "lange Beine", "gelbes Fell", "schwarze Punkte", "Tränen-Streifen"]}, {"h": "Lebensraum", "t": "Geparden leben vor allem in **Afrika**. Nur ganz wenige Tiere leben noch im Iran in Asien. Geparden mögen die **Savanne**. Das ist eine weite Graslandschaft mit wenigen Bäumen. Dort haben sie viel Platz zum Rennen.", "q": "Wo lebt der Gepard?", "keys": ["Afrika", "Iran", "Asien", "Savanne", "Graslandschaft"], "mm": ["Afrika", "Iran (Asien)", "Savanne", "Graslandschaft"]}, {"h": "Ein schneller Jäger", "t": "Der Gepard ist das **schnellste Tier an Land**. Er kann fast 100 Kilometer pro Stunde schnell rennen. Das ist so schnell wie ein Auto auf der Landstraße. Lange hält er das aber nicht durch, nicht einmal eine Minute. Geparden jagen am Tag. Sie fressen vor allem Gazellen und andere kleine Antilopen.", "q": "Wie und was jagt der Gepard?", "keys": ["schnellste", "Tier", "Land", "100", "Kilometer", "Stunde", "Minute", "Tag", "Gazellen", "Antilopen"], "mm": ["schnellstes Landtier", "fast 100 km/h", "weniger als 1 Minute", "jagt am Tag", "Gazellen, Antilopen"]}, {"h": "Junge Geparden", "t": "Eine Gepardenmutter bekommt bis zu fünf Junge. Sie kommen an einem gut versteckten Platz zur Welt. Die Mutter zieht ihre Jungen **allein** groß. Sie zeigt ihnen, wie man jagt. Nach ungefähr eineinhalb Jahren sind die jungen Geparden selbstständig.", "q": "Wie wachsen junge Geparden auf?", "keys": ["fünf", "Junge", "versteckten", "Mutter", "allein", "jagt", "eineinhalb", "Jahren", "selbstständig"], "mm": ["bis zu 5 Junge", "versteckter Platz", "Mutter allein", "lernen jagen", "nach 1½ Jahren selbstständig"]}];
+const FAKE=["Wann wurde der Gepard entdeckt?", "Wie viele Zähne hat der Gepard?"];
+
+/* Navigation */
+const screens=[...document.querySelectorAll('.screen')];let cur=0;
+const dots=document.getElementById('dots');
+screens.forEach((_,i)=>{const d=document.createElement('span');d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){cur=Math.max(0,Math.min(screens.length-1,i));
+  screens.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  prev.disabled=cur===0;next.disabled=cur===screens.length-1;
+  if(screens[cur].id==='s8')renderPr();
+  if(screens[cur].id==='s7'&&!steps5.length)buildMM();}
+const prev=document.getElementById('prev'),next=document.getElementById('next');
+prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{
+  if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
+  if(abOver.classList.contains('on'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);});
+
+/* Uebersicht */
+const ov=[...document.querySelectorAll('#ov .step')];let ovN=0;
+document.getElementById('ovBtn').onclick=e=>{
+  if(ovN<ov.length){ov[ovN++].classList.add('on')}else{ov.forEach(s=>s.classList.remove('on'));ovN=0}
+  e.target.textContent=ovN<ov.length?'Nächster Schritt':'Von vorn';};
+ov.forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+
+/* Text-Hilfen */
+const norm=w=>w.replace(/[.,;:!?„“"()–]/g,'').toLowerCase();
+function richText(t){ // **fett** behalten
+  return t.split(/(\*\*[^*]+\*\*)/).map(p=>p.startsWith('**')?'<b>'+p.slice(2,-2)+'</b>':p);
+}
+/* Schritt 1: ganzer Text, verschwommen */
+document.querySelectorAll('#ganz p[data-t]').forEach(p=>{
+  p.innerHTML=richText(SEC[+p.dataset.t].t).map(x=>x.startsWith('<b>')?x:'<span class="fz">'+x+'</span>').join('');
+});
+const ganz=document.getElementById('ganz');
+document.getElementById('ganzBtn').onclick=e=>{ganz.classList.toggle('blur');e.target.textContent=ganz.classList.contains('blur')?'Ganzen Text zeigen':'Wieder überfliegen';};
+
+/* Schritt 2: Fragen sammeln */
+let Q=[];const qList=document.getElementById('qList'),qIn=document.getElementById('qIn');
+function renderQ(){qList.innerHTML='';Q.forEach((q,i)=>{const c=document.createElement('span');c.className='qc';c.textContent=q.t;
+  const x=document.createElement('button');x.textContent='✕';x.title='entfernen';x.onclick=()=>{Q.splice(i,1);renderQ()};c.appendChild(x);qList.appendChild(c)});}
+function addQ(t){t=t.trim();if(!t)return;if(!/[?]$/.test(t))t+='?';Q.push({t,s:0});renderQ();}
+document.getElementById('qAdd').onclick=()=>{addQ(qIn.value);qIn.value='';qIn.focus()};
+qIn.addEventListener('keydown',e=>{if(e.key==='Enter'){addQ(qIn.value);qIn.value=''}});
+document.getElementById('qEx').onclick=()=>['Wie schnell ist ein Gepard?','Was frisst ein Gepard?','Wie alt wird ein Gepard?'].forEach(t=>{if(!Q.some(q=>q.t===t))addQ(t)});
+
+/* Schritt 3: W-Fragen zuordnen */
+let a3=0;const done3=[false,false,false,false];
+const tabs3=document.getElementById('tabs3'),txt3=document.getElementById('txt3'),rand3=document.getElementById('rand3'),fb3=document.getElementById('fb3'),pool=document.getElementById('pool');
+SEC.forEach((s,i)=>{const b=document.createElement('button');b.textContent='Abschnitt '+(i+1);b.onclick=()=>show3(i);tabs3.appendChild(b)});
+const POOL=[...SEC.map(s=>s.q),...FAKE].sort(()=>Math.random()-.5);
+POOL.forEach(q=>{const b=document.createElement('button');b.textContent=q;b.onclick=()=>pick3(b,q);pool.appendChild(b)});
+function show3(i){a3=i;[...tabs3.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('ok',done3[k])});
+  txt3.innerHTML='<h4>'+SEC[i].h+'</h4>'+richText(SEC[i].t).join('');
+  rand3.classList.toggle('good',done3[i]);
+  rand3.innerHTML=done3[i]?'<span>W-Frage:</span><div class="wq">'+SEC[i].q+'</div>':'<span>Welche Frage beantwortet dieser Abschnitt?</span>';
+  fb3.textContent='';}
+function pick3(b,q){
+  if(q===SEC[a3].q){done3[a3]=true;b.classList.add('used');fb3.textContent='Richtig! Diese Frage wird in Abschnitt '+(a3+1)+' beantwortet.';
+    const nx=done3.indexOf(false);show3(a3);if(nx>=0)setTimeout(()=>show3(nx),1400);else fb3.textContent='Super! Alle vier Abschnitte haben eine W-Frage.';}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+    fb3.textContent=SEC.some(s=>s.q===q)?'Diese Frage passt zu einem anderen Abschnitt.':'Steht die Antwort im Text? Lies noch einmal genau!';}
+}
+show3(0);
+
+/* Schritt 4: Schluesselwoerter */
+let a4=0;const marks=SEC.map(()=>new Set());let showSol=false;
+const tabs4=document.getElementById('tabs4'),txt4=document.getElementById('txt4'),rand4=document.getElementById('rand4'),cnt4=document.getElementById('cnt4');
+SEC.forEach((s,i)=>{const b=document.createElement('button');b.textContent='Abschnitt '+(i+1);b.onclick=()=>{showSol=false;show4(i)};tabs4.appendChild(b)});
+function show4(i){a4=i;[...tabs4.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  rand4.innerHTML='<span>W-Frage:</span><div class="wq">'+SEC[i].q+'</div>';
+  const keys=SEC[i].keys.map(k=>k.toLowerCase());
+  let idx=0;txt4.innerHTML='<h4>'+SEC[i].h+'</h4>';
+  SEC[i].t.replace(/\*\*/g,'').split(' ').forEach(w=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;const id=idx++;
+    if(marks[i].has(id))sp.classList.add('m');
+    if(showSol&&keys.includes(norm(w)))sp.classList.add('sol');
+    sp.onclick=()=>{marks[i].has(id)?marks[i].delete(id):marks[i].add(id);sp.classList.toggle('m');count4()};
+    txt4.appendChild(sp);txt4.appendChild(document.createTextNode(' '));});
+  count4();}
+function count4(){const keys=SEC[a4].keys.map(k=>k.toLowerCase());
+  const sp=[...txt4.querySelectorAll('.w')];const hit=sp.filter(s=>s.classList.contains('m')&&keys.includes(norm(s.textContent))).length;
+  const tot=sp.filter(s=>keys.includes(norm(s.textContent))).length;const extra=sp.filter(s=>s.classList.contains('m')&&!keys.includes(norm(s.textContent))).length;
+  cnt4.innerHTML='Markiert: <b>'+(hit+extra)+'</b> Wörter'+(showSol?' · davon im Lösungsvorschlag: <b>'+hit+' von '+tot+'</b>':'');}
+document.getElementById('sol4').onclick=()=>{showSol=!showSol;show4(a4)};
+document.getElementById('clr4').onclick=()=>{marks[a4].clear();show4(a4)};
+show4(0);
+
+/* Schritt 5: Mindmap */
+const NS='http://www.w3.org/2000/svg',mm=document.getElementById('mm');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||mm).appendChild(e);return e}
+const C={x:730,y:300};
+const POS=[{x:480,y:150,side:-1},{x:980,y:150,side:1},{x:480,y:450,side:-1},{x:980,y:450,side:1}];
+const COL=['#2B6CB0','#2F7D4A','#B3541E','#7B4DA8'];
+let steps5=[];
+function buildMM(){mm.innerHTML='';steps5=[];
+  // Mitte
+  const g0=el('g',{});el('ellipse',{cx:C.x,cy:C.y,rx:120,ry:62,fill:'#F2A65A'},g0);
+  const t0=el('text',{x:C.x,y:C.y+14,'text-anchor':'middle','font-size':40,'font-weight':700,fill:'#1F2A44'},g0);t0.textContent='Gepard';
+  SEC.forEach((s,i)=>{const P=POS[i];
+    const gm=el('g',{class:'n hide'});
+    el('line',{x1:C.x+P.side*90,y1:C.y+(P.y<C.y?-30:30),x2:P.x,y2:P.y,stroke:COL[i],'stroke-width':8,'stroke-linecap':'round'},gm);
+    const box=el('rect',{x:P.x-160,y:P.y-42,width:320,height:84,rx:18,fill:COL[i]},gm);
+    const words=s.q.split(' ');const half=Math.ceil(words.length/2);
+    [words.slice(0,half).join(' '),words.slice(half).join(' ')].forEach((ln,k)=>{const t=el('text',{x:P.x,y:P.y-6+k*30,'text-anchor':'middle','font-size':27,'font-weight':700,fill:'#fff'},gm);t.textContent=ln});
+    const gs=el('g',{class:'n hide'});
+    const n=s.mm.length,sx=P.x+P.side*345;
+    s.mm.forEach((w,k)=>{const y=P.y+(k-(n-1)/2)*48;
+      el('line',{x1:P.x+P.side*160,y1:P.y,x2:sx-P.side*95,y2:y,stroke:COL[i],'stroke-width':4},gs);
+      const t=el('text',{x:sx,y:y+8,'text-anchor':'middle','font-size':25,fill:'#1F2A44'},gs);t.textContent=w;
+      const bb=t.getBBox();const r=el('rect',{x:bb.x-12,y:bb.y-5,width:bb.width+24,height:bb.height+10,rx:14,fill:'#fff',stroke:COL[i],'stroke-width':3},gs);gs.insertBefore(r,t);});
+    gm.style.cursor='pointer';gm.onclick=()=>gs.classList.toggle('hide');
+    steps5.push(gm,gs);});
+}
+let mmN=0;
+document.getElementById('mmNext').onclick=()=>{if(mmN<steps5.length)steps5[mmN++].classList.remove('hide')};
+document.getElementById('mmAll').onclick=()=>{steps5.forEach(s=>s.classList.remove('hide'));mmN=steps5.length};
+document.getElementById('mmReset').onclick=()=>{steps5.forEach(s=>s.classList.add('hide'));mmN=0};
+
+/* Schritt 6 */
+const prList=document.getElementById('prList'),more=document.getElementById('more');
+function renderPr(){if(!Q.length)['Wie schnell ist ein Gepard?','Was frisst ein Gepard?','Wie alt wird ein Gepard?'].forEach(t=>Q.push({t,s:0}));
+  prList.innerHTML='';Q.forEach(q=>{const d=document.createElement('div');d.className='qa';const lab=['tippen','✓ beantwortet','? noch offen'];
+    const up=()=>{d.className='qa'+(q.s===1?' yes':q.s===2?' no':'');d.innerHTML='<span>'+q.t+'</span><span class="st">'+lab[q.s]+'</span>';more.classList.toggle('on',Q.some(x=>x.s===2))};
+    d.onclick=()=>{q.s=(q.s+1)%3;up()};up();prList.appendChild(d)});}
+document.querySelectorAll('.check').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+
+/* Timer mit Sanduhr */
+let tMin=40,rest=40*60,tInt=null;
+const tEl=document.getElementById('timer'),tOwn=document.getElementById('tOwn');
+const sTop=document.getElementById('sTop'),sBot=document.getElementById('sBot'),sStream=document.getElementById('sStream');
+function show(){
+  const m=Math.floor(rest/60),s=rest%60;tEl.textContent=m+':'+String(s).padStart(2,'0');
+  const f=rest/(tMin*60);                 // Anteil Sand oben
+  const topH=66*f;sTop.setAttribute('y',80-topH);sTop.setAttribute('height',topH);
+  const botH=62*(1-f);sBot.setAttribute('y',146-botH);sBot.setAttribute('height',botH);
+  sStream.setAttribute('opacity',tInt&&rest>0?1:0);
+}
+function setMin(m){m=Math.max(1,Math.min(90,Math.round(m)||40));tMin=m;tOwn.value=m;clearInterval(tInt);tInt=null;rest=m*60;show();}
+tOwn.addEventListener('change',()=>setMin(+tOwn.value));
+tOwn.addEventListener('keydown',e=>{if(e.key==='Enter'){tOwn.blur();setMin(+tOwn.value)}});
+document.getElementById('tStart').onclick=()=>{
+  if(tInt)return; if(rest<=0)rest=tMin*60;
+  tInt=setInterval(()=>{rest--;if(rest<=0){rest=0;clearInterval(tInt);tInt=null;show();tEl.textContent='Zeit ist um!';return;}show();},1000);show();
+};
+document.getElementById('tPause').onclick=()=>{clearInterval(tInt);tInt=null;show();};
+document.getElementById('tReset').onclick=()=>setMin(tMin);
+show();
+/* Arbeitsblatt-Vorschau */
+const abOver=document.getElementById('abOver');
+document.getElementById('abOpen').onclick=()=>abOver.classList.add('on');
+document.getElementById('abClose').onclick=()=>abOver.classList.remove('on');
+abOver.addEventListener('click',e=>{if(e.target===abOver||e.target.tagName==='IMG')abOver.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')abOver.classList.remove('on')});
+
+go(0);
+</script></div>
+<script>window.__fit&&window.__fit();</script>
+</body></html>
