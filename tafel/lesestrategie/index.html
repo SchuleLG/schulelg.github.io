@@ -79,7 +79,7 @@ ol.auftrag li.on{opacity:1}
 .blatt h4{margin:0 0 4px;font-size:25px}
 .ganz{width:1460px;display:grid;grid-template-columns:1fr 1fr 300px;gap:8px 30px;font-size:18px;line-height:1.4;padding:16px 28px}
 .ganz h3{grid-column:1/4}
-.ganz .gep{grid-column:3;grid-row:2/4;width:290px;align-self:center}
+.ganz .foto{grid-column:3;grid-row:2/4;align-self:center}
 .ganz p{margin:0}
 .blur .fz{filter:blur(6px);transition:filter .6s}
 .ganz b{font-weight:700}
@@ -102,8 +102,10 @@ ol.auftrag li.on{opacity:1}
 .wwords b{color:var(--orange);margin:0 .25em}
 .fb{font-size:28px;min-height:1.3em;color:#FFE2C2;margin:0}
 /* Markieren */
+#txt4{touch-action:none}
 .w{cursor:pointer;border-radius:.15em;padding:0 .05em;transition:background .2s}
 .w.m{background:#F6E05E}
+.w.mr{box-shadow:.32em 0 0 #F6E05E}
 .w.sol{outline:3px dashed #E07A1F;outline-offset:1px}
 .cnt{font-size:28px;color:var(--soft)}
 .cnt b{color:var(--orange)}
@@ -119,7 +121,7 @@ ol.auftrag li.on{opacity:1}
 #mm .hide{opacity:0;pointer-events:none}
 #mm text{font-family:"Andika",sans-serif}
 /* Pruefen */
-.pr{display:flex;gap:30px;width:1480px;align-items:flex-start}
+.pr{display:flex;gap:30px;width:1100px;align-items:flex-start}
 .pr>div{flex:1;display:flex;flex-direction:column;gap:12px}
 .pr h3{margin:0;font-size:32px;color:var(--orange);text-align:left}
 .qa{display:flex;align-items:center;gap:16px;background:var(--night2);border-radius:16px;padding:10px 18px;font-size:28px;text-align:left;cursor:pointer;border-left:12px solid var(--grey)}
@@ -136,6 +138,16 @@ ol.auftrag li.on{opacity:1}
 .mk h3{margin:0 0 6px;font-size:30px;display:flex;align-items:center;gap:12px}
 .mk h3 svg{width:48px;height:36px;color:var(--orange)}
 .mk p{margin:0;font-size:22px;color:var(--soft);line-height:1.35}
+
+.foto{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.foto img{width:auto;max-width:100%;border-radius:12px;object-fit:cover;display:block}
+.foto .alt{display:none}
+.foto.fb img{display:none}.foto.fb .alt{display:block}.foto.fb figcaption{display:none}
+.foto figcaption{font-size:12px;color:#5A6478}
+.foto figcaption a{color:#5A6478}
+.ganzfoto img{width:290px;height:200px!important}
+.logo{position:absolute;top:30px;left:40px;background:#fff;border-radius:18px;padding:10px 18px}
+.logo img{height:150px;display:block}
 </style><style id="fit-css">
 html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important}
 #fit{position:fixed!important;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;box-sizing:border-box}
@@ -168,6 +180,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <div class="teacher">← → oder Pfeile unten zum Blättern</div>
 
 <section class="screen on" id="s0">
+  <div class="logo"><img src="diff-logo.png" alt="diFF-Logo"></div>
   <svg class="gep" viewBox="0 0 100 70" style="width:200px;color:#F2A65A"><path d="M50 12 Q30 2 6 8 V62 Q30 56 50 66 Q70 56 94 62 V8 Q70 2 50 12Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><line x1="50" y1="12" x2="50" y2="66" stroke="currentColor" stroke-width="5"/></svg>
   <h1>Die 6-Schritt-Lesestrategie</h1>
   <p class="say">So verstehe ich einen Sachtext – Schritt für Schritt.</p>
@@ -181,7 +194,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 
 <section class="screen" id="s2">
   <h2>Unser Beispieltext</h2>
-  <div class="blatt" style="display:flex;align-items:center;gap:40px;padding:30px 50px"><svg class="gep" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
+  <div class="blatt" style="display:flex;align-items:center;gap:40px;padding:30px 50px"><figure class="foto "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheetah_(Acinonyx_jubatus)_female_2.jpg?width=1000" alt="Foto eines Geparden" style="height:260px" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fb')"><svg class="gep alt" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
 <path d="M72 64 C45 62 30 82 16 116" fill="none" stroke="#E8B04A" stroke-width="9" stroke-linecap="round"/>
 <g stroke="#1F2A44" stroke-width="4"><line x1="22" y1="104" x2="30" y2="108"/><line x1="18" y1="112" x2="26" y2="116"/></g>
 <g stroke="#E8B04A" stroke-width="10" stroke-linecap="round"><line x1="92" y1="80" x2="80" y2="140"/><line x1="108" y1="84" x2="116" y2="140"/><line x1="190" y1="80" x2="198" y2="140"/><line x1="206" y1="74" x2="226" y2="136"/></g>
@@ -190,14 +203,14 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <ellipse cx="250" cy="42" rx="20" ry="15" fill="#E8B04A"/><circle cx="240" cy="28" r="6" fill="#E8B04A"/><circle cx="240" cy="28" r="2.5" fill="#1F2A44"/>
 <circle cx="256" cy="38" r="2.8" fill="#1F2A44"/><path d="M256 41 C257 48 259 53 264 57" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/><circle cx="269" cy="46" r="3" fill="#1F2A44"/>
 <g fill="#1F2A44"><circle cx="95" cy="60" r="3"/><circle cx="112" cy="52" r="3"/><circle cx="128" cy="62" r="3"/><circle cx="145" cy="50" r="3"/><circle cx="160" cy="64" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="192" cy="64" r="3"/><circle cx="105" cy="74" r="3"/><circle cx="138" cy="76" r="3"/><circle cx="170" cy="76" r="3"/><circle cx="84" cy="70" r="2.5"/><circle cx="200" cy="56" r="2.5"/><circle cx="215" cy="48" r="2.5"/></g>
-</svg><div><h3 style="font-size:48px">Der Gepard – das schnellste Tier an Land</h3><p style="font-size:28px;margin:.4em 0 0">Ein Sachtext mit 4 Abschnitten</p></div></div>
+</svg><figcaption>Foto: Charles J. Sharp, <a href="https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_female_2.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure><div><h3 style="font-size:48px">Der Gepard – das schnellste Tier an Land</h3><p style="font-size:28px;margin:.4em 0 0">Ein Sachtext mit 4 Abschnitten</p></div></div>
   <p class="say">Wir probieren alle sechs Schritte gemeinsam an diesem Text aus.<br>Ihr habt den Text auch auf eurem Arbeitsblatt.</p>
 </section>
 
 <section class="screen top" id="s3">
   <div class="shead"><div class="badge"><svg viewBox="0 0 100 60"><path d="M5 30 Q50 -10 95 30 Q50 70 5 30Z" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="30" r="12" fill="currentColor"/></svg><span>Schritt 1</span></div><h2>Ich überfliege den Text</h2></div>
   <ul class="lf"><li>Ich achte auf Überschriften, hervorgehobene Wörter und Abschnitte.</li><li>Ich sehe mir die Bilder an.</li><li>Passt der Text zu meinem Thema?</li></ul>
-  <div class="blatt ganz blur" id="ganz"><h3>Der Gepard – das schnellste Tier an Land</h3><div><h4>Aussehen</h4><p data-t="0"></p></div><div><h4>Lebensraum</h4><p data-t="1"></p></div><div><h4>Ein schneller Jäger</h4><p data-t="2"></p></div><div><h4>Junge Geparden</h4><p data-t="3"></p></div><svg class="gep" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
+  <div class="blatt ganz" id="ganz"><h3>Der Gepard – das schnellste Tier an Land</h3><div><h4>Aussehen</h4><p data-t="0"></p></div><div><h4>Lebensraum</h4><p data-t="1"></p></div><div><h4>Ein schneller Jäger</h4><p data-t="2"></p></div><div><h4>Junge Geparden</h4><p data-t="3"></p></div><figure class="foto ganzfoto"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheetah_(Acinonyx_jubatus)_female_2.jpg?width=1000" alt="Foto eines Geparden" style="height:200px" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('fb')"><svg class="gep alt" viewBox="0 0 300 160" aria-label="Zeichnung eines Gepards">
 <path d="M72 64 C45 62 30 82 16 116" fill="none" stroke="#E8B04A" stroke-width="9" stroke-linecap="round"/>
 <g stroke="#1F2A44" stroke-width="4"><line x1="22" y1="104" x2="30" y2="108"/><line x1="18" y1="112" x2="26" y2="116"/></g>
 <g stroke="#E8B04A" stroke-width="10" stroke-linecap="round"><line x1="92" y1="80" x2="80" y2="140"/><line x1="108" y1="84" x2="116" y2="140"/><line x1="190" y1="80" x2="198" y2="140"/><line x1="206" y1="74" x2="226" y2="136"/></g>
@@ -206,8 +219,8 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <ellipse cx="250" cy="42" rx="20" ry="15" fill="#E8B04A"/><circle cx="240" cy="28" r="6" fill="#E8B04A"/><circle cx="240" cy="28" r="2.5" fill="#1F2A44"/>
 <circle cx="256" cy="38" r="2.8" fill="#1F2A44"/><path d="M256 41 C257 48 259 53 264 57" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/><circle cx="269" cy="46" r="3" fill="#1F2A44"/>
 <g fill="#1F2A44"><circle cx="95" cy="60" r="3"/><circle cx="112" cy="52" r="3"/><circle cx="128" cy="62" r="3"/><circle cx="145" cy="50" r="3"/><circle cx="160" cy="64" r="3"/><circle cx="176" cy="54" r="3"/><circle cx="192" cy="64" r="3"/><circle cx="105" cy="74" r="3"/><circle cx="138" cy="76" r="3"/><circle cx="170" cy="76" r="3"/><circle cx="84" cy="70" r="2.5"/><circle cx="200" cy="56" r="2.5"/><circle cx="215" cy="48" r="2.5"/></g>
-</svg></div>
-  <div class="row"><button class="btn" id="ganzBtn">Ganzen Text zeigen</button><span class="hint">Was fällt euch auf? Worum geht es wohl?</span></div>
+</svg><figcaption>Foto: Charles J. Sharp, <a href="https://commons.wikimedia.org/wiki/File:Cheetah_(Acinonyx_jubatus)_female_2.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption></figure></div>
+  <div class="row"><button class="btn fill" id="ganzBtn">Text überfliegen</button><span class="hint">Was fällt euch auf? Worum geht es wohl?</span></div>
 </section>
 
 <section class="screen top" id="s4">
@@ -232,8 +245,8 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
   <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><rect x="6" y="50" width="70" height="18" rx="4" fill="#F6E05E"/><path d="M60 8 L90 30 L58 66 L40 66 L40 48Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg><span>Schritt 4</span></div><h2>Ich markiere Schlüsselwörter</h2></div>
   <div class="tabs" id="tabs4"></div>
   <div class="lesen"><div class="blatt" id="txt4"></div><div class="rand good" id="rand4"></div></div>
-  <div class="row"><span class="cnt" id="cnt4"></span><button class="sbtn" id="sol4">Lösungsvorschlag</button><button class="sbtn" id="clr4">Löschen</button></div>
-  <p class="hint">Tippe auf ein Wort, um es zu markieren. Markiere nur Wörter, die die W-Frage beantworten!</p>
+  <div class="row"><button class="sbtn" id="clr4">Markierungen löschen</button></div>
+  <p class="hint">Fahre mit dem Finger über die Wörter, um sie zu markieren. Tippe auf eine Markierung, um sie wieder zu entfernen.<br>Markiere nur, was die W-Frage beantwortet!</p>
 </section>
 
 <section class="screen top" id="s7">
@@ -246,10 +259,6 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
   <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><rect x="4" y="8" width="56" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M14 44 L10 58 L26 44Z" fill="currentColor"/><rect x="40" y="34" width="56" height="34" rx="10" fill="currentColor"/><text x="68" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#34476E">✓</text></svg><span>Schritt 6</span></div><h2>Ich überprüfe und teile mein neues Wissen</h2></div>
   <div class="pr">
     <div><h3>Sind unsere Fragen beantwortet?</h3><div id="prList"></div><div class="more" id="more">Für offene Fragen brauchen wir einen weiteren Text, zum Beispiel: <a href="https://klexikon.zum.de/wiki/Gepard" target="_blank" rel="noopener">Klexikon: Gepard</a></div></div>
-    <div><h3>Checkliste</h3><div class="checks">
-      <div class="check"><i></i>Fehlt etwas aus dem Text in der Mindmap?</div>
-      <div class="check"><i></i>Ich stelle meine Mindmap einem Partner vor.</div>
-      <div class="check"><i></i>Welche Texte brauche ich noch?</div></div></div>
   </div>
   <p class="hint">Tippe auf eine Frage: ✓ beantwortet → ? noch offen</p>
 </section>
@@ -306,7 +315,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <nav><button id="prev" aria-label="zurück">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="weiter">›</button></nav>
 
 <script>
-const SEC=[{"h": "Aussehen", "t": "Der Gepard ist eine **Raubkatze**. Er hat einen schlanken Körper, lange, dünne Beine und einen kleinen Kopf. Sein Fell ist gelb mit vielen schwarzen Punkten. Vom Auge bis zum Maul läuft ein schwarzer Streifen. Er sieht aus wie eine Träne.", "q": "Wie sieht der Gepard aus?", "keys": ["Raubkatze", "schlanken", "Körper", "lange", "Beine", "gelb", "Punkten", "Streifen", "Träne"], "mm": ["Raubkatze", "schlanker Körper", "lange Beine", "gelbes Fell", "schwarze Punkte", "Tränen-Streifen"]}, {"h": "Lebensraum", "t": "Geparden leben vor allem in **Afrika**. Nur ganz wenige Tiere leben noch im Iran in Asien. Geparden mögen die **Savanne**. Das ist eine weite Graslandschaft mit wenigen Bäumen. Dort haben sie viel Platz zum Rennen.", "q": "Wo lebt der Gepard?", "keys": ["Afrika", "Iran", "Asien", "Savanne", "Graslandschaft"], "mm": ["Afrika", "Iran (Asien)", "Savanne", "Graslandschaft"]}, {"h": "Ein schneller Jäger", "t": "Der Gepard ist das **schnellste Tier an Land**. Er kann fast 100 Kilometer pro Stunde schnell rennen. Das ist so schnell wie ein Auto auf der Landstraße. Lange hält er das aber nicht durch, nicht einmal eine Minute. Geparden jagen am Tag. Sie fressen vor allem Gazellen und andere kleine Antilopen.", "q": "Wie und was jagt der Gepard?", "keys": ["schnellste", "Tier", "Land", "100", "Kilometer", "Stunde", "Minute", "Tag", "Gazellen", "Antilopen"], "mm": ["schnellstes Landtier", "fast 100 km/h", "weniger als 1 Minute", "jagt am Tag", "Gazellen, Antilopen"]}, {"h": "Junge Geparden", "t": "Eine Gepardenmutter bekommt bis zu fünf Junge. Sie kommen an einem gut versteckten Platz zur Welt. Die Mutter zieht ihre Jungen **allein** groß. Sie zeigt ihnen, wie man jagt. Nach ungefähr eineinhalb Jahren sind die jungen Geparden selbstständig.", "q": "Wie wachsen junge Geparden auf?", "keys": ["fünf", "Junge", "versteckten", "Mutter", "allein", "jagt", "eineinhalb", "Jahren", "selbstständig"], "mm": ["bis zu 5 Junge", "versteckter Platz", "Mutter allein", "lernen jagen", "nach 1½ Jahren selbstständig"]}];
+const SEC=[{"h": "Aussehen", "t": "Der Gepard ist eine **Raubkatze**. Er hat einen schlanken Körper, lange, dünne Beine und einen kleinen Kopf. Sein Fell ist gelb mit vielen schwarzen Punkten. Vom Auge bis zum Maul läuft ein schwarzer Streifen. Er sieht aus wie eine Träne.", "q": "Wie sieht der Gepard aus?", "keys": ["Raubkatze", "schlanken", "Körper", "lange", "Beine", "gelb", "Punkten", "Streifen", "Träne"], "mm": ["Raubkatze", "schlanker Körper", "lange Beine", "gelbes Fell", "schwarze Punkte", "Tränen-Streifen"]}, {"h": "Lebensraum", "t": "Geparden leben vor allem in **Afrika**. Nur ganz wenige Tiere leben noch im Iran in Asien. Geparden mögen die **Savanne**. Das ist eine weite Graslandschaft mit wenigen Bäumen. Dort haben sie viel Platz zum Rennen.", "q": "Wo lebt der Gepard?", "keys": ["Afrika", "Iran", "Asien", "Savanne", "Graslandschaft"], "mm": ["Afrika", "Iran (Asien)", "Savanne", "Graslandschaft"]}, {"h": "Ein schneller Jäger", "t": "Der Gepard ist das **schnellste Tier an Land**. Er kann fast 100 Kilometer pro Stunde schnell rennen. Das ist so schnell wie ein Auto auf der Landstraße. Lange hält er das aber nicht durch, nicht einmal eine Minute. Geparden jagen am Tag. Sie fressen vor allem Gazellen und andere kleine Antilopen.", "q": "Wie schnell ist ein Gepard?", "keys": [], "mm": ["schnellstes Tier an Land", "fast 100 km/h", "so schnell wie ein Auto", "nicht einmal 1 Minute"]}, {"h": "Junge Geparden", "t": "Eine Gepardenmutter bekommt bis zu fünf Junge. Sie kommen an einem gut versteckten Platz zur Welt. Die Mutter zieht ihre Jungen **allein** groß. Sie zeigt ihnen, wie man jagt. Nach ungefähr eineinhalb Jahren sind die jungen Geparden selbstständig.", "q": "Wie wachsen junge Geparden auf?", "keys": ["fünf", "Junge", "versteckten", "Mutter", "allein", "jagt", "eineinhalb", "Jahren", "selbstständig"], "mm": ["bis zu 5 Junge", "versteckter Platz", "Mutter allein", "lernen jagen", "nach 1½ Jahren selbstständig"]}];
 const FAKE=["Wann wurde der Gepard entdeckt?", "Wie viele Zähne hat der Gepard?"];
 
 /* Navigation */
@@ -344,7 +353,7 @@ document.querySelectorAll('#ganz p[data-t]').forEach(p=>{
   p.innerHTML=richText(SEC[+p.dataset.t].t).map(x=>x.startsWith('<b>')?x:'<span class="fz">'+x+'</span>').join('');
 });
 const ganz=document.getElementById('ganz');
-document.getElementById('ganzBtn').onclick=e=>{ganz.classList.toggle('blur');e.target.textContent=ganz.classList.contains('blur')?'Ganzen Text zeigen':'Wieder überfliegen';};
+document.getElementById('ganzBtn').onclick=e=>{ganz.classList.toggle('blur');e.target.textContent=ganz.classList.contains('blur')?'Ganzen Text zeigen':'Text überfliegen';};
 
 /* Schritt 2: Fragen sammeln */
 let Q=[];const qList=document.getElementById('qList'),qIn=document.getElementById('qIn');
@@ -374,26 +383,28 @@ function pick3(b,q){
 }
 show3(0);
 
-/* Schritt 4: Schluesselwoerter */
-let a4=0;const marks=SEC.map(()=>new Set());let showSol=false;
-const tabs4=document.getElementById('tabs4'),txt4=document.getElementById('txt4'),rand4=document.getElementById('rand4'),cnt4=document.getElementById('cnt4');
-SEC.forEach((s,i)=>{const b=document.createElement('button');b.textContent='Abschnitt '+(i+1);b.onclick=()=>{showSol=false;show4(i)};tabs4.appendChild(b)});
+/* Schritt 4: Markieren durch Ziehen */
+let a4=0;const marks=SEC.map(()=>new Set());
+const tabs4=document.getElementById('tabs4'),txt4=document.getElementById('txt4'),rand4=document.getElementById('rand4');
+SEC.forEach((s,i)=>{const b=document.createElement('button');b.textContent='Abschnitt '+(i+1);b.onclick=()=>show4(i);tabs4.appendChild(b)});
+let words4=[];
 function show4(i){a4=i;[...tabs4.children].forEach((b,k)=>b.classList.toggle('on',k===i));
   rand4.innerHTML='<span>W-Frage:</span><div class="wq">'+SEC[i].q+'</div>';
-  const keys=SEC[i].keys.map(k=>k.toLowerCase());
-  let idx=0;txt4.innerHTML='<h4>'+SEC[i].h+'</h4>';
-  SEC[i].t.replace(/\*\*/g,'').split(' ').forEach(w=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;const id=idx++;
-    if(marks[i].has(id))sp.classList.add('m');
-    if(showSol&&keys.includes(norm(w)))sp.classList.add('sol');
-    sp.onclick=()=>{marks[i].has(id)?marks[i].delete(id):marks[i].add(id);sp.classList.toggle('m');count4()};
-    txt4.appendChild(sp);txt4.appendChild(document.createTextNode(' '));});
-  count4();}
-function count4(){const keys=SEC[a4].keys.map(k=>k.toLowerCase());
-  const sp=[...txt4.querySelectorAll('.w')];const hit=sp.filter(s=>s.classList.contains('m')&&keys.includes(norm(s.textContent))).length;
-  const tot=sp.filter(s=>keys.includes(norm(s.textContent))).length;const extra=sp.filter(s=>s.classList.contains('m')&&!keys.includes(norm(s.textContent))).length;
-  cnt4.innerHTML='Markiert: <b>'+(hit+extra)+'</b> Wörter'+(showSol?' · davon im Lösungsvorschlag: <b>'+hit+' von '+tot+'</b>':'');}
-document.getElementById('sol4').onclick=()=>{showSol=!showSol;show4(a4)};
-document.getElementById('clr4').onclick=()=>{marks[a4].clear();show4(a4)};
+  txt4.innerHTML='<h4>'+SEC[i].h+'</h4>';words4=[];
+  SEC[i].t.replace(/\*\*/g,'').split(' ').forEach((w,id)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;sp.dataset.i=id;
+    words4.push(sp);txt4.appendChild(sp);txt4.appendChild(document.createTextNode(' '));});paint();}
+function paint(){const on=k=>marks[a4].has(k)||(drag&&k>=Math.min(drag.s,drag.e)&&k<=Math.max(drag.s,drag.e));
+  words4.forEach((sp,k)=>{sp.classList.toggle('m',!!on(k));sp.classList.toggle('mr',!!(on(k)&&on(k+1)))})}
+let drag=null;
+function wAt(e){const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.classList&&t.classList.contains('w')&&txt4.contains(t)?+t.dataset.i:null}
+txt4.addEventListener('pointerdown',e=>{const i=wAt(e);if(i===null)return;e.preventDefault();drag={s:i,e:i,moved:false};paint();});
+window.addEventListener('pointermove',e=>{if(!drag)return;const i=wAt(e);if(i!==null&&i!==drag.e){drag.e=i;drag.moved=true;paint();}});
+window.addEventListener('pointerup',()=>{if(!drag)return;const lo=Math.min(drag.s,drag.e),hi=Math.max(drag.s,drag.e);
+  if(!drag.moved&&marks[a4].has(lo)){ // Tippen auf Markierung: zusammenhaengende Markierung loeschen
+    let a=lo,b=lo;while(marks[a4].has(a-1))a--;while(marks[a4].has(b+1))b++;for(let k=a;k<=b;k++)marks[a4].delete(k);}
+  else for(let k=lo;k<=hi;k++)marks[a4].add(k);
+  drag=null;paint();});
+document.getElementById('clr4').onclick=()=>{marks[a4].clear();paint()};
 show4(0);
 
 /* Schritt 5: Mindmap */
@@ -414,10 +425,10 @@ function buildMM(){mm.innerHTML='';steps5=[];
     const words=s.q.split(' ');const half=Math.ceil(words.length/2);
     [words.slice(0,half).join(' '),words.slice(half).join(' ')].forEach((ln,k)=>{const t=el('text',{x:P.x,y:P.y-6+k*30,'text-anchor':'middle','font-size':27,'font-weight':700,fill:'#fff'},gm);t.textContent=ln});
     const gs=el('g',{class:'n hide'});
-    const n=s.mm.length,sx=P.x+P.side*345;
+    const n=s.mm.length,sx=P.x+P.side*318;
     s.mm.forEach((w,k)=>{const y=P.y+(k-(n-1)/2)*48;
-      el('line',{x1:P.x+P.side*160,y1:P.y,x2:sx-P.side*95,y2:y,stroke:COL[i],'stroke-width':4},gs);
-      const t=el('text',{x:sx,y:y+8,'text-anchor':'middle','font-size':25,fill:'#1F2A44'},gs);t.textContent=w;
+      el('line',{x1:P.x+P.side*160,y1:P.y,x2:sx-P.side*88,y2:y,stroke:COL[i],'stroke-width':4},gs);
+      const t=el('text',{x:sx,y:y+8,'text-anchor':'middle','font-size':23,fill:'#1F2A44'},gs);t.textContent=w;
       const bb=t.getBBox();const r=el('rect',{x:bb.x-12,y:bb.y-5,width:bb.width+24,height:bb.height+10,rx:14,fill:'#fff',stroke:COL[i],'stroke-width':3},gs);gs.insertBefore(r,t);});
     gm.style.cursor='pointer';gm.onclick=()=>gs.classList.toggle('hide');
     steps5.push(gm,gs);});
