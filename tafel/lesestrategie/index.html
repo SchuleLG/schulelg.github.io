@@ -121,7 +121,10 @@ ol.auftrag li.on{opacity:1}
 #mm .hide{opacity:0;pointer-events:none}
 #mm text{font-family:"Andika",sans-serif}
 /* Pruefen */
-.pr{display:flex;gap:30px;width:1100px;align-items:flex-start}
+.pr{display:flex;gap:30px;width:1200px;align-items:flex-start}
+#prList{display:flex;flex-direction:column;gap:9px}
+.grp{margin:6px 0 0;font-size:24px;color:var(--soft);text-align:left}
+#s8 .qa{font-size:26px;padding:7px 18px}
 .pr>div{flex:1;display:flex;flex-direction:column;gap:12px}
 .pr h3{margin:0;font-size:32px;color:var(--orange);text-align:left}
 .qa{display:flex;align-items:center;gap:16px;background:var(--night2);border-radius:16px;padding:10px 18px;font-size:28px;text-align:left;cursor:pointer;border-left:12px solid var(--grey)}
@@ -258,7 +261,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <section class="screen top" id="s8">
   <div class="shead"><div class="badge"><svg viewBox="0 0 100 80"><rect x="4" y="8" width="56" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="6"/><path d="M14 44 L10 58 L26 44Z" fill="currentColor"/><rect x="40" y="34" width="56" height="34" rx="10" fill="currentColor"/><text x="68" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#34476E">✓</text></svg><span>Schritt 6</span></div><h2>Ich überprüfe und teile mein neues Wissen</h2></div>
   <div class="pr">
-    <div><h3>Sind unsere Fragen beantwortet?</h3><div id="prList"></div><div class="more" id="more">Für offene Fragen brauchen wir einen weiteren Text, zum Beispiel: <a href="https://klexikon.zum.de/wiki/Gepard" target="_blank" rel="noopener">Klexikon: Gepard</a></div></div>
+    <div><h3>Sind alle Fragen beantwortet?</h3><div id="prList"></div><div class="more" id="more">Für offene Fragen brauchen wir einen weiteren Text, zum Beispiel: <a href="https://klexikon.zum.de/wiki/Gepard" target="_blank" rel="noopener">Klexikon: Gepard</a></div></div>
   </div>
   <p class="hint">Tippe auf eine Frage: ✓ beantwortet → ? noch offen</p>
 </section>
@@ -440,10 +443,14 @@ document.getElementById('mmReset').onclick=()=>{steps5.forEach(s=>s.classList.ad
 
 /* Schritt 6 */
 const prList=document.getElementById('prList'),more=document.getElementById('more');
-function renderPr(){if(!Q.length)['Wie schnell ist ein Gepard?','Was frisst ein Gepard?','Wie alt wird ein Gepard?'].forEach(t=>Q.push({t,s:0}));
-  prList.innerHTML='';Q.forEach(q=>{const d=document.createElement('div');d.className='qa';const lab=['tippen','✓ beantwortet','? noch offen'];
-    const up=()=>{d.className='qa'+(q.s===1?' yes':q.s===2?' no':'');d.innerHTML='<span>'+q.t+'</span><span class="st">'+lab[q.s]+'</span>';more.classList.toggle('on',Q.some(x=>x.s===2))};
-    d.onclick=()=>{q.s=(q.s+1)%3;up()};up();prList.appendChild(d)});}
+const PQ=SEC.map(x=>({t:x.q,s:0}));
+function renderPr(){if(!Q.length)['Was frisst ein Gepard?','Wie alt wird ein Gepard?'].forEach(t=>Q.push({t,s:0}));
+  prList.innerHTML='';
+  const groups=[['W-Fragen aus dem Text',PQ],['Unsere Fragen aus Schritt 2',Q.filter(q=>!PQ.some(p=>p.t.toLowerCase()===q.t.toLowerCase()))]];
+  groups.forEach(([title,arr])=>{if(!arr.length)return;const h=document.createElement('p');h.className='grp';h.textContent=title;prList.appendChild(h);
+    arr.forEach(q=>{const d=document.createElement('div');d.className='qa';const lab=['tippen','✓ beantwortet','? noch offen'];
+      const up=()=>{d.className='qa'+(q.s===1?' yes':q.s===2?' no':'');d.innerHTML='<span>'+q.t+'</span><span class="st">'+lab[q.s]+'</span>';more.classList.toggle('on',[...PQ,...Q].some(x=>x.s===2))};
+      d.onclick=()=>{q.s=(q.s+1)%3;up()};up();prList.appendChild(d)});});}
 document.querySelectorAll('.check').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
 
 /* Timer mit Sanduhr */
