@@ -166,8 +166,8 @@ const SVG={"Nase": "<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/
 /* Lautgetreue Wörter: [Emoji, Silben] – eigene Zeichnungen haben Vorrang */
 const W={Oma:['👵','O-ma'],Uhu:['🦉','U-hu'],Ufo:['🛸','U-fo'],Lama:['🦙','La-ma'],Limo:['🥤','Li-mo'],Sofa:['🛋️','So-fa'],Nase:['👃','Na-se'],
 Igel:['🦔','I-gel'],Esel:['🫏','E-sel'],Ofen:['🔥','O-fen'],Insel:['🏝️','In-sel'],Kamel:['🐫','Ka-mel'],Tomate:['🍅','To-ma-te'],Melone:['🍉','Me-lo-ne'],
-Salami:['🍕','Sa-la-mi'],Banane:['🍌','Ba-na-ne'],Ananas:['🍍','A-na-nas'],Hut:['🎩','Hut'],Mond:['🌙','Mond'],Nest:['🪺','Nest'],Zelt:['⛺','Zelt'],
-Pilz:['🍄','Pilz'],Ente:['🦆','En-te'],Kiwi:['🥝','Ki-wi'],Rose:['🌹','Ro-se'],Hose:['👖','Ho-se'],Dino:['🦕','Di-no'],Note:['🎵','No-te'],Tiger:['🐯','Ti-ger'],Wal:['🐋','Wal']};
+Salami:['🍕','Sa-la-mi'],Banane:['🍌','Ba-na-ne'],Ananas:['🍍','A-na-nas'],Hut:['🎩','Hut'],Nest:['🪺','Nest'],Zelt:['⛺','Zelt'],
+Pilz:['🍄','Pilz'],Ente:['🦆','En-te'],Kiwi:['🥝','Ki-wi'],Rose:['🌹','Ro-se'],Hose:['👖','Ho-se'],Dino:['🦕','Di-no'],Note:['🎵','No-te'],Wal:['🐋','Wal']};
 const WORDS=Object.keys(W);
 const art=w=>SVG[w]||W[w][0];
 const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
