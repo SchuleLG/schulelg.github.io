@@ -108,7 +108,7 @@ h1{font-size:clamp(34px,6vw,60px);margin:6px 0 0;font-weight:400}
 .lt .lp svg{width:100%;height:100%}
 .lt.vok b{background:var(--gold);border-radius:.15em;padding:0 .12em}
 .subtitle{font-size:clamp(22px,3vw,30px);margin:0 0 14px}
-.bigletter{font-size:clamp(60px,9vw,96px);line-height:1;color:var(--honig-dunkel)}
+.bigletter{font-size:clamp(60px,9vw,96px);line-height:1;color:var(--honig-dunkel);margin-bottom:.3em}
 .cross{position:relative;display:inline-block;color:#B9AC8E}
 .cross::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:.08em;background:#8b7b5c;transform:rotate(-30deg)}
 .opt .yn{font-size:clamp(40px,6vw,60px);line-height:1}
@@ -273,7 +273,7 @@ const G={
   round(X,w,R){const need=[...w].filter(c=>c.toLowerCase()===X.toLowerCase()).length;let lit=0;
    R.stage(`${pic(w)}<div class="letters">${[...w].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`);
    R.on('.letters button',b=>{if(b.classList.contains('lit'))return;if(b.dataset.c.toLowerCase()===X.toLowerCase()){b.classList.add('lit');if(++lit===need)R.win()}else R.miss(b)})}},
- silben:{t:()=>'Silben bauen',p:()=>'<span class="arc"><span class="s">Na</span><span class="s">se</span></span>',h:()=>'Tippe die Silben in der richtigen Reihenfolge an.',
+ silben:{t:()=>'Silben bauen',p:X=>syl(W[[L[X].pic,...L[X].pos].find(w=>W[w][1].includes('-'))][1]),h:()=>'Tippe die Silben in der richtigen Reihenfolge an.',
   pool:X=>L[X].pos.filter(w=>W[w][1].includes('-')),
   round(X,w,R){const parts=W[w][1].split('-');let n=0;
    R.stage(`${pic(w)}<div class="slots">${parts.map(()=>'<span class="slot"></span>').join('')}</div><div class="opts">${mix(parts.map((s,i)=>[s,i])).map(([s,i])=>`<button class="opt" data-s="${s}">${s}</button>`).join('')}</div>`);
@@ -283,7 +283,7 @@ const G={
   pool:X=>L[X].lesen,
   round(X,[w,a,b0],R){
    R.stage(`${pic(w)}<div class="sents">${mix([[a,1],[b0,0]]).map(([t,r])=>`<button class="sent" data-r="${r}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
-   R.on('.sent',b=>{if(b.dataset.r==='1'){b.classList.add('sel');b.querySelector('.box').textContent='✓';R.win()}else R.miss(b)})}}
+   R.on('.sent',b=>{if(b.dataset.r==='1'){b.classList.add('sel');b.querySelector('.box').innerHTML='<svg viewBox="0 0 24 24" style="width:80%;height:80%;display:block"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#3b2a14" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';R.win()}else R.miss(b)})}}
 };
 
 /* ---------- Ablauf ---------- */
