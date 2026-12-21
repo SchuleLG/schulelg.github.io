@@ -292,7 +292,7 @@ Schlitten:['🛷','Schlit-ten'],Schneemann:['⛄','Schnee-mann'],Schneeflocke:['
 Ski:['🎿','Ski'],Kakao:['☕','Ka-ka-o'],Eule:['🦉','Eu-le'],Fuchs:['🦊','Fuchs'],Igel:['🦔','I-gel'],Möhre:['🥕','Möh-re'],Hut:['🎩','Hut'],Elke:['🐝','El-ke'],
 Kugel:['','Ku-gel'],Mütze:['','Müt-ze'],Hase:['','Ha-se'],Esel:['','E-sel'],Kamel:['','Ka-mel'],Krone:['','Kro-ne'],Rabe:['','Ra-be'],Wolke:['','Wol-ke'],Rodel:['','Ro-del'],Kamin:['','Ka-min']};
 /* Silbenwörter: alle mit eigenen Zeichnungen */
-const SYL=['Kerze','Kakao','Kugel','Geschenk','Engel','Hase','Igel','Esel','Kamel','Krone','Laterne','Rabe','Wolke','Rodel','Kamin','Pinguin'];
+const SYL=['Kerze','Kakao','Kugel','Geschenk','Engel','Hase','Igel','Esel','Kamel','Krone','Laterne','Wolke','Rodel','Kamin','Pinguin'];
 const art=w=>w==='Elke'?`<img src="${ELKE}" alt="" style="width:80%;height:auto">`:(SVG[w]||W[w][0]);
 const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
 const syl=t=>t.split(' ').map(w=>'<span class="arc">'+w.split('-').map(s=>`<span class="s">${s}</span>`).join('')+'</span>').join(' ');
@@ -367,7 +367,7 @@ const spots=w=>{const lo=w.toLowerCase(),r=[];for(let i=0;i<lo.length;i++){if(!'
 const LEVELS=[
 {n:1,name:'Buchstaben',ex:'Aa',ex2:[
  {id:'anlaut',t:'Welchen Laut hörst du?',p:'<span class="big">M</span>ond',st:'⭐',h:'Sprich das Wort langsam. Welchen Laut hörst du am Anfang?',
-  pool:()=>['Kerze','Mond','Engel','Igel','Esel','Rabe','Hase','Kugel','Geschenk','Laterne','Kamel','Wolke','Rodel','Kamin','Pinguin'],
+  pool:()=>['Kerze','Mond','Engel','Igel','Esel','Hase','Kugel','Geschenk','Laterne','Kamel','Wolke','Kamin','Pinguin'],
   round(w,R){const r=w[0],o=mix([r,...mix('SKMETGPNARLFOIHB'.split('').filter(c=>c!==r)).slice(0,2)]);
    R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join('')}</div>`);
    R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
@@ -375,13 +375,13 @@ const LEVELS=[
   pool:()=>[pick([['S','ZFE'],['K','HXR'],['M','NWV'],['T','FLI'],['E','FAB'],['L','IT'],['N','MHU'],['A','EOR']])],
   round([X,D],R){catcher(R,X+' '+X.toLowerCase(),()=>{const ok=Math.random()<.45;const c=ok?X:pick(D.split(''));return [Math.random()<.5?c:c.toLowerCase(),ok]})}},
  {id:'leuchter',t:'Welcher Leuchter fehlt?',p:'St<span class="gap"></span>rn',st:'🕯️',h:'Welcher Leuchter passt in die Lücke?',
-  pool:()=>['Stern','Kerze','Mond','Hut','Laterne','Kakao','Rabe','Hase','Igel','Esel','Kamel','Kamin','Rodel','Kugel','Geschenk','Krone'],
+  pool:()=>['Stern','Kerze','Mond','Hut','Laterne','Kakao','Hase','Igel','Esel','Kamel','Kamin','Rodel','Kugel','Geschenk','Krone'],
   round(w,R){const s=spots(w),k=pick(s),r=w[k],first=k===0,o=mix([r.toLowerCase(),...mix(VOWELS.filter(v=>v!==r.toLowerCase())).slice(0,2)]).map(c=>first?c.toUpperCase():c);
    R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}" style="background:var(--gold);border-color:var(--gold2)">${c}</button>`).join('')}</div>`);
    R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');const g=$('#gp');g.textContent=r;g.classList.add('fill');R.win()}else R.miss(b)})}},
  {id:'geschenke',t:'Geschenke packen',p:'🎁 K',st:'🎀',h:'Sprich das Wort. Zieh das Bild in das Geschenk mit dem passenden Anfangslaut.',one:1,
-  pool:()=>{const G={K:['Kerze','Kugel','Kakao','Kamel','Kamin','Krone'],E:['Esel','Engel'],R:['Rabe','Rodel']};
-   const two=['E','R'],L=mix(['K',...two]);return [[L,mix([...mix(G.K).slice(0,2),...G[two[0]],...G[two[1]]])]]},
+  pool:()=>{const G={K:['Kerze','Kugel','Kakao','Kamel','Kamin','Krone'],E:['Esel','Engel'],H:['Hase'],L:['Laterne'],M:['Mond'],W:['Wolke'],P:['Pinguin']};
+   const x=pick(['H','L','M','W','P']),L=mix(['K','E',x]);return [[L,mix([...mix(G.K).slice(0,3),...G.E,...G[x]])]]},
   round([L,cards],R){let i=0;
    R.stage(`<p class="gleft" id="gl"></p><div id="gc"></div><div class="giftrow">${L.map((c,k)=>`<button class="gift dz" data-c="${c}"><span class="lid" style="background:${GIFTC[k]}"></span><span class="box" style="background:${GIFTC[k]}">${c}</span></button>`).join('')}</div>`);
    const next=()=>{if(i===cards.length)return R.win();const w=cards[i];$('#gl').textContent=`Noch ${cards.length-i} Bilder`;
@@ -428,7 +428,7 @@ const LEVELS=[
  {id:'bauen',t:'Silben-Zug',p:'🚂 '+syl('Ro-del'),st:'🚂',h:'Zieh die Silben in die Waggons. Dann fährt der Zug los!',
   pool:()=>MULTI,
   round(w,R){R.stage(pic(w));buildOrder(R,W[w][1].split('-'),'',true)}},
- {id:'angeln',t:'Eisangeln',p:'🎣 '+syl('Ra-be'),st:'🐟',h:'Angle den Fisch mit dem passenden Wort. Tippe ihn an.',
+ {id:'angeln',t:'Eisangeln',p:'🎣 '+syl('Ha-se'),st:'🐟',h:'Angle den Fisch mit dem passenden Wort. Tippe ihn an.',
   pool:()=>SYL,
   round(w,R){const others=mix(SYL.filter(x=>x!==w)).sort((a,b)=>(b[0]===w[0])-(a[0]===w[0])).slice(0,2),fish=mix([w,...others]),cols=mix(FISHC);
    R.stage(`${pic(w)}<div class="pond">${fish.map((x,i)=>{const dir=i%2,top=6+i*31,d=8+Math.random()*4;
@@ -456,7 +456,7 @@ const LEVELS=[
  {id:'satzbild',t:'Welcher Satz passt?',p:'🐧 ✓',st:'🎄',h:'Welcher Satz passt zum Bild?',
   pool:()=>[['Pinguin','Der Pin-gu-in rutscht auf dem Po.','Das Ka-mel rutscht auf dem Po.'],['Hase','Der Ha-se hat kal-te Oh-ren.','Die Ku-gel hat kal-te Oh-ren.'],
    ['Esel','Der E-sel singt ein Weih-nachts-lied.','Die Wol-ke singt ein Weih-nachts-lied.'],['Engel','Der En-gel lacht laut.','Der Ra-be lacht laut.'],
-   ['Kakao','Im Ka-ka-o schwimmt ein Keks.','Im Ka-min schwimmt ein Keks.'],['Rabe','Der Ra-be trägt ei-nen Schal.','Der I-gel trägt ei-nen Schal.'],
+   ['Kakao','Im Ka-ka-o schwimmt ein Keks.','Im Ka-min schwimmt ein Keks.'],['Pinguin','Der Pin-gu-in trägt ei-nen Schal.','Der I-gel trägt ei-nen Schal.'],
    ['Kamel','Das Ka-mel will Ski fah-ren.','Der Ha-se will Ski fah-ren.'],['Igel','Der I-gel schnarcht im Laub.','Der E-sel schnarcht im Laub.'],
    ['Krone','Die Kro-ne ist dem Kö-nig zu groß.','Die Ker-ze ist dem Kö-nig zu groß.'],['Wolke','Die Wol-ke niest Schnee.','Die Kro-ne niest Schnee.']],
   round([w,a,b0],R){R.stage(`${pic(w)}<div class="sents">${mix([[a,1],[b0,0]]).map(([t,r])=>`<button class="sent" data-r="${r}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
