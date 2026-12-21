@@ -290,9 +290,9 @@ Glocke:['🔔','Glo-cke'],Pinguin:['🐧','Pin-gu-in'],Nuss:['🌰','Nuss'],Apfe
 Keks:['🍪','Keks'],Feuer:['🔥','Feu-er'],Orange:['🍊','O-ran-ge'],Socke:['🧦','So-cke'],Schal:['🧣','Schal'],Handschuh:['🧤','Hand-schuh'],
 Schlitten:['🛷','Schlit-ten'],Schneemann:['⛄','Schnee-mann'],Schneeflocke:['❄️','Schnee-flo-cke'],Weihnachtsmann:['🎅','Weih-nachts-mann'],
 Ski:['🎿','Ski'],Kakao:['☕','Ka-ka-o'],Eule:['🦉','Eu-le'],Fuchs:['🦊','Fuchs'],Igel:['🦔','I-gel'],Möhre:['🥕','Möh-re'],Hut:['🎩','Hut'],Elke:['🐝','El-ke'],
-Kugel:['','Ku-gel'],Mütze:['','Müt-ze'],Hase:['','Ha-se'],Esel:['','E-sel'],Kamel:['','Ka-mel'],Krone:['','Kro-ne'],Rabe:['','Ra-be'],Wolke:['','Wol-ke'],Rodel:['','Ro-del'],Kamin:['','Ka-min']};
+Kugel:['','Ku-gel'],Mütze:['','Müt-ze'],Hase:['','Ha-se'],Esel:['','E-sel'],Kamel:['','Ka-mel'],Krone:['','Kro-ne'],Rabe:['','Ra-be'],Wolke:['','Wol-ke'],Oma:['','O-ma'],Kamin:['','Ka-min']};
 /* Silbenwörter: alle mit eigenen Zeichnungen */
-const SYL=['Kerze','Kakao','Kugel','Geschenk','Engel','Hase','Igel','Esel','Kamel','Krone','Laterne','Wolke','Rodel','Kamin','Pinguin'];
+const SYL=['Kerze','Kugel','Geschenk','Engel','Hase','Igel','Esel','Kamel','Krone','Laterne','Wolke','Oma','Kamin','Pinguin'];
 const art=w=>w==='Elke'?`<img src="${ELKE}" alt="" style="width:80%;height:auto">`:(SVG[w]||W[w][0]);
 const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
 const syl=t=>t.split(' ').map(w=>'<span class="arc">'+w.split('-').map(s=>`<span class="s">${s}</span>`).join('')+'</span>').join(' ');
@@ -375,7 +375,7 @@ const LEVELS=[
   pool:()=>[pick([['S','ZFE'],['K','HXR'],['M','NWV'],['T','FLI'],['E','FAB'],['L','IT'],['N','MHU'],['A','EOR']])],
   round([X,D],R){catcher(R,X+' '+X.toLowerCase(),()=>{const ok=Math.random()<.45;const c=ok?X:pick(D.split(''));return [Math.random()<.5?c:c.toLowerCase(),ok]})}},
  {id:'leuchter',t:'Welcher Leuchter fehlt?',p:'St<span class="gap"></span>rn',st:'🕯️',h:'Welcher Leuchter passt in die Lücke?',
-  pool:()=>['Stern','Kerze','Mond','Hut','Laterne','Kakao','Hase','Igel','Esel','Kamel','Kamin','Rodel','Kugel','Geschenk','Krone'],
+  pool:()=>['Stern','Kerze','Mond','Hut','Laterne','Kakao','Hase','Igel','Esel','Kamel','Kamin','Oma','Kugel','Geschenk','Krone'],
   round(w,R){const s=spots(w),k=pick(s),r=w[k],first=k===0,o=mix([r.toLowerCase(),...mix(VOWELS.filter(v=>v!==r.toLowerCase())).slice(0,2)]).map(c=>first?c.toUpperCase():c);
    R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}" style="background:var(--gold);border-color:var(--gold2)">${c}</button>`).join('')}</div>`);
    R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');const g=$('#gp');g.textContent=r;g.classList.add('fill');R.win()}else R.miss(b)})}},
@@ -391,7 +391,7 @@ const LEVELS=[
     $$('.gift').forEach(g=>g.onclick=()=>put(g))};
    next()}},
  {id:'finden',t:'Finde den Buchstaben',p:'K<span class="lit">a</span>k<span class="lit">a</span>o',st:'🔔',h:'',
-  pool:()=>[['Kakao','a'],['Kakao','k'],['Laterne','e'],['Kerze','e'],['Engel','e'],['Esel','e'],['Pinguin','i'],['Pinguin','n'],['Kamel','a'],['Geschenk','e'],['Rodel','o'],['Krone','o'],['Kamin','i'],['Laterne','a']],
+  pool:()=>[['Kakao','a'],['Kakao','k'],['Laterne','e'],['Kerze','e'],['Engel','e'],['Esel','e'],['Pinguin','i'],['Pinguin','n'],['Kamel','a'],['Geschenk','e'],['Oma','m'],['Krone','o'],['Kamin','i'],['Laterne','a']],
   round([w,x],R){const need=[...w].filter(c=>c.toLowerCase()===x).length;let lit=0;
    R.stage(`${pic(w)}<p class="q">Tippe alle <span class="target">${x.toUpperCase()} ${x}</span> an.</p><div class="letters"${w.length>8?' style="font-size:.62em"':''}>${[...w].map(c=>`<button data-c="${c}"${w.length>8?' style="font-size:clamp(34px,5.6vw,56px)"':''}>${c}</button>`).join('')}</div>`);
    R.on('.letters button',b=>{if(b.classList.contains('lit'))return;if(b.dataset.c.toLowerCase()===x){b.classList.add('lit');if(++lit===need)R.win()}else R.miss(b)})}}
@@ -425,7 +425,7 @@ const LEVELS=[
      else{busy=true;setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove('open');x.innerHTML='❄'});busy=false},1100)}}})}}
 ]},
 {n:3,name:'Wörter',ex:syl('Ker-ze'),ex2:[
- {id:'bauen',t:'Silben-Zug',p:'🚂 '+syl('Ro-del'),st:'🚂',h:'Zieh die Silben in die Waggons. Dann fährt der Zug los!',
+ {id:'bauen',t:'Silben-Zug',p:'🚂 '+syl('O-ma'),st:'🚂',h:'Zieh die Silben in die Waggons. Dann fährt der Zug los!',
   pool:()=>MULTI,
   round(w,R){R.stage(pic(w));buildOrder(R,W[w][1].split('-'),'',true)}},
  {id:'angeln',t:'Eisangeln',p:'🎣 '+syl('Ha-se'),st:'🐟',h:'Angle den Fisch mit dem passenden Wort. Tippe ihn an.',
