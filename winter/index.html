@@ -348,20 +348,22 @@ const LEVELS=[
    R.on('.opt',b=>{if(+b.dataset.n===n){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}}
 ]},
 {n:4,name:'Sätze',ex:'Es schneit.',ex2:[
- {id:'satzbild',t:'Welcher Satz passt?',p:'⛄ ✓',st:'🎄',h:'Welcher Satz passt zum Bild?',
-  pool:()=>[['Schneemann','Der Schnee-mann hat ei-ne Möh-re.','Der Schnee-mann hat ei-ne Ker-ze.'],['Schlitten','Ich fah-re Schlit-ten.','Ich fah-re Ski.'],
-   ['Kerze','Die Ker-ze brennt.','Das Feu-er brennt.'],['Pinguin','Der Pin-gu-in rutscht.','Der Fuchs rutscht.'],['Geschenk','Das Ge-schenk ist für Ma-ma.','Der Ap-fel ist für Ma-ma.'],
-   ['Tanne','Die Tan-ne ist ge-schmückt.','Die Glo-cke ist ge-schmückt.'],['Handschuh','Ich zie-he Hand-schu-he an.','Ich zie-he So-cken an.'],['Weihnachtsmann','Der Weih-nachts-mann lacht.','Der Schnee-mann lacht.'],
-   ['Eule','Die Eu-le sitzt im Baum.','Der Fuchs sitzt im Baum.'],['Kakao','El-ke trinkt Ka-ka-o.','El-ke trinkt Saft.']],
+ {id:'satzbild',t:'Welcher Satz passt?',p:'🐧 ✓',st:'🎄',h:'Welcher Satz passt zum Bild?',
+  pool:()=>[['Pinguin','Der Pin-gu-in rutscht auf dem Po.','Das Ka-mel rutscht auf dem Po.'],['Hase','Der Ha-se hat kal-te Oh-ren.','Die Ku-gel hat kal-te Oh-ren.'],
+   ['Esel','Der E-sel singt ein Weih-nachts-lied.','Die Wol-ke singt ein Weih-nachts-lied.'],['Engel','Der En-gel hat Schluck-auf.','Der Ra-be hat Schluck-auf.'],
+   ['Kakao','Im Ka-ka-o schwimmt ein Keks.','Im Ka-min schwimmt ein Keks.'],['Rabe','Der Ra-be trägt ei-nen Schal.','Der I-gel trägt ei-nen Schal.'],
+   ['Kamel','Das Ka-mel will Ski fah-ren.','Der Ha-se will Ski fah-ren.'],['Igel','Der I-gel schnarcht im Laub.','Der E-sel schnarcht im Laub.'],
+   ['Krone','Die Kro-ne ist dem Kö-nig zu groß.','Die Ker-ze ist dem Kö-nig zu groß.'],['Wolke','Die Wol-ke niest Schnee.','Die Kro-ne niest Schnee.']],
   round([w,a,b0],R){R.stage(`${pic(w)}<div class="sents">${mix([[a,1],[b0,0]]).map(([t,r])=>`<button class="sent" data-r="${r}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
    R.on('.sent',b=>{if(b.dataset.r==='1'){b.classList.add('sel');b.querySelector('.box').innerHTML=CHECK;R.win()}else R.miss(b)})}},
  {id:'stimmt',t:'Stimmt das?',p:CHECK.replace('<svg','<svg style="height:1em"')+' '+CROSS.replace('<svg','<svg style="height:1em"'),st:'🍪',h:'Lies den Satz. Stimmt das oder stimmt das nicht?',
-  pool:()=>[['Im Win-ter ist es kalt.',1],['Schnee ist heiß.',0],['Ein Schnee-mann kann schmel-zen.',1],['Pin-gu-i-ne kön-nen flie-gen.',0],['Am Him-mel leuch-ten Ster-ne.',1],
-   ['Ei-ne Ker-ze ist aus Eis.',0],['Im Win-ter trägt man Hand-schu-he.',1],['Ein Ren-tier hat Flü-gel.',0],['Der Schlit-ten fährt im Schnee.',1],['El-ke trägt ei-ne Müt-ze.',1],['Der Mond ist grün.',0],['Ein I-gel schläft im Win-ter.',1]],
+  pool:()=>[['Pin-gu-i-ne tra-gen Ba-de-ho-sen.',0],['Ein I-gel hat Sta-cheln.',1],['Ein Schnee-mann liebt die Son-ne.',0],['Ren-tie-re fah-ren Ski.',0],
+   ['Im Win-ter ist es kalt.',1],['Ei-ne Ker-ze ist aus Eis.',0],['El-ke trägt ei-ne Müt-ze.',1],['Der Mond ist aus Kä-se.',0],['Kek-se kann man es-sen.',1],
+   ['Ein Ha-se hat lan-ge Oh-ren.',1],['Schnee ist warm wie Sup-pe.',0],['Ein Ka-mel hat ei-nen Hö-cker.',1],['El-ke hat ei-nen Bart.',1],['Ein Ra-be kann ko-chen.',0]],
   round([s,t],R){R.stage(`<div class="bigsent">${syl(s)}</div><div class="opts">${[[1,CHECK,'stimmt'],[0,CROSS,'stimmt nicht']].map(([v,i,l])=>`<button class="opt yn2" data-v="${v}">${i}<small>${l}</small></button>`).join('')}</div>`);
    R.on('.opt',b=>{if(+b.dataset.v===t){b.classList.add('sel');R.win()}else R.miss(b)})}},
  {id:'ordnen',t:'Satz bauen',p:syl('Es')+' '+syl('schneit.'),st:'☕',h:'Zieh die Wörter in die richtige Reihenfolge.',
-  pool:()=>['El-ke baut ei-nen Schnee-mann.','Wir fah-ren Schlit-ten.','Die Ker-ze brennt hell.','Der Pin-gu-in friert nicht.','Ma-ma backt Kek-se.','Am Baum hängt ein Stern.','Es schneit ganz viel.','Der Fuchs hat ei-nen Schal.'],
+  pool:()=>['Der Ra-be isst Kek-se.','El-ke rutscht auf dem Po.','Der E-sel trägt So-cken.','Der Schnee-mann niest.','O-ma tanzt im Schnee.','Der I-gel schnarcht laut.','Das Ka-mel friert.','Ein Pin-gu-in spielt Ball.'],
   round(s,R){R.stage('');buildOrder(R,s.split(' '),'words')}}
 ]},
 {n:5,name:'Geschichten',ex:'📖',ex2:[]}
