@@ -366,8 +366,8 @@ const spots=w=>{const lo=w.toLowerCase(),r=[];for(let i=0;i<lo.length;i++){if(!'
 
 const LEVELS=[
 {n:1,name:'Buchstaben',ex:'Aa',ex2:[
- {id:'anlaut',t:'Wie fängt es an?',p:'<span class="big">S</span>tern',st:'⭐',h:'Sprich das Wort. Welchen Buchstaben hörst du am Anfang?',
-  pool:()=>['Stern','Kerze','Mond','Engel','Igel','Esel','Rabe','Hase','Kugel','Geschenk','Laterne','Kamel','Wolke','Rodel','Kamin','Pinguin'],
+ {id:'anlaut',t:'Welchen Laut hörst du?',p:'<span class="big">M</span>ond',st:'⭐',h:'Sprich das Wort langsam. Welchen Laut hörst du am Anfang?',
+  pool:()=>['Kerze','Mond','Engel','Igel','Esel','Rabe','Hase','Kugel','Geschenk','Laterne','Kamel','Wolke','Rodel','Kamin','Pinguin'],
   round(w,R){const r=w[0],o=mix([r,...mix('SKMETGPNARLFOIHB'.split('').filter(c=>c!==r)).slice(0,2)]);
    R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join('')}</div>`);
    R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
@@ -379,7 +379,7 @@ const LEVELS=[
   round(w,R){const s=spots(w),k=pick(s),r=w[k],first=k===0,o=mix([r.toLowerCase(),...mix(VOWELS.filter(v=>v!==r.toLowerCase())).slice(0,2)]).map(c=>first?c.toUpperCase():c);
    R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}" style="background:var(--gold);border-color:var(--gold2)">${c}</button>`).join('')}</div>`);
    R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');const g=$('#gp');g.textContent=r;g.classList.add('fill');R.win()}else R.miss(b)})}},
- {id:'geschenke',t:'Geschenke packen',p:'🎁 K',st:'🎀',h:'Zieh jedes Bild in das Geschenk mit dem passenden Anfangsbuchstaben.',one:1,
+ {id:'geschenke',t:'Geschenke packen',p:'🎁 K',st:'🎀',h:'Sprich das Wort. Zieh das Bild in das Geschenk mit dem passenden Anfangslaut.',one:1,
   pool:()=>{const G={K:['Kerze','Kugel','Kakao','Kamel','Kamin','Krone'],E:['Esel','Engel'],R:['Rabe','Rodel']};
    const two=['E','R'],L=mix(['K',...two]);return [[L,mix([...mix(G.K).slice(0,2),...G[two[0]],...G[two[1]]])]]},
   round([L,cards],R){let i=0;
