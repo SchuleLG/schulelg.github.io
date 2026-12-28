@@ -120,20 +120,28 @@ button img,.pic img,.train img{pointer-events:none}
 h1{color:var(--nacht)}
 
 /* Treppe */
+@media (max-height:830px) and (min-width:701px){#home h1{font-size:46px!important;margin:0!important;line-height:1.25}#home .bubble{font-size:26px!important;padding:8px 20px!important;line-height:1.4}#home .hello{margin:0 0 4px!important}#home{padding-top:8px!important;padding-bottom:8px!important}}
 .stairs{display:flex;align-items:flex-end;gap:18px;width:100%;max-width:1000px;margin-top:4px}
-.stairs .elke{width:clamp(110px,15vw,170px);flex:none;align-self:flex-end}
+.stairs .elke{width:clamp(110px,15vw,170px);flex:none;align-self:flex-end;position:relative;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.elke img{display:block;width:100%;height:auto}
+.elke img.hops{animation:hops .5s ease-out}
+@keyframes hops{35%{transform:translateY(-22px) rotate(-5deg)}70%{transform:translateY(0) scale(1.05,.94)}}
+.elke .sagt{position:absolute;z-index:6;bottom:calc(100% + 16px);left:0;width:max-content;max-width:min(430px,86vw);background:#fff;border:3px solid #f0b429;border-radius:24px;padding:12px 20px 14px;font-size:clamp(25px,3vw,34px);line-height:1.5;text-align:left;color:inherit;box-shadow:0 8px 20px rgba(52,84,130,.28);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(10px) scale(.92);transform-origin:60px 100%;transition:.22s}
+.elke .sagt.on{visibility:visible;opacity:1;transform:none}
+.elke .sagt::after{content:"";position:absolute;left:52px;bottom:-13px;width:20px;height:20px;background:#fff;border:solid #f0b429;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.flug{position:fixed;z-index:50;left:0;top:0;pointer-events:none}
 .step{flex:1;border:none;border-radius:22px 22px 10px 10px;background:linear-gradient(#fff,#e2edfa);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:30px 6px 14px;position:relative;color:var(--braun)}
 .step:active{transform:translateY(3px)}
 .step::before,.tile::before{content:"";position:absolute;left:-3%;width:106%;top:-15px;height:42px;background:var(--b-haube) 0 0/100% 100%;pointer-events:none}
-.step .flake img{width:clamp(58px,8vw,88px);height:auto;display:block}
-.step .n,.step .cnt{white-space:nowrap}.step .cnt{margin-top:auto;display:inline-flex;align-items:center;gap:.25em}.step .cnt img{width:1.2em;height:1.2em}
+.step .flake img{width:62px;height:62px;object-fit:contain;display:block}
+.step{gap:4px}.step .ex{min-height:0!important}.step .n,.step .cnt{white-space:nowrap}.step .cnt{margin-top:auto;display:inline-flex;align-items:center;gap:.25em}.step .cnt img{width:1.2em;height:1.2em}
 .tiles{gap:30px 20px!important;margin-top:16px}.tile{padding-top:34px!important}
 .step .flake{font-size:clamp(34px,4.6vw,48px);line-height:1}
 .step .n{font-size:clamp(20px,2.6vw,26px)}
 .step .ex{font-size:clamp(24px,3.4vw,36px);line-height:1.15;text-align:center;min-height:2.4em;display:flex;align-items:center}
 .step .cnt{font-size:clamp(18px,2.2vw,22px);background:var(--eis);border-radius:1em;padding:.1em .7em}
 .step .cnt.full{background:var(--gold)}
-@media (max-width:700px){.stairs{flex-direction:column;align-items:stretch}.stairs .elke{align-self:center}.step{min-height:0!important;flex-direction:row;justify-content:space-between;padding:24px 18px 10px}.step .ex{min-height:0}.stairs{gap:24px}.step .cnt{margin:0!important}}
+@media (max-width:700px){.stairs{flex-direction:column;align-items:stretch}.stairs .elke{align-self:center}.elke .sagt{left:50%;transform:translate(-50%,10px)}.elke .sagt.on{transform:translate(-50%,0)}.elke .sagt::after{left:calc(50% - 10px)}.step{min-height:0!important;flex-direction:row;justify-content:space-between;padding:24px 18px 10px}.step .ex{min-height:0}.stairs{gap:24px}.step .cnt{margin:0!important}}
 .albumbtn{margin-top:20px}
 
 /* Übungs-Kacheln */
@@ -274,7 +282,7 @@ h1{color:var(--nacht)}
 
 <section class="screen" id="home">
   <h1>Winterlesen mit Elke</h1>
-  <div class="hello"><div class="bubble" style="--x:0">Frohe Weihnachten! Steig die Schneeflocken-Treppe hoch. Fang dort an, wo du dich wohlfühlst.</div></div>
+  <div class="hello"><div class="bubble" style="--x:0"><span id="gruss">Frohe Weihnachten!</span> Steig die Schneeflocken-Treppe hoch. Fang dort an, wo du dich wohlfühlst.</div></div>
   <div class="stairs" id="stairs"></div>
   <button class="go blue albumbtn" id="toAlbum">Mein Winteralbum</button>
 </section>
@@ -546,8 +554,25 @@ const PV={fangen1:auf('ball','S'),geschenke:`<span class="on">${im('geschenk0')}
 LEVELS.forEach(L=>L.ex2.forEach(e=>{e.st=im(ST[e.id]);if(PV[e.id])e.p=PV[e.id]}));
 const ALL=LEVELS.flatMap(L=>L.ex2.map(e=>({...e,lv:L.n})));
 const view=v=>{['home','level','album','game','end'].forEach(k=>$('#'+k).hidden=k!==v);scrollTo(0,0);if(v!=='game'&&rafId){cancelAnimationFrame(rafId);rafId=null}};
-const drawHome=()=>{$('#stairs').innerHTML=`<img class="elke" src="${ELKE}" alt="Elke">`+LEVELS.map((L,i)=>{const n=L.ex2.length,d=L.ex2.filter(e=>done[e.id]).length;
-  return `<button class="step" data-l="${i}" style="min-height:${225+i*41}px"><span class="flake">${im(['Stern','Schneemann','lokganz','Tanne','Buch'][i])}</span><span class="n">Stufe ${L.n}</span><span class="ex">${i===2?syl('Ker-ze'):i===1?syl('Ma')+'&nbsp;'+syl('Me'):STEP_HINT[i]}</span><span class="cnt${d===n?' full':''}">${im('Stern')} ${d} / ${n}</span></button>`}).join('');view('home')};
+/* Elke antippen: Sprüche mit Silbenbögen, gemischt, nie zweimal hintereinander */
+const SPRUCH=['Ho, ho, ho!','Hal-lo, schön dich zu se-hen!','Hi, wol-len wir zu-sam-men le-sen?','Hi-hi, das kit-zelt!','Huch! Du hast mich ge-weckt!','Oh nein, mein Bart ist vol-ler Kek-se!','Hast du mei-ne Müt-ze ge-se-hen? Ach, da ist sie!','Brrr, mein Po ist kalt!','Summ, summ, ho, ho, summ!','Lies los, du kannst das!','Toll, dass du da bist!','Le-sen macht schlau!','Kannst du auch sum-men? Sssss!','Hüpf drei-mal hoch!','Mach mal ein lau-tes Ho, ho, ho!'];
+let sack=[],zuletzt='',tipps=0,fliegt=false,sagtT;
+const sagt=t=>{const b=$('#elke .sagt');if(!b)return;b.innerHTML=syl(t);b.classList.add('on');clearTimeout(sagtT);sagtT=setTimeout(()=>b.classList.remove('on'),9000)};
+const rundflug=()=>{const i=$('#elke img'),r=i.getBoundingClientRect(),w=innerWidth,h=innerHeight,f=i.cloneNode();
+ fliegt=true;$('#elke .sagt').classList.remove('on');f.className='flug';f.style.width=r.width+'px';document.body.append(f);i.style.visibility='hidden';
+ const at=(x,y,d,s=1)=>({transform:`translate(${x}px,${y}px) rotate(${d}deg) scale(${s})`}),R=w-r.width-10;
+ const ende=()=>{f.remove();i.style.visibility='';fliegt=false;sagt('Hui, mir ist ganz schwin-de-lig!')};
+ f.animate([at(r.left,r.top,0),at(w*.2,h*.12,-14),at(w*.55,h*.02,8),at(R,h*.2,24),at(R*.85,h*.55,200,.85),at(w*.45,h*.4,360,.8),at(w*.25,h*.1,345,.9),at(r.left,r.top,360)],{duration:3600,easing:'ease-in-out'}).onfinish=ende};
+document.addEventListener('click',e=>{const k=e.target.closest('#elke');
+ if(!k){const b=$('#elke .sagt');if(b)b.classList.remove('on');return}
+ if(fliegt)return;
+ if(++tipps%10===0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)return rundflug();
+ if(!sack.length){sack=mix(SPRUCH);if(sack[sack.length-1]===zuletzt)sack.reverse()}
+ zuletzt=sack.pop();const i=k.querySelector('img');i.classList.remove('hops');void i.offsetWidth;i.classList.add('hops');sagt(zuletzt)});
+/* Gruß je nach Monat */
+{const m=new Date().getMonth();$('#gruss').textContent=m===11?'Frohe Weihnachten!':m===0?'Frohes neues Jahr!':'Hallo!'}
+const drawHome=()=>{$('#stairs').innerHTML=`<button class="elke" id="elke" aria-label="Elke antippen"><img src="${ELKE}" alt="Elke" draggable="false"><span class="sagt" aria-live="polite"></span></button>`+LEVELS.map((L,i)=>{const n=L.ex2.length,d=L.ex2.filter(e=>done[e.id]).length;
+  return `<button class="step" data-l="${i}" style="min-height:${252+i*28}px"><span class="flake">${im(['Stern','Schneemann','lokganz','Tanne','Buch'][i])}</span><span class="n">Stufe ${L.n}</span><span class="ex">${i===2?syl('Ker-ze'):i===1?syl('Ma')+'&nbsp;'+syl('Me'):STEP_HINT[i]}</span><span class="cnt${d===n?' full':''}">${im('Stern')} ${d} / ${n}</span></button>`}).join('');view('home')};
 $('#stairs').onclick=e=>{const s=e.target.closest('[data-l]');if(s)location.hash='s'+(+s.dataset.l+1)};
 let L=null,cur=null,items=[],ri=0,res=[];
 const showLevel=()=>{$('#lvTitle').textContent=`Stufe ${L.n}: ${L.name}`;
