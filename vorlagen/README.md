@@ -7,6 +7,7 @@
 - `winterlesen/zeichnen/` Zeichencode: `mal.py` = Malstil (Funktion `P` malt eine Fläche mit Volumen, Randschatten, Kontur; `eye`, `cheek`, `snowcap`, `glow` ...), `bilder.py` = Wortbilder, `teile.py` = Szenen und Teile
 - `winterlesen/winter_src.html` Quelltext von Winterlesen, `build.py` baut `winter/index.html`
 - `winterlesen/test/t3.py` spielt alle Übungen automatisch durch, `schau.py` macht Bilder für Tablet (t), hochkant (p), Handy (m)
+- `additionsgeschichten/` Mathe: 10 Kinder, Zählbiene, Eichel, Eichhörnchen, Bus und 3 Szenen (`bilder/`), Zeichencode (`zeichnen/teile.py`), Quelltext (`additionsgeschichten_src.html`), `build.py` baut `additionsgeschichten/`, `test/spielen.py t|b|p|m` spielt alles durch
 - `deutsch/` Quelltexte von „Deutsch mit Elke“, `build.py` baut `deutsch/`; `bilder/` und `pics*.py` = ältere Bilder im alten Stil
 - `elke/` Elke im Original und als Weihnachts-Elke (nie neu zeichnen)
 

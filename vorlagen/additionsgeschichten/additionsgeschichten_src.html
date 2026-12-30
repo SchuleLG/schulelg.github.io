@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Additionsgeschichten mit Elke · Bienenklasse</title>
+<style>
+@font-face{font-family:Grund;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+:root{color-scheme:light;--braun:#3b2a14;--honig:#f6b928;--hell:#fff6dc;--rand:#e4d3a8;--erst:#3f78b8;--dazu:#cc5145;--jetzt:#7a5230;--gruen:#3e9b4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--hell);color:var(--braun);font-family:Grund,ui-rounded,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+img{-webkit-user-drag:none;pointer-events:none;display:block}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:10px 14px 12px;gap:10px;overflow:hidden auto}
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.top .mid{flex:1;display:flex;justify-content:center;align-items:center;gap:10px;min-width:0}
+.ic{width:58px;height:58px;flex:none;border-radius:50%;border:3px solid var(--braun);background:#fff;display:grid;place-items:center;padding:0}
+.ic svg{width:32px;height:32px}
+.ic:active,.big:active{transform:translateY(2px)}
+.thumb{width:92px;height:58px;padding:0;border-radius:16px;border:4px solid #fff;overflow:hidden;background-size:cover;box-shadow:0 2px 6px rgba(80,60,20,.25);position:relative}
+.thumb.on{border-color:var(--honig);box-shadow:0 0 0 3px var(--braun)}
+.thumb img{position:absolute;height:86%;left:50%;top:8%;transform:translateX(-50%)}
+.big{border:none;border-radius:999px;background:var(--honig);padding:.45em 1.1em;font-size:clamp(20px,2.3vw,36px);line-height:1.35;white-space:nowrap;box-shadow:0 5px 0 #c98a00;display:inline-flex;align-items:center;justify-content:center;gap:.4em}
+.big svg{width:1em;height:1em;flex:none}
+.big[disabled]{background:#e9dfc6;box-shadow:0 5px 0 #cfc2a0;color:#9b8c6c;cursor:default}
+/* Bühne */
+.wrap{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.st{position:relative;overflow:hidden;border-radius:26px;background:#cfe6ef;box-shadow:0 6px 16px rgba(90,70,30,.25)}
+.in{position:absolute;background-size:100% 100%}
+.in>*,.cont>*{position:absolute}
+.cont{inset:0}
+.fen{overflow:hidden;border-radius:12%}
+.fen img{position:absolute;width:112%;left:-6%;top:3%}
+.obj{padding:0;border:none;background:none;touch-action:none}
+.obj img{width:100%}
+.pop{animation:pop .45s backwards}
+@keyframes pop{from{transform:scale(.2);opacity:0}60%{transform:scale(1.12)}}
+.come{animation:come .8s backwards}
+@keyframes come{from{transform:translateX(420%);opacity:0}}
+.fly{animation:come .9s backwards,bob 1.5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -9%}}
+.cnt{animation:cnt .5s}
+@keyframes cnt{50%{transform:scale(1.35);filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 10px #ffd43b)}}
+.hop{animation:hop .55s 2}
+@keyframes hop{40%{transform:translateY(-14%) rotate(-4deg)}}
+.go{animation:go 2.1s ease-in both}
+@keyframes go{0%{transform:none}12%{transform:translateX(1%)}100%{transform:translateX(-75%)}}
+.freu .cont .obj{animation:hop .55s 3}
+.satz{position:absolute;left:50%;top:3%;transform:translateX(-50%);background:rgba(255,255,255,.94);border-radius:999px;padding:.15em .9em;font-size:clamp(22px,3vw,44px);white-space:nowrap;z-index:5;box-shadow:0 3px 8px rgba(60,40,10,.2)}
+.satz b{font-weight:400;border-bottom:.12em solid currentColor}
+/* Aufgabe */
+.bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.2vw,18px)}
+.bx{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lab{display:inline-flex;align-items:center;gap:.35em;font-size:clamp(20px,2.4vw,34px);line-height:1.3;color:var(--c)}
+.lab svg{width:1.5em;height:1.1em}
+.num{min-width:1.75em;height:1.55em;border:5px solid var(--c);border-radius:.3em;background:#fff;font-size:clamp(38px,5vw,76px);display:grid;place-items:center;line-height:1;color:var(--c);padding:0 .12em;font-family:inherit}
+.num.q{opacity:.55;border-style:dashed}
+.num.akt{opacity:1;box-shadow:0 0 0 6px #ffe08a;border-style:solid}
+.zei{font-size:clamp(38px,5vw,76px);height:1.55em;display:grid;place-items:center;line-height:1;min-width:.8em}
+.zei.aus{visibility:hidden}
+.erst{--c:var(--erst)}.dazu{--c:var(--dazu)}.jetzt{--c:var(--jetzt)}
+.zf{display:grid;grid-template-columns:repeat(5,1fr);width:clamp(150px,20vw,300px);border:3px solid var(--braun);border-radius:10px;background:#fff;overflow:hidden;justify-self:start}
+.zf i{aspect-ratio:1;border:1.5px solid #b9a77f;display:grid;place-items:center}
+.zf i:nth-child(5n+1){border-left:0}.zf i:nth-child(5n){border-right:0}
+.zf b{width:76%;height:76%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8db9ea,var(--erst) 60%);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.zf b.r{background:radial-gradient(circle at 35% 30%,#f3a196,var(--dazu) 60%)}
+.rechts{justify-self:end;display:flex;align-items:center;gap:10px}
+/* Bilder */
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,26px);width:100%;max-width:min(1500px,150vh);margin:0 auto}
+.sp{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.ra{width:100%;aspect-ratio:3/2;border-radius:24px;border:5px dashed var(--c);background:rgba(255,255,255,.65);display:grid;position:relative;padding:0;place-items:center;font-size:clamp(50px,7vw,100px);color:var(--c)}
+.ra.voll{border-style:solid}
+.ra.akt{box-shadow:0 0 0 7px #ffe08a}
+.ra>svg{width:46%}
+.karte{width:100%;aspect-ratio:3/2;padding:0;border:none;background:none;position:relative;touch-action:none;display:block;border-radius:19px}
+.karte .st{width:100%;height:100%;border-radius:19px;box-shadow:none}
+.tray{display:flex;justify-content:center;gap:clamp(12px,2.4vw,34px);flex:none;min-height:0}
+.tray .platz{width:clamp(100px,min(24vw,34vh),330px);aspect-ratio:3/2}
+.tray .karte .st{box-shadow:0 5px 12px rgba(80,60,20,.3);border:4px solid #fff}
+.zieh{z-index:90;position:relative;filter:drop-shadow(0 12px 14px rgba(60,40,10,.35))}
+.nein{animation:nein .5s}
+@keyframes nein{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.9vw,12px);width:100%;max-width:1000px;margin:0 auto;flex:none}
+.pad button{border:4px solid var(--rand);background:#fff;border-radius:18px;height:clamp(58px,10vh,92px);font-size:clamp(26px,3.8vw,48px);padding:0;line-height:1}
+.pad button:active{background:#ffe9a8}
+.elz{display:flex;align-items:center;justify-content:center;gap:16px;flex:none}
+.elz img{height:clamp(76px,13vh,130px);width:auto}
+.bub{background:#fff;border-radius:24px;padding:.35em .9em;font-size:clamp(21px,2.6vw,40px);line-height:1.4;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.07)}
+.bub b{font-weight:400;border-bottom:.1em solid currentColor}.bub::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-11px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.waben{display:flex;gap:4px}.waben svg{width:38px;height:42px}
+.mitte{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.2vh,26px);min-height:0}
+/* Start */
+#app.home{background-size:cover;background-position:50% 70%;justify-content:center}
+#app.home h1{font-size:clamp(32px,5vw,66px);font-weight:400;margin:0;text-align:center;line-height:1.3;background:rgba(255,255,255,.8);border-radius:999px;padding:0 .7em;align-self:center}
+.wahl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,30px);max-width:1300px;margin:0 auto;width:100%}
+.wk{background:#fff;border:none;border-radius:28px;padding:12px 12px 16px;box-shadow:0 7px 0 rgba(70,60,20,.22);display:flex;flex-direction:column;gap:8px;align-items:center;font-size:clamp(20px,2.6vw,36px);line-height:1.35}
+.wk:active{transform:translateY(3px)}
+.wk .vor{width:100%;aspect-ratio:3/2;border-radius:20px;overflow:hidden;position:relative;background-size:cover}
+.wk .vor .st{width:100%;height:100%;box-shadow:none;border-radius:20px}
+.wk .who svg{height:1.5em;width:auto}
+.v3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:100%;background:#fff3cf;padding:8px;align-content:center}
+.v3 .st{border-radius:10px!important;aspect-ratio:3/2;height:auto!important}
+.home .elke{height:clamp(110px,23vh,230px);width:auto;align-self:flex-start;margin:0 0 -6px 3%;position:relative;z-index:2;border:none;background:none;padding:0}
+.home .elke img{height:100%}
+/* Werkstatt */
+.vorrat{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1vw,16px);flex:none;background:#fff;border-radius:22px;padding:8px 14px;min-height:clamp(86px,17vh,160px)}
+.vorrat .obj{width:clamp(28px,7vw,86px)}
+.vorrat .obj.biene{width:clamp(30px,8vw,104px)}.vorrat .obj.eichel{width:clamp(24px,5.4vw,66px)}
+.weg{visibility:hidden}
+.reihe{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none}
+.ziel{outline:7px dashed #ffe08a;outline-offset:-9px;border-radius:26px;background:rgba(255,240,180,.16)}
+.chips{display:flex;gap:clamp(8px,1.6vw,22px);justify-content:center;align-items:center}
+.chip{border-radius:999px;background:#fff;border:4px solid transparent;padding:.1em .8em;opacity:.4;transition:.3s}
+.chip.on{opacity:1;border-color:var(--c);transform:scale(1.1)}
+.chip .lab{font-size:clamp(24px,3.1vw,42px)}
+.buch{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-content:start;flex:1;overflow:auto;padding:6px}
+.bst{border:none;background:#fff;border-radius:22px;padding:12px;box-shadow:0 5px 0 rgba(70,60,20,.18);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:max-content}
+.bst .st{aspect-ratio:3/2;border-radius:10px;box-shadow:none}
+/* Einstellungen */
+.dlg{position:fixed;inset:0;background:rgba(60,45,15,.45);display:grid;place-items:center;z-index:200;font-family:system-ui,sans-serif}
+.dlg>div{background:#fff;border-radius:26px;padding:24px 30px;display:grid;gap:18px;font-size:24px;max-width:94vw}
+.dlg h2{margin:0;font-size:26px}
+.dlg .z{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.dlg .s{display:flex;align-items:center;gap:12px}.dlg .s b{min-width:1.6em;text-align:center;font-size:32px}
+.dlg .s button{width:54px;height:54px;border-radius:50%;border:3px solid var(--braun);background:#fff;font-size:30px;line-height:1;padding:0}
+.dlg input{width:32px;height:32px;accent-color:var(--honig)}
+@media (max-width:900px){.bar{grid-template-columns:auto 1fr;gap:10px}.bar .eq{grid-column:1/-1;grid-row:1}}
+@media (max-width:760px){.zf{width:120px}.reihe{flex-wrap:wrap}.reihe .elz{order:-1;flex:1 0 100%}.elz{flex-wrap:wrap;gap:10px 14px}.elz .bub{max-width:calc(100% - 90px)}.top .chip{padding:.05em .4em;border-width:3px}.top .chip .lab{font-size:20px}.satz{font-size:17px}.top .bub{font-size:19px;padding:0}.thumb{width:58px;height:44px}.ic{width:46px;height:46px}.ic svg{width:25px;height:25px}.top,.top .mid{gap:6px}.pad{grid-template-columns:repeat(5,1fr)}.waben svg{width:26px;height:30px}.num{border-width:3px}.lab svg{display:none}.wahl{grid-template-columns:1fr;gap:12px}.wk{flex-direction:row;padding:8px 14px 8px 8px}.wk .vor{width:42%}.big{padding:.4em .8em}#app.home{justify-content:flex-start}.home .elke{height:90px;margin-bottom:-24px}.ra{border-width:3px;border-radius:14px}.karte,.karte .st{border-radius:11px}.vorrat{padding:6px;gap:3px;min-height:80px}}
+@media (prefers-reduced-motion:reduce){.fly{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const IMG=__IMG__,ELKE='__ELKE__';
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const W=1180,H=560,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},seq=n=>[...Array(n).keys()];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let lauf=0; // jede neue Ansicht beendet alte Abläufe
+const app=document.getElementById('app');
+const svg=(d,vb='0 0 24 24')=>`<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I={home:svg('<path d="M3 11l9-8 9 8M6 9v11h12V9"/>'),neu:svg('<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>'),wuerfel:svg('<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.7"/><circle cx="16" cy="16" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="16" cy="8" r="1.7"/><circle cx="8" cy="16" r="1.7"/></g>'),
+ satz:svg('<path d="M4 4.5h16a1.5 1.5 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8L7 21v-4.500H4A1.500 1.500 0 0 1 2.500 15V6A1.500 1.500 0 0 1 4 4.500zM7 9h10M7 12.500h6"/>'),rad:svg('<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M5.500 18.500l2.100-2.100M16.400 7.600l2.100-2.100"/>'),
+ play:svg('<path d="M7 4l13 8-13 8z" fill="currentColor"/>'),pfeil:svg('<path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/>'),ok:svg('<path d="M4 12.500l5.500 6L20 6"/>'),buch:svg('<path d="M12 6.500C9.500 4.500 6 4 3 4.500v14c3-.5 6.500 0 9 2 2.500-2 6-2.500 9-2v-14c-3-.5-6.500 0-9 2zM12 6.500v14"/>')};
+const kindIc=(n)=>`<svg viewBox="0 0 ${n*26} 30" fill="#3b2a14">${seq(n).map(i=>`<circle cx="${13+i*26}" cy="8" r="6.500"/><path d="M${3+i*26} 30c0-9 3-14 10-14s10 5 10 14z"/>`).join('')}</svg>`;
+const LI={erst:'<svg viewBox="0 0 36 26"><g fill="#3f78b8"><circle cx="11" cy="8" r="6"/><circle cx="25" cy="8" r="6"/><circle cx="18" cy="19" r="6"/></g></svg>',dazu:'<svg viewBox="0 0 36 26"><circle cx="27" cy="13" r="7" fill="#cc5145"/><path d="M17 13H4M9 7l-6 6 6 6" fill="none" stroke="#cc5145" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>',jetzt:'<svg viewBox="0 0 36 26"><rect x="1.500" y="1.500" width="33" height="23" rx="11" fill="#fff" stroke="#7a5230" stroke-width="3"/><circle cx="12" cy="13" r="5.500" fill="#3f78b8"/><circle cx="24" cy="13" r="5.500" fill="#cc5145"/></svg>'};
+const TEIL=['erst','dazu','jetzt'];
+const lab=k=>`<span class="lab ${k}">${LI[k]}${k}</span>`;
+/* ---------- Szenen ---------- */
+const FX=k=>10+52+k*106;
+const SZ={
+ bus:{bg:'strasse',A:[10,64,690,460],B:[712,190,456,304],los:'Einsteigen!',bild:i=>'kind'+i,ar:290/160,
+  slot:i=>({x:FX(i%5),y:60+(i<5?62:214),w:94,h:104}),
+  warte:(i,n)=>{const g=n<5;if(g)return{x:720+i*103,y:488-181,w:100};const v=i<5;return v?{x:714+i*86,y:490-150,w:83}:{x:750+(i-5)*86,y:392-150,w:83}},
+  s:[n=>n>1?`<b>Erst</b> sitzen ${n} Kinder im Bus.`:'<b>Erst</b> sitzt 1 Kind im Bus.',n=>n>1?`Dann kommen ${n} Kinder <b>dazu</b>.`:'Dann kommt 1 Kind <b>dazu</b>.',n=>`<b>Jetzt</b> sind es zusammen ${n} Kinder.`]},
+ wiese:{bg:'wiese',A:[0,96,690,460],B:[716,50,456,304],los:'Losfliegen!',bild:()=>'biene',ar:170/192,
+  slot:i=>({x:86+(i%5)*132-54,y:(i<5?262:428)+((i%5)%2)*12-6-62,w:108}),
+  warte:(i,n)=>n<4?{x:790-(n-2)*50+i*130,y:130+(i%2)*46,w:122}:{x:726+(i%3)*148,y:58+Math.floor(i/3)*90+(i%3==1?18:0),w:106},
+  s:[n=>n>1?`<b>Erst</b> sitzen ${n} Bienen auf den Blumen.`:'<b>Erst</b> sitzt 1 Biene auf einer Blume.',n=>n>1?`Dann kommen ${n} Bienen <b>dazu</b>.`:'Dann kommt 1 Biene <b>dazu</b>.',n=>`<b>Jetzt</b> sind es zusammen ${n} Bienen.`]},
+ wald:{bg:'wald',A:[8,86,690,460],B:[712,204,456,304],los:'In den Korb!',bild:()=>'eichel',ar:158/104,
+  slot:i=>({x:82+(i%5)*118,y:i<5?163:258,w:61}),
+  warte:(i,n)=>n<4?{x:732+i*88,y:372,w:74}:{x:728+(i%3)*90,y:212+Math.floor(i/3)*98,w:60},
+  s:[n=>n>1?`<b>Erst</b> liegen ${n} Eicheln im Korb.`:'<b>Erst</b> liegt 1 Eichel im Korb.',n=>n>1?`Dann kommen ${n} Eicheln <b>dazu</b>.`:'Dann kommt 1 Eichel <b>dazu</b>.',n=>`<b>Jetzt</b> sind es zusammen ${n} Eicheln.`]}};
+const SN=Object.keys(SZ);
+const pos=(o,ar)=>`left:${o.x/W*100}%;top:${o.y/H*100}%;width:${o.w/W*100}%;height:${(o.h||o.w*ar)/H*100}%`;
+/* Bühne: innen = Figuren im Bus/auf den Blumen/im Korb, warte = Figuren, die dazukommen. crop A/B zeigt nur den Ausschnitt. */
+function buehne(s,crop){
+ const z=SZ[s],c=crop?z[crop]:[0,0,W,H],el=$(`<div class="st"><div class="in" style="background-image:url(${IMG[z.bg]});width:${W/c[2]*100}%;height:${H/c[3]*100}%;left:${-c[0]/c[2]*100}%;top:${-c[1]/c[3]*100}%"><div class="cont"></div></div></div>`);
+ const inn=el.firstChild,cont=inn.firstChild,b={el,inn,cont,z,s,innen:[],warten:[]};
+ if(s=='bus')cont.append($(`<img src="${IMG.bus}" style="${pos({x:10,y:60,w:690,h:460})}">`));
+ if(s=='wald'){b.eich=$(`<img class="eich" src="${IMG.eichhorn}" style="${pos({x:1000,y:256,w:160},212/184)}">`);inn.append(b.eich)}
+ b.rein=(id,pop,g)=>{const i=b.innen.length,p=z.slot(i),e=s=='bus'?$(`<div class="fen obj ${pop?'pop':''}" style="${pos(p)}"><img src="${IMG[z.bild(id)]}"></div>`):$(`<div class="obj ${pop?'pop':''}" style="${pos(p,z.ar)}"><img src="${IMG[z.bild(id)]}"></div>`);e.dataset.id=id;cont.append(e);b.innen.push(e);return e};
+ b.warte=(ids,anim)=>{b.warten.forEach(e=>e.remove());b.warten=[];const r=ids.map((id,i)=>[id,i]).sort((x,y)=>z.warte(x[1],ids.length).y-z.warte(y[1],ids.length).y);
+  r.forEach(([id,i])=>{const e=$(`<div class="obj ${anim?(s=='wiese'?'fly':'come'):''}" style="${pos(z.warte(i,ids.length),z.ar)};animation-delay:${anim?i*.13:0}s"><img src="${IMG[z.bild(id)]}"></div>`);e.dataset.id=id;inn.append(e);b.warten[i]=e})};
+ b.hin=async e=>{if(!b.warten.includes(e))return;b.warten.splice(b.warten.indexOf(e),1);
+  const n=b.innen.length+b.unterwegs,p=s=='bus'?{x:10+620-38,y:60+398-138,w:76}:z.slot(n),h=p.w*z.ar;b.unterwegs++;
+  const nr=e.getBoundingClientRect(),sr=inn.getBoundingClientRect();e.classList.remove('fly','come');e.style.zIndex=9;
+  const x0=(nr.left-sr.left)/sr.width*W,y0=(nr.top-sr.top)/sr.height*H;
+  const f=(x,y,w,o=1)=>({left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:w*z.ar/H*100+'%',opacity:o});
+  const w0=nr.width/sr.width*W,k=s=='bus'?[f(x0,y0,w0),{...f(p.x,p.y,p.w),offset:.85},f(p.x,p.y,p.w,0)]:[f(x0,y0,w0),f((x0+p.x)/2,Math.min(y0,p.y)-(s=='wald'?90:20),(w0+p.w)/2),f(p.x,p.y,p.w)];
+  if(b.eich){b.eich.classList.remove('hop');b.eich.offsetWidth;b.eich.classList.add('hop')}
+  await e.animate(k,{duration:750,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{});
+  b.unterwegs--;e.remove();b.rein(+e.dataset.id,s=='bus')};
+ b.unterwegs=0;
+ b.alleHin=async()=>{const L=[...b.warten];await Promise.all(L.map((e,i)=>wait(i*330).then(()=>b.hin(e))))};
+ b.zaehl=async()=>{const m=lauf;for(const e of [...b.innen,...b.warten]){if(m!=lauf)return;e.classList.remove('cnt','pop');e.offsetWidth;e.classList.add('cnt');await wait(430)}};
+ b.jubel=()=>{if(s=='bus')cont.classList.add('go');else{el.classList.add('freu');if(b.eich)b.eich.classList.add('hop')}};
+ return b}
+/* Bildkarte einer Dreibildgeschichte: g={s,a:[ids],b:[ids]}, t=0 erst, 1 dazu, 2 jetzt */
+function bild(g,t){const b=buehne(g.s,t==1?'B':'A');if(t==1)b.warte(g.b);else{g.a.forEach(i=>b.rein(i));if(t==2)g.b.forEach(i=>b.rein(i))}return b}
+function gesch(s,a,b){const k=mix(seq(10));return{s,a:k.slice(0,a),b:k.slice(a,a+b)}}
+function zufall(s,alt){let a,b;do{a=rnd(1,8);b=rnd(1,Math.min(6,10-a))}while(a+b<4||(alt&&alt.a.length==a&&alt.b.length==b));return gesch(s,a,b)}
+function fit(wrap,el){const f=()=>{const w=wrap.clientWidth,h=wrap.clientHeight,k=Math.min(w/W,h/H);el.style.width=W*k+'px';el.style.height=H*k+'px'};new ResizeObserver(f).observe(wrap);f()}
+const zahlbox=(k,v,c='')=>`<div class="bx ${k}">${lab(k)}<div class="num ${v===''?'q':''} ${c}">${v===''?'?':v}</div></div>`;
+const zei=(z,an)=>`<div class="zei ${an?'pop':'aus'}">${z}</div>`;
+const feld=(a,b)=>`<div class="zf" aria-label="Zehnerfeld">${seq(10).map(i=>`<i>${i<a+b?`<b class="${i<a?'':'r'}"></b>`:''}</i>`).join('')}</div>`;
+/* ---------- Ziehen und Tippen ---------- */
+function ziehbar(el,{tipp,ab,ziel}){el.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();const x=ev.clientX,y=ev.clientY;let zog=false;try{el.setPointerCapture(ev.pointerId)}catch(e){}
+ const mv=e=>{if(e.pointerId!=ev.pointerId)return;const dx=e.clientX-x,dy=e.clientY-y;if(!zog&&Math.hypot(dx,dy)<9)return;zog=true;el.classList.add('zieh');el.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`};
+ const up=e=>{if(e.pointerId!=ev.pointerId)return;el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);el.classList.remove('zieh');el.style.transform='';if(e.type=='pointercancel')return;if(!zog)return tipp&&tipp();
+  const t=ziel().find(t=>{const r=t.getBoundingClientRect();return e.clientX>=r.left-14&&e.clientX<=r.right+14&&e.clientY>=r.top-14&&e.clientY<=r.bottom+14});if(t)ab(t)};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)})}
+/* ---------- Ansichten ---------- */
+function leer(cl=''){lauf++;app.className=cl;app.style.backgroundImage='';app.innerHTML='';app.scrollTop=0;document.querySelectorAll('.dlg').forEach(d=>d.remove())}
+const geh=h=>{if(location.hash.slice(1)==h)zeig();else location.hash=h};
+const knopf=(ic,t,f)=>{const b=$(`<button class="ic" aria-label="${t}" title="${t}">${ic}</button>`);b.onclick=f;return b};
+function kopf(mitte,rechts=[]){const t=$('<div class="top"><div class="mid"></div></div>');t.prepend(knopf(I.home,'Zurück zum Start',()=>geh('')));t.querySelector('.mid').append(...mitte);t.append(...(rechts.length?rechts:[$('<div class="ic" style="visibility:hidden"></div>')]));return t}
+const szBtn=(s,on,f)=>{const b=$(`<button class="thumb ${on?'on':''}" aria-label="${{bus:'Bus',wiese:'Blumenwiese',wald:'Wald'}[s]}" style="background-image:url(${IMG[SZ[s].bg]})"><img src="${IMG[{bus:'bus',wiese:'biene',wald:'eichel'}[s]]}"></button>`);b.onclick=f;return b};
+const elke=t=>`<div class="elz"><img src="${ELKE}" alt="Elke"><div class="bub">${t}</div></div>`;
+function start(){leer('home');app.style.backgroundImage=`url(${IMG.wiese})`;
+ app.append($('<h1>Additionsgeschichten</h1>'));const e=$(`<button class="elke" aria-label="Elke"><img src="${ELKE}"></button>`);e.onclick=()=>{e.classList.remove('hop');e.offsetWidth;e.classList.add('hop')};app.append(e);
+ const w=$('<div class="wahl"></div>');app.append(w);
+ const k=(t,n,h,v)=>{const b=$(`<button class="wk"><div class="vor"></div><span>${t}</span><span class="who">${kindIc(n)}</span></button>`);b.querySelector('.vor').append(v);b.onclick=()=>geh(h);w.append(b)};
+ const g={s:'bus',a:[0,2,4],b:[5,3]};k('Im Kinokreis',5,'tafel',bild(g,0).el);
+ const v=$('<div class="v3"></div>');const g2={s:'wiese',a:[0,1,2,3],b:[4,5]};[0,1,2].forEach(t=>v.append(bild(g2,t).el));k('Drei Bilder',2,'bilder',v);
+ const g3={s:'wald',a:[0,1,2,3],b:[4,5,6]};k('Eigene Geschichten',2,'werkstatt',bild(g3,1).el)}
+/* 1 Tafel */
+const T={g:gesch('bus',3,2),satz:false,dreh:true};T.g.a=[0,2,4];T.g.b=[5,3];
+function tafel(){leer();const m=lauf,g=T.g,a=g.a.length,b=g.b.length;let st=0,busy=false;
+ const neu=x=>{T.g=x;tafel()};
+ const sb=knopf(I.satz,'Satz zeigen',()=>{T.satz=!T.satz;male()});
+ app.append(kopf(SN.map(s=>szBtn(s,s==g.s,()=>neu(gesch(s,a,b)))),[knopf(I.wuerfel,'Neue Geschichte',()=>neu(zufall(g.s,g))),sb,knopf(I.rad,'Einstellungen',einst)]));
+ const w=$('<div class="wrap"></div>'),bu=buehne(g.s),sz=$('<div class="satz" hidden></div>');bu.el.append(sz);w.append(bu.el);app.append(w);fit(w,bu.el);g.a.forEach(i=>bu.rein(i,true));
+ const bar=$('<div class="bar"></div>');app.append(bar);
+ function male(){sb.style.background=T.satz?'#ffe08a':'#fff';
+  const E=zahlbox('erst',st>0?a:'',st==0?'akt':''),D=zahlbox('dazu',st>2?b:'',st==2?'akt':''),J=zahlbox('jetzt',st>4?a+b:'',st==4?'akt':''),z=st>4;
+  bar.innerHTML=feld(st>0?a:0,st>3?b:0)+`<div class="eq">${st==6?J+zei('=',1)+E+zei('+',1)+D:E+zei('+',z)+D+zei('=',z)+J}</div><div class="rechts"></div>`;
+  const txt=['Wie viele?','Und dann?','Wie viele?',bu.z.los,'Und jetzt?',T.dreh?'Umdrehen':'Neue Geschichte','Neue Geschichte'][st];
+  const wb=$(`<button class="big" id="weiter">${txt}${I.pfeil}</button>`);wb.disabled=busy;wb.onclick=weiter;bar.lastChild.append(knopf(I.neu,'Noch einmal von vorn',tafel),wb);
+  const s=st<2?0:st<4?1:2;sz.hidden=!T.satz;let t=bu.z.s[s]([a,b,a+b][s]);if((st==0||st==2||st==4))t=t.replace(/\b\d+\b/,'?');sz.innerHTML=t}
+ async function weiter(){if(busy)return;
+  if(st==6||(st==5&&!T.dreh))return neu(zufall(g.s,g));
+  if(st==3){busy=true;male();await bu.alleHin();while(bu.unterwegs)await wait(60);if(m!=lauf)return;busy=false}
+  st++;if(st==2){bu.warte(g.b,true);bu.warten.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(st==3&&!busy){bu.hin(e).then(()=>{if(m==lauf&&st==3&&!busy&&!bu.warten.length&&!bu.unterwegs){st=4;male()}})}}})}
+  if(st==1||st==3||st==5)bu.zaehl();male()}
+ male()}
+function einst(){let a=T.g.a.length,b=T.g.b.length;const d=$(`<div class="dlg"><div><h2>Für die Lehrkraft</h2><div class="z"><span>Erst</span><span class="s" id="za"><button>−</button><b></b><button>+</button></span></div><div class="z"><span>Dazu</span><span class="s" id="zb"><button>−</button><b></b><button>+</button></span></div><label class="z"><span>Auch „5 = 3 + 2“ zeigen</span><input type="checkbox" ${T.dreh?'checked':''}></label><button class="big" style="font-family:inherit">Übernehmen</button></div></div>`);
+ const f=()=>{d.querySelector('#za b').textContent=a;d.querySelector('#zb b').textContent=b};f();
+ const [am,ap]=d.querySelectorAll('#za button'),[bm,bp]=d.querySelectorAll('#zb button');
+ am.onclick=()=>{a=Math.max(1,a-1);f()};ap.onclick=()=>{a=Math.min(9,a+1);b=Math.min(b,10-a);f()};bm.onclick=()=>{b=Math.max(1,b-1);f()};bp.onclick=()=>{b=Math.min(9,b+1);a=Math.min(a,10-b);f()};
+ d.querySelector('.big').onclick=()=>{T.dreh=d.querySelector('input').checked;T.g=gesch(T.g.s,a,b);tafel()};d.onclick=e=>{if(e.target==d)d.remove()};document.body.append(d)}
+/* Zahlen unter drei Bildern eintragen: spalten = [{bild,box}] */
+function rechnen(g,sp,unten,fertig,sag){const soll=[g.a.length,g.b.length,g.a.length+g.b.length];let i=0;const m=lauf;
+ const drei=sp[0].el.parentNode;const row=$('<div class="drei" style="align-items:end"></div>');
+ const bx=soll.map((n,k)=>$(`<div class="sp ${TEIL[k]}" style="position:relative"><button class="num q">?</button></div>`));
+ bx.forEach((e,k)=>{if(k)e.append($(`<span class="zei aus" style="position:absolute;left:0;bottom:0;transform:translateX(-50%);margin-left:calc(var(--g)*-.5)">${k==1?'+':'='}</span>`))});row.style.setProperty('--g','clamp(10px,1.8vw,26px)');row.append(...bx);drei.after(row);
+ const pad=$(`<div class="pad">${seq(10).map(n=>`<button>${n+1}</button>`).join('')}</div>`);unten.replaceChildren(pad);
+ const akt=()=>{bx.forEach((e,k)=>{e.firstChild.classList.toggle('akt',k==i)});sp.forEach((s,k)=>s.ra.classList.toggle('akt',k==i))};akt();
+ [...pad.children].forEach((b,n)=>b.onclick=async()=>{if(i>2)return;const f=bx[i].firstChild;
+  if(n+1==soll[i]){f.textContent=n+1;f.classList.remove('q');f.classList.add('pop');if(i)bx[i].lastChild.classList.remove('aus');i++;akt();if(i==3){pad.style.visibility='hidden';await wait(500);if(m==lauf)fertig()}}
+  else{f.textContent=n+1;f.classList.remove('nein');f.offsetWidth;f.classList.add('nein');sag&&sag('Zähl noch einmal mit!');const k=i;await sp[k].b.zaehl();if(m==lauf&&i==k)f.textContent='?'}})}
+function spalten(){const d=$('<div class="drei"></div>');const sp=TEIL.map(k=>{const el=$(`<div class="sp ${k}">${lab(k)}<div class="ra"></div></div>`);d.append(el);return{el,ra:el.querySelector('.ra'),b:null}});return[d,sp]}
+const wabe=v=>`<svg viewBox="0 0 38 42"><path d="M19 2l16 9.500v19L19 40 3 30.500v-19z" fill="${v?'#f6b928':'#fff'}" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/></svg>`;
+/* 2 Drei Bilder */
+function erklaer(){leer();const m=lauf,g={s:'bus',a:[0,2,4,1],b:[5,3]};let i=0;
+ app.append(kopf([]));const mi=$('<div class="mitte"></div>'),[d,sp]=spalten();app.append(mi);const un=$('<div></div>');un.innerHTML=elke('Drei Bilder erzählen eine Geschichte. Tippe!');
+ const eq=$('<div class="eq"></div>');mi.append(d,eq,un);const n=[4,2,6];
+ const male=()=>{eq.innerHTML=[0,1,2].map(k=>(k?`<div class="zei ${i>k?'pop':'aus'}">${k==1?'+':'='}</div>`:'')+`<div class="${TEIL[k]}"><div class="num ${i>k?'':'q'}" style="${i>k?'':'visibility:hidden'}">${n[k]}</div></div>`).join('');sp.forEach((s,k)=>s.ra.classList.toggle('akt',k==i))};
+ sp.forEach((s,k)=>{s.ra.innerHTML=LI[TEIL[k]];s.ra.style.cursor='pointer';s.ra.onclick=async()=>{if(k<i){s.b.zaehl();return}if(k>i)return;s.b=bild(g,k);s.ra.classList.add('voll');s.ra.replaceChildren(s.b.el);s.b.el.style.cssText='width:100%;height:100%;border-radius:19px;box-shadow:none';s.b.el.classList.add('pop');i++;male();
+   un.querySelector('.bub').innerHTML=SZ.bus.s[k](n[k]);s.b.zaehl();
+   if(i==3){await wait(3200);if(m!=lauf)return;un.querySelector('.bub').innerHTML='Jetzt seid ihr dran!';const b=$(`<button class="big">Los${I.pfeil}</button>`);b.onclick=()=>aufgabe(0);un.firstChild.append(b)}}});male()}
+const PLAN=[['ord','wiese'],['ord','wald'],['ord','bus'],['weg','wiese',2],['weg','wald',1],['weg','bus',0]];
+function aufgabe(nr){leer();const m=lauf,[art,s,fehlt]=PLAN[nr],g=art=='weg'?gesch(s,rnd(2,5),rnd(2,4)):zufall(s);
+ app.append(kopf([$(`<div class="waben">${PLAN.map((_,k)=>wabe(k<nr)).join('')}</div>`)],[knopf('<span style="font-size:32px;line-height:1">?</span>','Erklärung ansehen',erklaer)]));
+ const mi=$('<div class="mitte"></div>'),[d,sp]=spalten(),un=$('<div></div>');app.append(mi);const el=$(elke(art=='ord'?'Ordne die Bilder!':'Welches Bild fehlt?'));mi.append(d,un,el);
+ const sag=t=>el.querySelector('.bub').innerHTML=t;
+ const tray=$('<div class="tray"></div>');un.append(tray);
+ const setz=(sl,k)=>{sl.k=k;k.sl=sl;sl.b=k.b;sl.ra.classList.add('voll');sl.ra.replaceChildren(k.el);if(!k.fest)k.el.classList.add('pop');k.b.el.style.border='none'};
+ const zur=k=>{const sl=k.sl;if(sl){sl.k=null;sl.b=null;sl.ra.classList.remove('voll');sl.ra.innerHTML=''}k.sl=null;k.platz.append(k.el);k.b.el.style.border=''};
+ const karte=(b,t)=>{const k={b,t,el:$('<div class="karte"></div>'),sl:null};k.el.append(b.el);return k};
+ let frei=true;
+ const weiter=()=>{sag('Welche Zahlen passen?');rechnen(g,sp,un,()=>{sag(['Super!','Toll erzählt!','Ganz genau!'][nr%3]);sp[2].b.jubel();app.querySelectorAll('.waben svg')[nr].outerHTML=wabe(1);const b=$(`<button class="big">Weiter${I.pfeil}</button>`);b.onclick=()=>nr<PLAN.length-1?aufgabe(nr+1):ende();el.append(b)},sag)};
+ const pruef=async()=>{if(sp.some(x=>!x.k))return;frei=false;await wait(450);if(m!=lauf)return;const fa=sp.filter((x,i)=>x.k.t!==i);if(!fa.length){await wait(300);if(m==lauf)weiter();return}
+  fa.forEach(x=>x.ra.classList.add('nein'));sag(art=='ord'?'Fast! Was passiert zuerst?':'Zähl die Bilder noch einmal!');await wait(600);if(m!=lauf)return;fa.forEach(x=>{x.ra.classList.remove('nein');zur(x.k)});frei=true};
+ let K;
+ if(art=='ord')K=[0,1,2].map(t=>karte(bild(g,t),t));
+ else{sp.forEach((x,i)=>{if(i!=fehlt){const k=karte(bild(g,i),i);k.fest=1;setz(x,k)}else x.ra.textContent='?'});
+  const a=g.a.length,b=g.b.length,v=x=>fehlt==0?gesch(s,x,b):fehlt==1?gesch(s,a,x):gesch(s,1,x-1),n=[a,b,a+b][fehlt];
+  const aus=n==1?[2,3]:mix([n-1,n+1]);if(fehlt==2&&n==10)aus.splice(0,2,9,8);
+  K=[karte(bild(g,fehlt),fehlt),...aus.map(x=>karte(bild(v(x),fehlt),-1))]}
+ let M=mix(K);if(art=='ord')while(M.every((k,i)=>k.t==i))M=mix(K);
+ M.forEach(k=>{k.platz=$('<div class="platz"></div>');k.platz.append(k.el);tray.append(k.platz);
+  ziehbar(k.el,{ziel:()=>sp.map(x=>x.ra),tipp:()=>{if(!frei)return;if(k.sl)return zur(k);const x=sp.find(x=>!x.k);if(x){setz(x,k);pruef()}},ab:r=>{if(!frei)return;const x=sp.find(x=>x.ra==r);if(x.k&&x.k.fest)return;if(x.k&&x.k!=k)zur(x.k);if(k.sl)zur(k);setz(x,k);pruef()}})})}
+function ende(){leer();app.append(kopf([$(`<div class="waben">${PLAN.map(()=>wabe(1)).join('')}</div>`)]));const mi=$('<div class="mitte"></div>');app.append(mi);const b=buehne('wiese');seq(10).forEach(i=>b.rein(i,true));const w=$('<div class="wrap"></div>');w.append(b.el);mi.append(w);fit(w,b.el);setTimeout(()=>b.jubel(),600);
+ const e=$(elke('Alle Waben sind voll! Erfindet eigene Geschichten.'));const k=$(`<button class="big">Los${I.pfeil}</button>`);k.onclick=()=>geh('werkstatt');e.append(k);mi.append(e)}
+/* 3 Werkstatt */
+let BUCH=[];try{BUCH=(JSON.parse(localStorage.getItem('additionsgeschichten-v1'))||[]).filter(g=>SZ[g.s]&&g.a.length&&g.b.length)}catch(e){}
+const sichern=()=>{try{localStorage.setItem('additionsgeschichten-v1',JSON.stringify(BUCH))}catch(e){}};
+const buchBtn=()=>{const b=knopf(I.buch,'Geschichtenbuch',()=>geh('buch'));if(!BUCH.length)b.style.visibility='hidden';return b};
+function werkstatt(){leer();app.append(kopf([],[buchBtn()]));const mi=$('<div class="mitte"></div>'),w=$('<div class="wahl"></div>');app.append(mi);mi.append($(elke('Wo spielt eure Geschichte?')),w);
+ SN.forEach(s=>{const b=$('<button class="wk"><div class="vor"></div></button>');const v=buehne(s,'A');b.firstChild.append(v.el);if(s=='bus'){v.rein(8);v.rein(7)}else{v.rein(0);v.rein(1);v.rein(2)}b.onclick=()=>bauen({s,a:[],b:[]},0);w.append(b)})}
+function bauen(g,t){leer();const z=SZ[g.s],ph=t?'b':'a',max=()=>t?10-g.a.length:9;
+ app.append(kopf([$(`<div class="chips">${TEIL.map((k,i)=>`<div class="chip ${k} ${i==t?'on':''}">${lab(k)}</div>`).join('')}</div>`)]));
+ const w=$('<div class="wrap"></div>'),bu=buehne(g.s);w.append(bu.el);app.append(w);fit(w,bu.el);
+ const r=t?z.B:z.A,ziel=$(`<div class="ziel" style="${pos({x:r[0],y:r[1],w:r[2],h:r[3]})};pointer-events:none"></div>`);bu.inn.append(ziel);
+ const vor=$('<div class="vorrat"></div>'),re=$('<div class="reihe"></div>');app.append(vor,re);
+ const sagt=$(elke(t?'Wie viele kommen dazu?':'Wer ist zuerst da?')),ok=$(`<button class="big">Fertig${I.ok}</button>`),zu=knopf(I.neu,'Zurück',()=>t?bauen({s:g.s,a:[],b:[]},0):werkstatt());re.append(zu,sagt,ok);
+ ok.onclick=()=>t?erzaehlen(g):bauen(g,1);
+ const male=neu=>{bu.innen.forEach(e=>e.remove());bu.innen=[];g.a.forEach(i=>bu.rein(i,!t&&i===neu));if(t)bu.warte(g.b);ok.disabled=!g[ph].length;ziel.style.visibility=g[ph].length?'hidden':'';
+  [...vor.children].forEach((e,i)=>e.classList.toggle('weg',g.a.includes(i)||g.b.includes(i)));
+  (t?bu.warten:bu.innen).forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{g[ph]=g[ph].filter(x=>x!=e.dataset.id);male()}})};
+ const rein=i=>{if(g[ph].length>=max()){sagt.querySelector('.bub').textContent=t?'Mehr passen nicht hinein.':'Lasst noch Platz!';return}g[ph].push(i);male(i)};
+ seq(10).forEach(i=>{const e=$(`<div class="obj ${z.bild(i)}"><img src="${IMG[z.bild(i)]}"></div>`);vor.append(e);ziehbar(e,{ziel:()=>[bu.el],tipp:()=>rein(i),ab:()=>rein(i)})});male()}
+function erzaehlen(g){leer();const m=lauf;const ch=$(`<div class="chips">${TEIL.map(k=>`<div class="chip ${k}">${lab(k)}</div>`).join('')}</div>`);app.append(kopf([ch]));
+ const w=$('<div class="wrap"></div>');app.append(w);const re=$('<div class="reihe"></div>');app.append(re);
+ const sp=$(`<button class="big">${I.play}Abspielen</button>`),we=$(`<button class="big">Aufgabe${I.pfeil}</button>`);re.append(sp,$(elke('Erzähle deinem Partnerkind!')),we);we.onclick=()=>raten(g);we.disabled=true;
+ let bu;const auf=()=>{w.replaceChildren();bu=buehne(g.s);w.append(bu.el);fit(w,bu.el);g.a.forEach(i=>bu.rein(i,true))};const an=i=>[...ch.children].forEach((c,k)=>c.classList.toggle('on',k==i));auf();
+ sp.onclick=async()=>{sp.disabled=true;auf();an(0);await wait(3200);if(m!=lauf)return;an(1);bu.warte(g.b,true);await wait(3400);if(m!=lauf)return;await bu.alleHin();if(m!=lauf)return;an(2);await wait(1500);if(m!=lauf)return;sp.disabled=false;sp.innerHTML=I.neu+'Noch einmal';we.disabled=false}}
+function raten(g,alt){leer();app.append(kopf([],[buchBtn()]));const mi=$('<div class="mitte"></div>'),[d,sp]=spalten(),un=$('<div></div>');app.append(mi);const el=$(elke(alt?'Erzählt die Geschichte und legt die Aufgabe!':'Partnerkind: Welche Aufgabe passt?'));mi.append(d,un,el);
+ sp.forEach((x,i)=>{x.b=bild(g,i);x.ra.classList.add('voll');const k=$('<div class="karte"></div>');k.append(x.b.el);x.ra.append(k)});
+ const sag=t=>el.querySelector('.bub').innerHTML=t;
+ rechnen(g,sp,un,()=>{sp[2].b.jubel();if(!alt){BUCH.unshift(g);BUCH=BUCH.slice(0,12);sichern();sag('Die Geschichte ist jetzt im Buch. Tauscht!')}else sag('Super!');const b=$(`<button class="big">${alt?'Zum Buch':'Neue Geschichte'}${I.pfeil}</button>`);b.onclick=()=>alt?buch():werkstatt();el.append(b);app.querySelector('.top').lastChild.replaceWith(buchBtn())},sag)}
+function buch(){leer();const lb=$('<button class="big" style="font-size:20px;background:#fff;box-shadow:0 0 0 3px var(--rand)">Buch leeren</button>');let s=0;lb.onclick=()=>{if(!s){s=1;lb.textContent='Wirklich leeren?';return}BUCH=[];sichern();geh('werkstatt')};
+ app.append(kopf([$('<div class="bub" style="box-shadow:none;background:none">Unser Geschichtenbuch</div>')],[lb]));const b=$('<div class="buch"></div>');app.append(b);
+ if(!BUCH.length)b.append($(elke('Hier wohnen bald eure Geschichten.')));
+ BUCH.forEach(g=>{const k=$('<button class="bst"></button>');[0,1,2].forEach(t=>k.append(bild(g,t).el));k.onclick=()=>raten(g,true);b.append(k)})}
+function zeig(){({tafel,bilder:erklaer,werkstatt,buch})[location.hash.slice(1)]?.()??(['tafel','bilder','werkstatt','buch'].includes(location.hash.slice(1))||start())}
+addEventListener('hashchange',zeig);zeig();
+</script>
+</body>
+</html>
