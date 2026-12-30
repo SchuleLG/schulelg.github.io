@@ -13,8 +13,8 @@ with sync_playwright() as p:
         if o[0]>2 or o[1]>2:print('scrollt',n,o)
         pg.screenshot(path='/tmp/x.png');ims.append(Image.open('/tmp/x.png').convert('RGB'))
     W=pg.wait_for_timeout
-    pg.goto(S);W(500);shot('start')
-    pg.click('.wk >> nth=0');W(700);shot('t0')
+    pg.goto(S);W(900);shot('start');pg.click('.qr') if v!='m' else 0;W(200);shot('qr');pg.keyboard.press('Escape');pg.evaluate("document.querySelector('.dlg')?.click()")
+    pg.click('.link');W(500);shot('spiele');pg.click('.link');W(500)
     for i in range(6):
         pg.click('#weiter');W(3200 if i==3 else 2300 if i==1 else 900)
         if i in(1,3,4,5):shot(f't{i+1}')
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     for i in range(3):pg.click('#weiter');W(2200)
     for i in range(2):pg.click('.in>.obj');W(1300)
     print('Antippen:',pg.inner_text('#weiter'))
-    pg.evaluate("location.hash='bilder'");W(400);shot('erk0')
+    pg.click('.link');W(300);pg.click('.wk >> nth=0');W(400);shot('erk0')
     for i in range(3):pg.click(f'.ra >> nth={i}');W(700)
     shot('erk3');W(3400);pg.click('.bub + .big')
     for n in range(6):

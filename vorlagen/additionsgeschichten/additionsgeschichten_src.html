@@ -68,6 +68,12 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 .zf b{width:76%;height:76%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8db9ea,var(--erst) 60%);box-shadow:0 2px 3px rgba(0,0,0,.3)}
 .zf b.r{background:radial-gradient(circle at 35% 30%,#f3a196,var(--dazu) 60%)}
 .rechts{justify-self:end;display:flex;align-items:center;gap:10px}
+.li{display:flex;align-items:center;gap:14px}.li .zf{width:clamp(130px,15vw,270px)}
+.qr{border:none;background:#fff;padding:0;border-radius:8px;overflow:hidden;width:clamp(84px,8vw,150px);flex:none}.qr svg,.qg svg{display:block;width:100%;height:auto}
+.qg{border:none;background:#fff;border-radius:30px;padding:16px 16px 20px;font-family:Grund,sans-serif;font-size:clamp(26px,3.4vw,50px);width:min(76vh,86vw)}
+.link{border:none;background:none;padding:10px 6px;font-size:20px;text-decoration:underline;text-underline-offset:5px;flex:none;color:#6b5230}
+.link.oben{position:absolute;left:14px;top:10px;background:rgba(255,255,255,.8);border-radius:14px;padding:6px 14px}
+.wahl.zwei{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(1100px,125vh)}
 /* Bilder */
 .drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,26px);width:100%;max-width:min(1500px,150vh);margin:0 auto}
 .sp{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -128,14 +134,14 @@ img{-webkit-user-drag:none;pointer-events:none;display:block}
 .dlg .s button{width:54px;height:54px;border-radius:50%;border:3px solid var(--braun);background:#fff;font-size:30px;line-height:1;padding:0}
 .dlg input{width:32px;height:32px;accent-color:var(--honig)}
 @media (max-width:900px){.bar{grid-template-columns:auto 1fr;gap:10px}.bar .eq{grid-column:1/-1;grid-row:1}}
-@media (max-width:760px){.zf{width:120px}.reihe{flex-wrap:wrap}.reihe .elz{order:-1;flex:1 0 100%}.elz{flex-wrap:wrap;gap:10px 14px}.elz .bub{max-width:calc(100% - 90px)}.top .chip{padding:.05em .4em;border-width:3px}.top .chip .lab{font-size:20px}.satz{font-size:17px}.top .bub{font-size:19px;padding:0}.thumb{width:58px;height:44px}.ic{width:46px;height:46px}.ic svg{width:25px;height:25px}.top,.top .mid{gap:6px}.pad{grid-template-columns:repeat(5,1fr)}.waben svg{width:26px;height:30px}.num{border-width:3px}.lab svg{display:none}.wahl{grid-template-columns:1fr;gap:12px}.wk{flex-direction:row;padding:8px 14px 8px 8px}.wk .vor{width:42%}.big{padding:.4em .8em}#app.home{justify-content:flex-start}.home .elke{height:90px;margin-bottom:-24px}.ra{border-width:3px;border-radius:14px}.karte,.karte .st{border-radius:11px}.vorrat{padding:6px;gap:3px;min-height:80px}}
+@media (max-width:760px){.zf{width:120px}.reihe{flex-wrap:wrap}.reihe .elz{order:-1;flex:1 0 100%}.elz{flex-wrap:wrap;gap:10px 14px}.elz .bub{max-width:calc(100% - 90px)}.top .chip{padding:.05em .4em;border-width:3px}.top .chip .lab{font-size:20px}.satz{font-size:17px}.top .bub{font-size:19px;padding:0}.thumb{width:58px;height:44px}.ic{width:46px;height:46px}.ic svg{width:25px;height:25px}.top,.top .mid{gap:6px}.pad{grid-template-columns:repeat(5,1fr)}.waben svg{width:26px;height:30px}.num{border-width:3px}.lab svg{display:none}.wahl,.wahl.zwei{grid-template-columns:1fr;gap:12px}.qr{display:none}.link{font-size:15px;padding:8px 0;max-width:62px;line-height:1.3;text-align:left}.link.oben{max-width:none}#app.home{padding-top:56px}.thumb{width:40px!important}.wk{flex-direction:row;padding:8px 14px 8px 8px}.wk .vor{width:42%}.big{padding:.4em .8em}#app.home{justify-content:flex-start}.home .elke{height:90px;margin-bottom:-24px}.ra{border-width:3px;border-radius:14px}.karte,.karte .st{border-radius:11px}.vorrat{padding:6px;gap:3px;min-height:80px}}
 @media (prefers-reduced-motion:reduce){.fly{animation:none}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-const IMG=__IMG__,ELKE='__ELKE__';
+const QR=`__QR__`,IMG=__IMG__,ELKE='__ELKE__';
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
 const W=1180,H=560,rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a},seq=n=>[...Array(n).keys()];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -207,14 +213,14 @@ function ziehbar(el,{tipp,ab,ziel}){el.addEventListener('pointerdown',ev=>{if(ev
 function leer(cl=''){lauf++;app.className=cl;app.style.backgroundImage='';app.innerHTML='';app.scrollTop=0;document.querySelectorAll('.dlg').forEach(d=>d.remove())}
 const geh=h=>{if(location.hash.slice(1)==h)zeig();else location.hash=h};
 const knopf=(ic,t,f)=>{const b=$(`<button class="ic" aria-label="${t}" title="${t}">${ic}</button>`);b.onclick=f;return b};
-function kopf(mitte,rechts=[]){const t=$('<div class="top"><div class="mid"></div></div>');t.prepend(knopf(I.home,'Zurück zum Start',()=>geh('')));t.querySelector('.mid').append(...mitte);t.append(...(rechts.length?rechts:[$('<div class="ic" style="visibility:hidden"></div>')]));return t}
+const link=(t,h)=>{const b=$(`<button class="link">${t}</button>`);b.onclick=()=>geh(h);return b};
+function kopf(mitte,rechts=[],links){const t=$('<div class="top"><div class="mid"></div></div>');t.prepend(links||knopf(I.home,'Zurück zu den Spielen',()=>geh('spiele')));t.querySelector('.mid').append(...mitte);t.append(...(rechts.length?rechts:[$('<div class="ic" style="visibility:hidden"></div>')]));return t}
 const szBtn=(s,on,f)=>{const b=$(`<button class="thumb ${on?'on':''}" aria-label="${{bus:'Bus',wiese:'Blumenwiese',wald:'Wald'}[s]}" style="background-image:url(${IMG[SZ[s].bg]})"><img src="${IMG[{bus:'bus',wiese:'biene',wald:'eichel'}[s]]}"></button>`);b.onclick=f;return b};
 const elke=t=>`<div class="elz"><img src="${ELKE}" alt="Elke"><div class="bub">${t}</div></div>`;
-function start(){leer('home');app.style.backgroundImage=`url(${IMG.wiese})`;
- app.append($('<h1>Additionsgeschichten</h1>'));const e=$(`<button class="elke" aria-label="Elke"><img src="${ELKE}"></button>`);e.onclick=()=>{e.classList.remove('hop');e.offsetWidth;e.classList.add('hop')};app.append(e);
- const w=$('<div class="wahl"></div>');app.append(w);
+function spiele(){leer('home');const zl=link('zur Erklärung','');zl.classList.add('oben');app.append(zl);app.style.backgroundImage=`url(${IMG.wiese})`;
+ app.append($('<h1>Spiele</h1>'));const e=$(`<button class="elke" aria-label="Elke"><img src="${ELKE}"></button>`);e.onclick=()=>{e.classList.remove('hop');e.offsetWidth;e.classList.add('hop')};app.append(e);
+ const w=$('<div class="wahl zwei"></div>');app.append(w);
  const k=(t,n,h,v)=>{const b=$(`<button class="wk"><div class="vor"></div><span>${t}</span><span class="who">${kindIc(n)}</span></button>`);b.querySelector('.vor').append(v);b.onclick=()=>geh(h);w.append(b)};
- const g={s:'bus',a:[0,2,4],b:[5,3]};k('Im Kinokreis',5,'tafel',bild(g,0).el);
  const v=$('<div class="v3"></div>');const g2={s:'wiese',a:[0,1,2,3],b:[4,5]};[0,1,2].forEach(t=>v.append(bild(g2,t).el));k('Drei Bilder',2,'bilder',v);
  const g3={s:'wald',a:[0,1,2,3],b:[4,5,6]};k('Eigene Geschichten',2,'werkstatt',bild(g3,1).el)}
 /* 1 Tafel */
@@ -222,14 +228,14 @@ const T={g:gesch('bus',3,2),satz:false,dreh:true};T.g.a=[0,2,4];T.g.b=[5,3];
 function tafel(){leer();const m=lauf,g=T.g,a=g.a.length,b=g.b.length;let st=0,busy=false;
  const neu=x=>{T.g=x;tafel()};
  const sb=knopf(I.satz,'Satz zeigen',()=>{T.satz=!T.satz;male()});
- app.append(kopf(SN.map(s=>szBtn(s,s==g.s,()=>neu(gesch(s,a,b)))),[knopf(I.wuerfel,'Neue Geschichte',()=>neu(zufall(g.s,g))),sb,knopf(I.rad,'Einstellungen',einst)]));
+ app.append(kopf(SN.map(s=>szBtn(s,s==g.s,()=>neu(gesch(s,a,b)))),[knopf(I.wuerfel,'Neue Geschichte',()=>neu(zufall(g.s,g))),sb,knopf(I.rad,'Einstellungen',einst)],link('zu den Spielen','spiele')));
  const w=$('<div class="wrap"></div>'),bu=buehne(g.s),sz=$('<div class="satz" hidden></div>');bu.el.append(sz);w.append(bu.el);app.append(w);fit(w,bu.el);g.a.forEach(i=>bu.rein(i,true));
  const bar=$('<div class="bar"></div>');app.append(bar);
  function male(){sb.style.background=T.satz?'#ffe08a':'#fff';
   const E=zahlbox('erst',st>0?a:'',st==0?'akt':''),D=zahlbox('dazu',st>2?b:'',st==2?'akt':''),J=zahlbox('jetzt',st>4?a+b:'',st==4?'akt':''),z=st>4;
-  bar.innerHTML=feld(st>0?a:0,st>3?b:0)+`<div class="eq">${st==6?J+zei('=',1)+E+zei('+',1)+D:E+zei('+',z)+D+zei('=',z)+J}</div><div class="rechts"></div>`;
-  const txt=['Wie viele?','Und dann?','Wie viele?',bu.z.los,'Und jetzt?',T.dreh?'Umdrehen':'Neue Geschichte','Neue Geschichte'][st];
-  const wb=$(`<button class="big" id="weiter">${txt}${I.pfeil}</button>`);wb.disabled=busy;wb.onclick=weiter;bar.lastChild.append(knopf(I.neu,'Noch einmal von vorn',tafel),wb);
+  bar.innerHTML=`<div class="li"><button class="qr" aria-label="QR-Code zu den Spielen groß zeigen">${QR}</button>${feld(st>0?a:0,st>3?b:0)}</div><div class="eq">${st==6?J+zei('=',1)+E+zei('+',1)+D:E+zei('+',z)+D+zei('=',z)+J}</div><div class="rechts"></div>`;
+  const txt=['Wie viele?','Und dann?','Wie viele?',bu.z.los,'Und jetzt?',T.dreh?'Umdrehen':'Neu','Neu'][st];
+  const wb=$(`<button class="big" id="weiter">${txt}${I.pfeil}</button>`);wb.disabled=busy;wb.onclick=weiter;bar.querySelector('.qr').onclick=qrGross;bar.lastChild.append(knopf(I.neu,'Noch einmal von vorn',tafel),wb);
   const s=st<2?0:st<4?1:2;sz.hidden=!T.satz;let t=bu.z.s[s]([a,b,a+b][s]);if((st==0||st==2||st==4))t=t.replace(/\b\d+\b/,'?');sz.innerHTML=t}
  async function weiter(){if(busy)return;
   if(st==6||(st==5&&!T.dreh))return neu(zufall(g.s,g));
@@ -237,6 +243,7 @@ function tafel(){leer();const m=lauf,g=T.g,a=g.a.length,b=g.b.length;let st=0,bu
   st++;if(st==2){bu.warte(g.b,true);bu.warten.forEach(e=>{e.style.cursor='pointer';e.onclick=()=>{if(st==3&&!busy){bu.hin(e).then(()=>{if(m==lauf&&st==3&&!busy&&!bu.warten.length&&!bu.unterwegs){st=4;male()}})}}})}
   if(st==1||st==3||st==5)bu.zaehl();male()}
  male()}
+function qrGross(){const d=$(`<div class="dlg"><button class="qg" aria-label="Schließen">${QR}<span>zu den Spielen</span></button></div>`);d.onclick=()=>d.remove();document.body.append(d)}
 function einst(){let a=T.g.a.length,b=T.g.b.length;const d=$(`<div class="dlg"><div><h2>Für die Lehrkraft</h2><div class="z"><span>Erst</span><span class="s" id="za"><button>−</button><b></b><button>+</button></span></div><div class="z"><span>Dazu</span><span class="s" id="zb"><button>−</button><b></b><button>+</button></span></div><label class="z"><span>Auch „5 = 3 + 2“ zeigen</span><input type="checkbox" ${T.dreh?'checked':''}></label><button class="big" style="font-family:inherit">Übernehmen</button></div></div>`);
  const f=()=>{d.querySelector('#za b').textContent=a;d.querySelector('#zb b').textContent=b};f();
  const [am,ap]=d.querySelectorAll('#za button'),[bm,bp]=d.querySelectorAll('#zb button');
@@ -317,7 +324,7 @@ function buch(){leer();const lb=$('<button class="big" style="font-size:20px;bac
  app.append(kopf([$('<div class="bub" style="box-shadow:none;background:none">Unser Geschichtenbuch</div>')],[lb]));const b=$('<div class="buch"></div>');app.append(b);
  if(!BUCH.length)b.append($(elke('Hier wohnen bald eure Geschichten.')));
  BUCH.forEach(g=>{const k=$('<button class="bst"></button>');[0,1,2].forEach(t=>k.append(bild(g,t).el));k.onclick=()=>raten(g,true);b.append(k)})}
-function zeig(){({tafel,bilder:erklaer,werkstatt,buch})[location.hash.slice(1)]?.()??(['tafel','bilder','werkstatt','buch'].includes(location.hash.slice(1))||start())}
+function zeig(){(({spiele,bilder:erklaer,werkstatt,buch})[location.hash.slice(1)]||tafel)()}
 addEventListener('hashchange',zeig);zeig();
 </script>
 </body>
