@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/biene.png">
+<title>Das N üben · Bienenklasse</title>
+<style>
+@font-face{font-family:Grund;src:url(data:font/woff2;base64,__FONT__) format("woff2");}
+:root{color-scheme:light;--honig:#f6b928;--honig-hell:#fff4d1;--honig-dunkel:#c98a00;--braun:#3b2a14;--gold:#FFD43B;--gold2:#F5B800;--gruen:#3E9B4F;--rand:#E4D3A8;--radius:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--honig-hell);color:var(--braun);font-family:Grund,ui-rounded,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:var(--braun);cursor:pointer;-webkit-text-fill-color:currentColor}
+[hidden]{display:none!important}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 16px 28px;animation:fade .3s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Start */
+h1{font-size:clamp(34px,6vw,60px);margin:6px 0 0;font-weight:400}
+.hello{display:flex;align-items:center;gap:16px;margin:6px 0 18px;max-width:900px}
+.hello img{width:clamp(80px,12vw,120px);height:auto}
+.bubble{background:#fff;border-radius:24px;padding:14px 22px;font-size:clamp(22px,3.2vw,32px);box-shadow:0 4px 0 rgba(0,0,0,.07);position:relative}
+.bubble::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-12px;border:12px solid transparent;border-right-color:#fff;border-left:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:980px}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:#fff;border:none;border-radius:var(--radius);box-shadow:0 5px 0 rgba(0,0,0,.09);padding:16px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:clamp(140px,20vh,210px)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.09)}
+.tile .pv{font-size:clamp(30px,5vw,46px);min-height:1.5em;display:flex;align-items:center;gap:.25em}
+.tile .t{font-size:clamp(20px,2.8vw,27px);text-align:center}
+.pv .lit{background:var(--gold);border-radius:.12em;padding:0 .04em}
+.pv .gap{display:inline-block;width:.6em;height:.9em;border:3px dashed var(--honig-dunkel);border-radius:.12em}
+.pv .mini{width:.6em;height:.6em;border:3px solid var(--honig-dunkel);border-radius:.15em;display:inline-block}
+.pv .mini.f{background:var(--gold)}
+.pv svg{height:1.25em;width:auto}
+
+/* Spiel */
+.top{width:100%;max-width:1000px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.icon{width:60px;height:60px;border-radius:50%;border:3px solid var(--braun);background:#fff;display:grid;place-items:center;padding:0}
+.icon svg{width:30px;height:30px}
+.spacer{width:60px}
+.prog{display:flex;gap:8px}
+.prog i{width:26px;height:26px;display:block;border-radius:50%;background:#fff;border:3px solid var(--rand)}
+.prog i.cur{border-color:var(--honig-dunkel)}.prog i.ok{background:var(--gold);border-color:var(--gold2)}.prog i.again{background:#E9E1CF;border-color:#CDBF9E}
+.task{font-size:clamp(24px,3.4vw,36px);text-align:center;margin:8px 0}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:1000px;text-align:center}
+.pic{width:clamp(130px,min(30vw,26vh),240px);height:clamp(130px,min(30vw,26vh),240px);font-size:clamp(100px,min(24vw,20vh),190px);line-height:1;display:grid;place-items:center;background:#fff;border-radius:28px;box-shadow:0 5px 0 rgba(0,0,0,.07)}
+.pic svg{width:92%;height:92%}
+.word{font-size:clamp(46px,min(9vw,10vh),96px);line-height:1.2;margin:12px 0 4px;min-height:1.4em;display:flex;align-items:flex-end;justify-content:center}
+.hint{font-size:clamp(20px,2.6vw,26px);margin:12px 0 0}
+
+/* Silbenbögen */
+.arc{display:inline-flex}
+.arc .s{position:relative;display:inline-block;padding:0 .04em .32em}
+.arc .s::after{content:"";position:absolute;left:.08em;right:.08em;bottom:.04em;height:.24em;border:.055em solid var(--braun);border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%}
+
+/* Antwortknöpfe */
+.opts{display:flex;gap:clamp(12px,3vw,26px);flex-wrap:wrap;justify-content:center;margin-top:16px}
+.opt{min-width:clamp(110px,16vw,170px);min-height:clamp(84px,11vh,110px);border:4px solid var(--rand);border-radius:24px;background:#fff;font-size:clamp(34px,5vw,54px);padding:6px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.opt small{font-size:clamp(18px,2.4vw,24px)}
+.opt svg{width:clamp(80px,11vw,112px);height:auto}
+.opt.sel{border-color:var(--gruen);box-shadow:0 0 0 5px #CFEBD4}
+.opt.used{opacity:.25;pointer-events:none}
+.no{animation:wig .4s}
+@keyframes wig{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Lücke */
+.gap{display:inline-block;width:.7em;height:1em;border:.05em dashed var(--honig-dunkel);border-radius:.1em;vertical-align:-.12em;text-align:center;line-height:1}
+.gap.fill{border-style:solid;border-color:var(--gold2);background:var(--gold)}
+
+/* Leuchter */
+.letters{display:flex;gap:clamp(6px,1.4vw,12px);margin-top:14px;flex-wrap:wrap;justify-content:center}
+.letters button{font-size:clamp(46px,8vw,80px);min-width:1.2em;padding:.06em .14em;border:4px solid var(--rand);border-radius:18px;background:#fff}
+.letters button.lit{background:var(--gold);border-color:var(--gold2)}
+
+/* Silben bauen */
+.slots{display:flex;gap:10px;font-size:clamp(44px,7vw,74px);margin:14px 0 0}
+.slot{min-width:2.1em;min-height:1.45em;border:4px dashed var(--honig-dunkel);border-radius:18px;display:flex;align-items:center;justify-content:center;padding:0 .1em}
+.slot.full{border-style:solid;border-color:var(--gold2);background:#fff}
+
+/* Lesen */
+.sents{display:flex;flex-direction:column;gap:16px;margin-top:18px;width:min(96%,760px)}
+.sent{display:flex;align-items:center;gap:18px;border:4px solid var(--rand);border-radius:24px;background:#fff;padding:12px 20px;font-size:clamp(28px,4.2vw,44px);text-align:left}
+.sent .box{flex:none;width:1.1em;height:1.1em;border:4px solid var(--braun);border-radius:.2em;display:grid;place-items:center;font-size:.8em}
+.sent.sel{border-color:var(--gruen);box-shadow:0 0 0 5px #CFEBD4}
+.sent.sel .box{background:var(--gold)}
+
+.feedback{display:flex;align-items:center;gap:12px;min-height:90px;margin-top:10px}
+.feedback img{height:84px;width:auto}
+.feedback .bubble{font-size:clamp(22px,3vw,30px);padding:8px 18px}
+.go{font-size:clamp(26px,4vw,38px);padding:.35em 1.4em;border-radius:2em;border:none;background:var(--honig);color:var(--braun);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.go.dark{background:var(--braun);color:#fff;-webkit-text-fill-color:#fff}
+
+/* Ende */
+.end{justify-content:center}
+.end img{width:clamp(120px,18vw,180px);height:auto}
+.stars{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap;justify-content:center}
+.stars svg{width:clamp(50px,9vw,84px);height:auto}
+.endbtns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.credit{font-size:15px;opacity:.6;margin-top:30px;text-align:center}
+</style>
+</head>
+<body>
+
+<section class="screen" id="menu">
+  <h1>Das N üben</h1>
+  <div class="hello"><img src="__ELKE__" alt="Elke"><div class="bubble">Hallo, ich bin Elke! Was möchtest du üben?</div></div>
+  <div class="tiles" id="tiles"></div>
+  <p class="credit">Eigenes Begleitmaterial, kein Verlagsmaterial · Bienenklasse<br>Schrift: Playwrite DE Grund von TypeTogether, SIL Open Font License</p>
+</section>
+
+<section class="screen" id="game" hidden>
+  <div class="top">
+    <button class="icon" id="home" aria-label="zurück zur Auswahl"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="none" stroke="#3b2a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="prog" id="dots"></div>
+    <div class="spacer"></div>
+  </div>
+  <div class="task" id="task"></div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<section class="screen end" id="end" hidden>
+  <img src="__ELKE__" alt="Elke">
+  <div class="stars" id="stars"></div>
+  <div class="bubble" id="praise"></div>
+  <div class="endbtns">
+    <button class="go" id="again">Nochmal</button>
+    <button class="go dark" id="other">Andere Übung</button>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const ELKE="__ELKE__";
+const SVG=__PICS__;
+const W={Nase:['👃','Na-se'],Nuss:['🌰','Nuss'],Note:['🎵','No-te'],Nest:['🪺','Nest'],Nudeln:['🍝','Nu-deln'],Nadel:['🪡','Na-del'],
+Sonne:['☀️','Son-ne'],Ente:['🦆','En-te'],Panda:['🐼','Pan-da'],Banane:['🍌','Ba-na-ne'],Ananas:['🍍','A-na-nas'],Insel:['🏝️','In-sel'],
+Melone:['🍉','Me-lo-ne'],Pinsel:['🖌️','Pin-sel'],Zitrone:['🍋','Zi-tro-ne'],Dino:['🦕','Di-no'],Delfin:['🐬','Del-fin'],Zahn:['🦷','Zahn'],
+Ballon:['🎈','Bal-lon'],Hahn:['🐓','Hahn'],Maus:['🐭','Maus'],Apfel:['🍎','Ap-fel'],Sofa:['🛋️','So-fa'],Lama:['🦙','La-ma'],
+Igel:['🦔','I-gel'],Auto:['🚗','Au-to'],Fisch:['🐟','Fisch'],Rose:['🌹','Ro-se']};
+const art=w=>SVG[w]||W[w][0];
+const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
+const syl=t=>t.split(' ').map(w=>'<span class="arc">'+w.split('-').map(s=>`<span class="s">${s}</span>`).join('')+'</span>').join(' ');
+const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
+const LOB=['Super!','Richtig!','Toll!','Prima!','Klasse!','Bienenstark!'];
+const lob=()=>LOB[Math.floor(Math.random()*LOB.length)];
+const NASE_ICON='<svg viewBox="0 0 80 60"><path d="M40 8 C34 22 26 32 26 40 C26 48 34 50 40 46 C46 50 54 48 54 40 C54 32 46 22 40 8Z" fill="#F7D6B5" stroke="#3b2a14" stroke-width="3.5" stroke-linejoin="round"/><circle cx="34" cy="42" r="2.6" fill="#3b2a14"/><circle cx="46" cy="42" r="2.6" fill="#3b2a14"/></svg>';
+const NO_ICON='<svg viewBox="0 0 80 60"><path d="M40 8 C34 22 26 32 26 40 C26 48 34 50 40 46 C46 50 54 48 54 40 C54 32 46 22 40 8Z" fill="#EEE6D4" stroke="#B9AC8E" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 52 L66 8" stroke="#8b7b5c" stroke-width="5" stroke-linecap="round"/></svg>';
+
+/* ---------- Übungen ---------- */
+const G={
+ hoeren:{t:'Hörst du das N?',p:'👃 🐭',h:'Sprich das Wort leise. Hörst du ein N?',
+  pool:['Nase','Maus','Sonne','Apfel','Delfin','Sofa','Nuss','Lama','Zahn','Igel','Ente','Auto','Banane','Fisch','Panda','Rose'],
+  round(w,R){const a=/n/i.test(w);
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts"><button class="opt" data-v="1">${NASE_ICON}<small>ja, mit N</small></button><button class="opt" data-v="0">${NO_ICON}<small>kein N</small></button></div>`);
+   R.on('.opt',b=>{if(+b.dataset.v===+a){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ wo:{t:'Wo ist das N?',p:'<span class="mini f"></span><span class="mini"></span><span class="mini"></span>',h:'Hörst du das N am Anfang, in der Mitte oder am Ende?',
+  pool:[['Nase',0],['Nuss',0],['Note',0],['Nudeln',0],['Nadel',0],['Sonne',1],['Ente',1],['Panda',1],['Insel',1],['Pinsel',1],['Delfin',2],['Zahn',2],['Ballon',2],['Hahn',2]],
+  round([w,p],R){const box=i=>`<span class="pv">${[0,1,2].map(k=>`<span class="mini${k===i?' f':''}"></span>`).join('')}</span>`;
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${['Anfang','Mitte','Ende'].map((l,i)=>`<button class="opt" data-p="${i}">${box(i)}<small>${l}</small></button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(+b.dataset.p===p){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ fehlt:{t:'Welcher Buchstabe fehlt?',p:'<span class="gap"></span>ase',h:'Welcher Buchstabe passt in die Lücke?',
+  pool:['Nase','Nuss','Note','Nudeln','Ente','Panda','Banane','Insel','Delfin','Zahn','Melone','Dino'],
+  round(w,R){const idx=[...w].map((c,i)=>/n/i.test(c)?i:-1).filter(i=>i>=0);const k=idx[Math.floor(Math.random()*idx.length)];
+   const first=k===0,opts=mix(first?['N','M','H']:['n','m','h']),right=first?'N':'n';
+   R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.o===right){b.classList.add('sel');const g=$('#gp');g.textContent=right;g.classList.add('fill');R.win()}else R.miss(b)})}},
+ leuchter:{t:'Leuchter finden',p:'N<span class="lit">a</span>s<span class="lit">e</span>',h:'Tippe alle Leuchter an: a, e, i, o, u.',
+  pool:['Nase','Nudeln','Note','Nadel','Sonne','Ente','Panda','Banane','Ananas','Melone','Insel','Pinsel','Delfin','Dino','Zitrone'],
+  round(w,R){const need=[...w].filter(c=>/[aeiou]/i.test(c)).length;let lit=0;
+   R.stage(`${pic(w)}<div class="letters">${[...w].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`);
+   R.on('.letters button',b=>{if(b.classList.contains('lit'))return;if(/[aeiou]/i.test(b.dataset.c)){b.classList.add('lit');if(++lit===need)R.win()}else R.miss(b)})}},
+ silben:{t:'Silben bauen',p:'<span class="arc"><span class="s">Na</span><span class="s">se</span></span>',h:'Tippe die Silben in der richtigen Reihenfolge an.',
+  pool:['Na-se','Me-lo-ne','A-na-nas','Ba-na-ne','Son-ne','Pin-sel','Zi-tro-ne','No-te','Nu-deln','Pan-da','In-sel','Del-fin'],
+  round(t,R){const parts=t.split('-'),w=parts.join('');let n=0;
+   R.stage(`${pic(w)}<div class="slots">${parts.map(()=>'<span class="slot"></span>').join('')}</div><div class="opts">${mix(parts.map((s,i)=>[s,i])).map(([s,i])=>`<button class="opt" data-s="${s}">${s}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.s===parts[n]){b.classList.add('used');const sl=document.querySelectorAll('.slot')[n];sl.classList.add('full');sl.innerHTML=syl(b.dataset.s);
+     if(++n===parts.length)R.win()}else R.miss(b)})}},
+ lesen:{t:'Lies genau',p:'🌰 ✓',h:'Welcher Satz passt zum Bild?',
+  pool:[['Ananas',['Ni-na mag A-na-nas.','Ni-na mag Na-sen.']],['Nase',['Nils malt ei-ne Na-se.','Nils malt ei-ne Do-se.']],['Nuss',['Das ist ei-ne Nuss.','Das ist ein Nest.']],
+   ['Melone',['Ma-ma mag Me-lo-ne.','Ma-ma mag Li-mo.']],['Sonne',['Die Son-ne lacht.','Die Ton-ne lacht.']],['Ente',['Die En-te ist nass.','Die Ro-se ist nass.']],
+   ['Nudeln',['Nils isst Nu-deln.','Nils isst Nüs-se.']],['Note',['Ni-na singt ei-ne No-te.','Ni-na singt ei-ne Na-se.']]],
+  round([w,s],R){
+   R.stage(`${pic(w)}<div class="sents">${mix(s.map((t,i)=>[t,i])).map(([t,i])=>`<button class="sent" data-r="${i}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
+   R.on('.sent',b=>{if(b.dataset.r==='0'){b.classList.add('sel');b.querySelector('.box').textContent='✓';R.win()}else R.miss(b)})}}
+};
+
+/* ---------- Ablauf ---------- */
+const view=v=>{['menu','game','end'].forEach(k=>$('#'+k).hidden=k!==v);scrollTo(0,0)};
+$('#tiles').innerHTML=Object.entries(G).map(([k,g])=>`<button class="tile" data-g="${k}"><span class="pv">${g.p}</span><span class="t">${g.t}</span></button>`).join('');
+$('#tiles').onclick=e=>{const c=e.target.closest('[data-g]');if(c)location.hash=c.dataset.g};
+$('#home').onclick=$('#other').onclick=()=>{location.hash=''};
+let cur=null,items=[],ri=0,res=[];
+const dots=()=>{$('#dots').innerHTML=items.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'again'):(i===ri?'cur':'')}"></i>`).join('')};
+const start=k=>{cur=k;items=mix(G[k].pool).slice(0,5);ri=0;res=[];$('#task').textContent=G[k].t;view('game');play()};
+const play=()=>{let missed=false,done=false;dots();
+ const R={stage:h=>{$('#stage').innerHTML=h+`<div class="feedback" id="fb"><p class="hint">${G[cur].h}</p></div>`},
+  on:(sel,fn)=>document.querySelectorAll('#stage '+sel).forEach(b=>b.onclick=()=>{if(!done)fn(b)}),
+  miss:b=>{missed=true;shake(b)},
+  win:()=>{done=true;res.push(!missed);dots();
+   $('#fb').innerHTML=`<img src="${ELKE}" alt=""><div class="bubble">${missed?'Geschafft!':lob()}</div><button class="go" id="nx">${ri<4?'Weiter':'Fertig'}</button>`;
+   $('#nx').onclick=()=>{if(++ri<5)play();else finish()}}};
+ G[cur].round(items[ri],R)};
+const STAR=f=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${f?'#FFD43B':'#fff'}" stroke="#c98a00" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const finish=()=>{const s=res.filter(Boolean).length;$('#stars').innerHTML=res.map(STAR).join('');
+ $('#praise').textContent=s===5?'Bienenstark! Alles gleich richtig!':s>=3?'Toll gemacht!':'Gut geübt! Probier es gleich nochmal.';view('end')};
+$('#again').onclick=()=>start(cur);
+const route=()=>{const k=location.hash.slice(1);if(G[k])start(k);else view('menu')};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

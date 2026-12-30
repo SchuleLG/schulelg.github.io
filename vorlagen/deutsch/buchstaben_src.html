@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../assets/biene.png">
+<title>Buchstaben üben · Bienenklasse</title>
+<style>
+__CSS__
+.letgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:100%;max-width:980px}
+@media (max-width:700px){.letgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lt{background:#fff;border:none;border-radius:var(--radius);box-shadow:0 5px 0 rgba(0,0,0,.09);padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lt:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.09)}
+.lt b{font-weight:400;font-size:clamp(46px,7vw,72px);line-height:1.1}
+.lt .lp{width:clamp(54px,8vw,80px);height:clamp(54px,8vw,80px);font-size:clamp(44px,6.5vw,64px);line-height:1;display:grid;place-items:center}
+.lt .lp svg{width:100%;height:100%}
+.lt.vok b{background:var(--gold);border-radius:.15em;padding:0 .12em}
+.subtitle{font-size:clamp(22px,3vw,30px);margin:0 0 14px}
+.bigletter{font-size:clamp(60px,9vw,96px);line-height:1;color:var(--honig-dunkel);margin-bottom:.3em}
+.cross{position:relative;display:inline-block;color:#B9AC8E}
+.cross::after{content:"";position:absolute;left:-8%;right:-8%;top:50%;height:.08em;background:#8b7b5c;transform:rotate(-30deg)}
+.opt .yn{font-size:clamp(40px,6vw,60px);line-height:1}
+</style>
+</head>
+<body>
+
+<section class="screen" id="letters">
+  <div class="top"><a class="icon" href="../" aria-label="zur Deutsch-Seite"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="none" stroke="#3b2a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div></div><div class="spacer"></div></div>
+  <h1>Buchstaben üben</h1>
+  <div class="hello"><img src="__ELKE__" alt="Elke"><div class="bubble">Welchen Buchstaben möchtest du üben?</div></div>
+  <div class="letgrid" id="lgrid"></div>
+</section>
+
+<section class="screen" id="menu" hidden>
+  <div class="top"><button class="icon" id="toLetters" aria-label="zurück zu den Buchstaben"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="none" stroke="#3b2a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div></div><div class="spacer"></div></div>
+  <div class="bigletter" id="mLetter"></div>
+  <p class="subtitle">Was möchtest du üben?</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section class="screen" id="game" hidden>
+  <div class="top">
+    <button class="icon" id="home" aria-label="zurück zur Auswahl"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="none" stroke="#3b2a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="prog" id="dots"></div>
+    <div class="spacer"></div>
+  </div>
+  <div class="task" id="task"></div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<section class="screen end" id="end" hidden>
+  <img src="__ELKE__" alt="Elke">
+  <div class="stars" id="stars"></div>
+  <div class="bubble" id="praise"></div>
+  <div class="endbtns">
+    <button class="go" id="again">Nochmal</button>
+    <button class="go dark" id="other">Andere Übung</button>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const ELKE="__ELKE__";
+const SVG=__PICS__;
+/* Wort: [Emoji, Silben] – eigene Zeichnungen (SVG) haben Vorrang */
+const W={Nase:['👃','Na-se'],Nuss:['🌰','Nuss'],Note:['🎵','No-te'],Nudeln:['🍝','Nu-deln'],Nadel:['🪡','Na-del'],Sonne:['☀️','Son-ne'],Ente:['🦆','En-te'],
+Panda:['🐼','Pan-da'],Banane:['🍌','Ba-na-ne'],Ananas:['🍍','A-na-nas'],Insel:['🏝️','In-sel'],Melone:['🍉','Me-lo-ne'],Pinsel:['🖌️','Pin-sel'],Zitrone:['🍋','Zi-tro-ne'],
+Dino:['🦕','Di-no'],Delfin:['🐬','Del-fin'],Zahn:['🦷','Zahn'],Ballon:['🎈','Bal-lon'],Hahn:['🐓','Hahn'],Maus:['🐭','Maus'],Apfel:['🍎','Ap-fel'],Sofa:['🛋️','So-fa'],
+Lama:['🦙','La-ma'],Igel:['🦔','I-gel'],Auto:['🚗','Au-to'],Fisch:['🐟','Fisch'],Rose:['🌹','Ro-se'],Affe:['🐒','Af-fe'],Ameise:['🐜','A-mei-se'],Hase:['🐇','Ha-se'],
+Kamel:['🐫','Ka-mel'],Salami:['🍕','Sa-la-mi'],Pizza:['🍕','Piz-za'],Zebra:['🦓','Ze-bra'],Oma:['👵','O-ma'],Esel:['🫏','E-sel'],Uhu:['🦉','U-hu'],Ofen:['🔥','O-fen'],
+Ufo:['🛸','U-fo'],Hund:['🐕','Hund'],Pilz:['🍄','Pilz'],Kiwi:['🥝','Ki-wi'],Elefant:['🐘','E-le-fant'],Besen:['🧹','Be-sen'],Nest:['🪺','Nest'],Bett:['🛏️','Bett'],
+Feder:['🪶','Fe-der'],Zelt:['⛺','Zelt'],Hose:['👖','Ho-se'],Mond:['🌙','Mond'],Ball:['⚽','Ball'],Ring:['💍','Ring'],Milch:['🥛','Milch'],Kirsche:['🍒','Kir-sche'],
+Schiff:['🚢','Schiff'],Taxi:['🚕','Ta-xi'],Ski:['🎿','Ski'],Ohr:['👂','Ohr'],Krone:['👑','Kro-ne'],Frosch:['🐸','Frosch'],Uhr:['⌚','Uhr'],Hut:['🎩','Hut'],
+Kuh:['🐄','Kuh'],Mund:['👄','Mund'],Burg:['🏰','Burg'],Gurke:['🥒','Gur-ke'],Tulpe:['🌷','Tul-pe'],Buch:['📖','Buch'],Zug:['🚆','Zug'],Schuh:['👟','Schuh'],
+Fuchs:['🦊','Fuchs'],Feuer:['🔥','Feu-er'],Giraffe:['🦒','Gi-raf-fe'],Schaf:['🐑','Schaf'],Brief:['✉️','Brief'],Fahrrad:['🚲','Fahr-rad'],Löwe:['🦁','Lö-we'],
+Löffel:['🥄','Löf-fel'],Wal:['🐋','Wal'],Blume:['🌸','Blu-me'],Wolke:['☁️','Wol-ke'],Schal:['🧣','Schal'],Tiger:['🐯','Ti-ger'],Torte:['🎂','Tor-te'],Tür:['🚪','Tür'],
+Möhre:['🥕','Möh-re'],Baum:['🌳','Baum'],Arm:['💪','Arm'],Tomate:['🍅','To-ma-te'],Limo:['🥤','Li-mo'],Kette:['📿','Ket-te']};
+const art=w=>SVG[w]||W[w][0];
+const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
+const syl=t=>t.split(' ').map(w=>'<span class="arc">'+w.split('-').map(s=>`<span class="s">${s}</span>`).join('')+'</span>').join(' ');
+const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
+const LOB=['Super!','Richtig!','Toll!','Prima!','Klasse!','Bienenstark!'];
+const lob=()=>LOB[Math.floor(Math.random()*LOB.length)];
+
+/* ---------- Buchstaben-Daten ----------
+   pos: Wörter mit dem Laut · neg: Wörter ohne den Buchstaben · wo: [Wort, 0=Anfang 1=Mitte 2=Ende]
+   alt: Auswahl bei „Welcher Buchstabe fehlt?“ · lesen: [Bild, richtiger Satz, falscher Satz] */
+const L={
+A:{pic:'Ananas',vok:1,alt:'IU',
+ pos:['Ananas','Apfel','Affe','Ameise','Lama','Nase','Banane','Hase','Tomate','Kamel','Salami','Panda'],
+ neg:['Igel','Esel','Uhu','Ofen','Sonne','Ufo','Fisch','Hund','Pilz','Rose','Ente','Kiwi','Melone','Mond'],
+ wo:[['Affe',0],['Apfel',0],['Ameise',0],['Hase',1],['Nase',1],['Kamel',1],['Tomate',1],['Oma',2],['Pizza',2],['Sofa',2],['Zebra',2]],
+ lesen:[['Lama','Da ist ein La-ma.','Da ist ein Ka-mel.'],['Ananas','A-na isst A-na-nas.','A-na isst Ba-na-nen.'],['Hase','Der Ha-se rennt.','Die Na-se rennt.'],
+  ['Affe','Der Af-fe lacht.','Die O-ma lacht.'],['Tomate','Ma-ma hat ei-ne To-ma-te.','Ma-ma hat ei-ne Ta-sche.'],['Apfel','Der Ap-fel ist rot.','Der Af-fe ist rot.']]},
+E:{pic:'Esel',vok:1,alt:'UO',
+ pos:['Esel','Ente','Elefant','Igel','Melone','Besen','Rose','Nest','Feder','Zelt','Hose','Bett'],
+ neg:['Ananas','Uhu','Ufo','Lama','Sofa','Hund','Fisch','Mond','Oma','Kiwi','Pilz','Ball','Taxi','Kuh'],
+ wo:[['Nest',1],['Bett',1],['Zelt',1],['Rose',2],['Hose',2],['Nase',2],['Hase',2],['Affe',2],['Tomate',2]],
+ lesen:[['Esel','Der E-sel ist grau.','Der I-gel ist grau.'],['Ente','Die En-te schwimmt.','Die Ro-se schwimmt.'],['Elefant','Der E-le-fant ist groß.','Der Ball ist groß.'],
+  ['Melone','E-mil isst Me-lo-ne.','E-mil isst Nu-deln.'],['Besen','Der Be-sen ist lang.','Der Ha-se ist lang.'],['Nest','Das Nest ist leer.','Das Bett ist leer.']]},
+I:{pic:'Igel',vok:1,alt:'AO',
+ pos:['Igel','Insel','Kiwi','Pilz','Fisch','Ring','Milch','Pinsel','Delfin','Zitrone','Kirsche','Pizza','Limo','Schiff'],
+ neg:['Ananas','Uhu','Ufo','Lama','Sofa','Hund','Esel','Ente','Melone','Oma','Rose','Banane','Tomate','Mond'],
+ wo:[['Igel',0],['Insel',0],['Fisch',1],['Pilz',1],['Ring',1],['Milch',1],['Schiff',1],['Taxi',2],['Ski',2]],
+ lesen:[['Igel','Der I-gel ist klein.','Der E-sel ist klein.'],['Fisch','Der Fisch ist im Was-ser.','Der Tisch ist im Was-ser.'],['Pilz','I-na fin-det ei-nen Pilz.','I-na fin-det ei-nen Pelz.'],
+  ['Kiwi','Mi-a isst ei-ne Ki-wi.','Mi-a isst ei-ne Li-mo.'],['Insel','Die In-sel ist im Meer.','Der Pin-sel ist im Meer.'],['Milch','Tim trinkt Milch.','Tim trinkt Tee.']]},
+O:{pic:'Oma',vok:1,alt:'IE',
+ pos:['Ofen','Oma','Ufo','Sofa','Rose','Hose','Tomate','Melone','Sonne','Limo','Krone','Frosch','Mond','Note'],
+ neg:['Ananas','Igel','Esel','Uhu','Lama','Hund','Fisch','Pilz','Kiwi','Ente','Banane','Nase','Affe','Insel'],
+ wo:[['Ofen',0],['Oma',0],['Ohr',0],['Rose',1],['Hose',1],['Sofa',1],['Mond',1],['Frosch',1],['Krone',1],['Ufo',2],['Limo',2],['Auto',2]],
+ lesen:[['Oma','O-ma liest.','O-pa liest.'],['Sofa','Das So-fa ist rot.','Das U-fo ist rot.'],['Rose','Die Ro-se blüht.','Die Ho-se blüht.'],
+  ['Ofen','Der O-fen ist heiß.','Der Ha-fen ist heiß.'],['Sonne','Die Son-ne scheint.','Die Ton-ne scheint.'],['Krone','Der Kö-nig hat ei-ne Kro-ne.','Der Kö-nig hat ei-ne Do-se.']]},
+U:{pic:'Uhu',vok:1,alt:'IE',
+ pos:['Uhu','Ufo','Uhr','Hund','Hut','Kuh','Mund','Burg','Gurke','Tulpe','Nudeln','Nuss','Buch','Zug'],
+ neg:['Lama','Igel','Esel','Ofen','Oma','Sofa','Fisch','Pilz','Kiwi','Rose','Ente','Banane','Nase','Melone'],
+ wo:[['Ufo',0],['Uhr',0],['Hund',1],['Hut',1],['Mund',1],['Burg',1],['Buch',1],['Zug',1],['Kuh',2],['Schuh',2]],
+ lesen:[['Uhu','Der U-hu ruft.','Der Hund ruft.'],['Hund','Der Hund bellt.','Der Mund bellt.'],['Ufo','Das U-fo fliegt.','Das So-fa fliegt.'],
+  ['Hut','U-te hat ei-nen Hut.','U-te hat ei-nen Hund.'],['Kuh','Die Kuh frisst Gras.','Der Schuh frisst Gras.'],['Tulpe','Die Tul-pe ist gelb.','Die Pup-pe ist gelb.']]},
+F:{pic:'Fisch',alt:'HK',
+ pos:['Fisch','Fuchs','Feder','Frosch','Feuer','Ufo','Sofa','Ofen','Affe','Apfel','Schiff','Giraffe','Delfin','Elefant','Schaf','Brief'],
+ neg:['Lama','Igel','Esel','Uhu','Oma','Hund','Rose','Nase','Melone','Banane','Tomate','Kiwi','Pilz','Ente','Mond','Hut'],
+ wo:[['Fisch',0],['Fuchs',0],['Feder',0],['Frosch',0],['Feuer',0],['Ufo',1],['Sofa',1],['Ofen',1],['Delfin',1],['Apfel',1],['Schaf',2],['Brief',2],['Schiff',2]],
+ lesen:[['Fisch','Der Fisch schwimmt.','Der Frosch schwimmt.'],['Feder','Die Fe-der ist leicht.','Die Fee ist leicht.'],['Fuchs','Der Fuchs ist rot.','Der Fisch ist rot.'],
+  ['Sofa','Fi-ne sitzt auf dem So-fa.','Fi-ne sitzt auf dem O-fen.'],['Schiff','Das Schiff ist groß.','Das Schaf ist groß.'],['Giraffe','Die Gi-raf-fe ist groß.','Der Af-fe ist groß.']]},
+L:{pic:'Lama',alt:'NT',
+ pos:['Lama','Limo','Löwe','Löffel','Melone','Salami','Insel','Igel','Esel','Ball','Pilz','Wal','Blume','Kamel','Delfin','Pinsel','Wolke','Tulpe'],
+ neg:['Ananas','Uhu','Ufo','Ofen','Oma','Sofa','Nase','Rose','Hund','Fisch','Kiwi','Banane','Tomate','Ente','Hut','Mond','Affe'],
+ wo:[['Lama',0],['Limo',0],['Löwe',0],['Melone',1],['Salami',1],['Pilz',1],['Wolke',1],['Blume',1],['Tulpe',1],['Igel',2],['Esel',2],['Insel',2],['Ball',2],['Wal',2],['Kamel',2]],
+ lesen:[['Lama','Das La-ma ist lieb.','Die Li-mo ist lieb.'],['Limo','Lu-ka trinkt Li-mo.','Lu-ka trinkt Milch.'],['Ball','Le-a hat ei-nen Ball.','Le-a hat ei-nen Wal.'],
+  ['Wal','Der Wal ist im Meer.','Der Ball ist im Meer.'],['Melone','Die Me-lo-ne ist rund.','Die Lam-pe ist rund.'],['Igel','Der I-gel schläft.','Der E-sel schläft.']]},
+T:{pic:'Tomate',alt:'LK',
+ pos:['Tomate','Tulpe','Tiger','Taxi','Torte','Tür','Hut','Auto','Zelt','Bett','Nest','Ente','Elefant','Note','Kette'],
+ neg:['Lama','Limo','Igel','Esel','Uhu','Ufo','Ofen','Oma','Sofa','Nase','Rose','Fisch','Kiwi','Banane','Melone','Maus','Affe','Pilz'],
+ wo:[['Tiger',0],['Tulpe',0],['Taxi',0],['Tür',0],['Auto',1],['Ente',1],['Note',1],['Kette',1],['Hut',2],['Zelt',2],['Bett',2],['Nest',2],['Elefant',2]],
+ lesen:[['Tomate','Die To-ma-te ist rot.','Die Tul-pe ist rot.'],['Taxi','Das Ta-xi ist gelb.','Die Tas-se ist gelb.'],['Hut','Tom hat ei-nen Hut.','Tom hat ei-ne Tü-te.'],
+  ['Zelt','Das Zelt steht im Wald.','Das Bett steht im Wald.'],['Torte','Ti-na isst Tor-te.','Ti-na isst To-ma-te.'],['Tiger','Der Ti-ger schläft.','Der Tel-ler schläft.']]},
+M:{pic:'Melone',alt:'NW',
+ pos:['Maus','Mond','Melone','Milch','Möhre','Mund','Oma','Lama','Limo','Kamel','Salami','Tomate','Blume','Ameise','Baum','Arm'],
+ neg:['Igel','Esel','Uhu','Ufo','Ofen','Sofa','Nase','Rose','Hund','Fisch','Kiwi','Banane','Ente','Pilz','Ball','Hut','Affe','Insel'],
+ wo:[['Maus',0],['Mond',0],['Melone',0],['Milch',0],['Möhre',0],['Mund',0],['Oma',1],['Lama',1],['Limo',1],['Kamel',1],['Tomate',1],['Blume',1],['Baum',2],['Arm',2]],
+ lesen:[['Maus','Die Maus ist klein.','Das Haus ist klein.'],['Mond','Der Mond ist hell.','Der Mund ist hell.'],['Melone','Ma-ma mag Me-lo-ne.','Ma-ma mag Li-mo.'],
+  ['Oma','O-ma malt.','O-pa malt.'],['Baum','Der Baum ist groß.','Der Raum ist groß.'],['Möhre','Mo-ni isst ei-ne Möh-re.','Mo-ni isst ei-ne Me-lo-ne.']]},
+N:{pic:'Nase',alt:'MH',
+ pos:['Nase','Nuss','Note','Nudeln','Nadel','Sonne','Ente','Panda','Banane','Ananas','Insel','Melone','Pinsel','Zitrone','Delfin','Zahn','Dino'],
+ neg:['Maus','Apfel','Sofa','Lama','Igel','Auto','Fisch','Rose','Uhu','Ufo','Oma','Esel','Hut','Ball'],
+ wo:[['Nase',0],['Nuss',0],['Note',0],['Nudeln',0],['Nadel',0],['Sonne',1],['Ente',1],['Panda',1],['Insel',1],['Pinsel',1],['Delfin',2],['Zahn',2],['Ballon',2],['Hahn',2]],
+ lesen:[['Ananas','Ni-na mag A-na-nas.','Ni-na mag Na-sen.'],['Nase','Nils malt ei-ne Na-se.','Nils malt ei-ne Do-se.'],['Melone','Ma-ma mag Me-lo-ne.','Ma-ma mag Li-mo.'],
+  ['Sonne','Die Son-ne lacht.','Die Ton-ne lacht.'],['Ente','Die En-te ist nass.','Die Ro-se ist nass.'],['Nudeln','Nils isst Nu-deln.','Nils isst Nüs-se.'],['Note','Ni-na singt ei-ne No-te.','Ni-na singt ei-ne Na-se.']]}
+};
+const ORDER=['A','E','I','O','U','F','L','T','M','N'];
+
+/* Stellen, an denen der Buchstabe sicher als eigener Laut steht (nicht in ei, ie, au, eu, äu) */
+const spots=(w,X)=>{const lo=w.toLowerCase(),x=X.toLowerCase(),r=[];
+ for(let i=0;i<lo.length;i++){if(lo[i]!==x)continue;const pair=lo.slice(i-1,i+1),next=lo.slice(i,i+2);
+  if(/^(ei|ie|au|eu|äu)$/.test(pair)||/^(ei|ie|au|eu|äu)$/.test(next))continue;r.push(i)}return r};
+
+const HAND='<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9" fill="none" stroke="#3b2a14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- Übungen ---------- */
+const G={
+ hoeren:{t:X=>`Hörst du das ${X}?`,p:X=>`${X} <span class="cross">${X}</span>`,h:X=>`Sprich das Wort leise. Hörst du ein ${X}?`,
+  pool:X=>{const d=L[X];return mix([...mix(d.pos).slice(0,3),...mix(d.neg).slice(0,2)])},keep:1,
+  round(X,w,R){const a=L[X].pos.includes(w);
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts"><button class="opt" data-v="1"><span class="yn">${X}${X.toLowerCase()}</span><small>ja, mit ${X}</small></button><button class="opt" data-v="0"><span class="yn cross">${X}${X.toLowerCase()}</span><small>kein ${X}</small></button></div>`);
+   R.on('.opt',b=>{if(+b.dataset.v===+a){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ wo:{t:X=>`Wo ist das ${X}?`,p:()=>'<span class="mini f"></span><span class="mini"></span><span class="mini"></span>',h:X=>`Hörst du das ${X} am Anfang, in der Mitte oder am Ende?`,
+  pool:X=>L[X].wo,
+  round(X,[w,p],R){const box=i=>`<span class="pv">${[0,1,2].map(k=>`<span class="mini${k===i?' f':''}"></span>`).join('')}</span>`;
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${['Anfang','Mitte','Ende'].map((l,i)=>`<button class="opt" data-p="${i}">${box(i)}<small>${l}</small></button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(+b.dataset.p===p){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ fehlt:{t:()=>'Welcher Buchstabe fehlt?',p:X=>{const w=L[X].pic,k=spots(w,X)[0];return w.slice(0,k)+'<span class="gap"></span>'+w.slice(k+1)},h:()=>'Welcher Buchstabe passt in die Lücke?',
+  pool:X=>L[X].pos.filter(w=>spots(w,X).length),
+  round(X,w,R){const s=spots(w,X),k=s[Math.floor(Math.random()*s.length)],first=k===0;
+   const right=first?X:X.toLowerCase(),opts=mix([X,...L[X].alt]).map(o=>first?o:o.toLowerCase());
+   R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.o===right){b.classList.add('sel');const g=$('#gp');g.textContent=right;g.classList.add('fill');R.win()}else R.miss(b)})}},
+ finden:{t:X=>`Finde das ${X}`,p:X=>[...L[X].pic].map(c=>c.toLowerCase()===X.toLowerCase()?`<span class="lit">${c}</span>`:c).join(''),h:X=>`Tippe alle ${X} und ${X.toLowerCase()} an.`,
+  pool:X=>L[X].pos,
+  round(X,w,R){const need=[...w].filter(c=>c.toLowerCase()===X.toLowerCase()).length;let lit=0;
+   R.stage(`${pic(w)}<div class="letters">${[...w].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div>`);
+   R.on('.letters button',b=>{if(b.classList.contains('lit'))return;if(b.dataset.c.toLowerCase()===X.toLowerCase()){b.classList.add('lit');if(++lit===need)R.win()}else R.miss(b)})}},
+ silben:{t:()=>'Silben bauen',p:X=>syl(W[[L[X].pic,...L[X].pos].find(w=>W[w][1].includes('-'))][1]),h:()=>'Tippe die Silben in der richtigen Reihenfolge an.',
+  pool:X=>L[X].pos.filter(w=>W[w][1].includes('-')),
+  round(X,w,R){const parts=W[w][1].split('-');let n=0;
+   R.stage(`${pic(w)}<div class="slots">${parts.map(()=>'<span class="slot"></span>').join('')}</div><div class="opts">${mix(parts.map((s,i)=>[s,i])).map(([s,i])=>`<button class="opt" data-s="${s}">${s}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.s===parts[n]){b.classList.add('used');const sl=document.querySelectorAll('.slot')[n];sl.classList.add('full');sl.innerHTML=syl(b.dataset.s);
+     if(++n===parts.length)R.win()}else R.miss(b)})}},
+ lesen:{t:()=>'Lies genau',p:()=>'📖 ✓',h:()=>'Welcher Satz passt zum Bild?',
+  pool:X=>L[X].lesen,
+  round(X,[w,a,b0],R){
+   R.stage(`${pic(w)}<div class="sents">${mix([[a,1],[b0,0]]).map(([t,r])=>`<button class="sent" data-r="${r}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
+   R.on('.sent',b=>{if(b.dataset.r==='1'){b.classList.add('sel');b.querySelector('.box').innerHTML='<svg viewBox="0 0 24 24" style="width:80%;height:80%;display:block"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#3b2a14" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';R.win()}else R.miss(b)})}}
+};
+
+/* ---------- Ablauf ---------- */
+const view=v=>{['letters','menu','game','end'].forEach(k=>$('#'+k).hidden=k!==v);scrollTo(0,0)};
+$('#lgrid').innerHTML=ORDER.map(X=>`<button class="lt${L[X].vok?' vok':''}" data-l="${X}"><b>${X}${X.toLowerCase()}</b><span class="lp">${art(L[X].pic)}</span></button>`).join('');
+$('#lgrid').onclick=e=>{const c=e.target.closest('[data-l]');if(c)location.hash=c.dataset.l};
+$('#tiles').onclick=e=>{const c=e.target.closest('[data-g]');if(c)location.hash=X+'/'+c.dataset.g};
+$('#toLetters').onclick=()=>{location.hash=''};
+$('#home').onclick=$('#other').onclick=()=>{location.hash=X};
+let X='N',cur=null,items=[],ri=0,res=[];
+const showMenu=()=>{$('#mLetter').textContent=X+' '+X.toLowerCase();
+ $('#tiles').innerHTML=Object.entries(G).map(([k,g])=>`<button class="tile" data-g="${k}"><span class="pv">${g.p(X)}</span><span class="t">${g.t(X)}</span></button>`).join('');view('menu')};
+const dots=()=>{$('#dots').innerHTML=items.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'again'):(i===ri?'cur':'')}"></i>`).join('')};
+const start=k=>{cur=k;const p=G[k].pool(X);items=G[k].keep?p:mix(p).slice(0,5);ri=0;res=[];$('#task').textContent=G[k].t(X);view('game');play()};
+const play=()=>{let missed=false,done=false;dots();
+ const R={stage:h=>{$('#stage').innerHTML=h+`<div class="feedback" id="fb"><p class="hint">${G[cur].h(X)}</p></div>`},
+  on:(sel,fn)=>document.querySelectorAll('#stage '+sel).forEach(b=>b.onclick=()=>{if(!done)fn(b)}),
+  miss:b=>{missed=true;shake(b)},
+  win:()=>{done=true;res.push(!missed);dots();
+   $('#fb').innerHTML=`<img src="${ELKE}" alt=""><div class="bubble">${missed?'Geschafft!':lob()}</div><button class="go" id="nx">${ri<items.length-1?'Weiter':'Fertig'}</button>`;
+   $('#nx').onclick=()=>{if(++ri<items.length)play();else finish()}}};
+ G[cur].round(X,items[ri],R)};
+const STAR=f=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${f?'#FFD43B':'#fff'}" stroke="#c98a00" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+const finish=()=>{const s=res.filter(Boolean).length;$('#stars').innerHTML=res.map(STAR).join('');
+ $('#praise').textContent=s===res.length?'Bienenstark! Alles gleich richtig!':s>=3?'Toll gemacht!':'Gut geübt! Probier es gleich nochmal.';view('end')};
+$('#again').onclick=()=>start(cur);
+const route=()=>{const [l,g]=decodeURIComponent(location.hash.slice(1)).split('/');
+ if(L[l]){X=l;if(G[g])start(g);else showMenu()}else view('letters')};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

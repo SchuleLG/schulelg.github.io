@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/biene.png">
+<title>Winterlesen mit Elke · Bienenklasse</title>
+<style>
+__CSS__
+:root{__BILDER__}
+/* ---------- Winterlook ---------- */
+:root{--honig-hell:#EEF5FB;--rand:#CFE0EE;--eis:#D7E9F7;--nacht:#24456b;--rot:#C8323C}
+html,body{background:#dfeaf8}
+#bg{position:fixed;inset:0;background:var(--b-tag) 50% 100%/cover;z-index:0}
+img{-webkit-user-drag:none}
+button img,.pic img,.train img{pointer-events:none}
+.pic,.tile,.step,.flash,.story,.bigsent,.bubble{border:3px solid #b4c9e4;box-shadow:0 6px 14px rgba(52,84,130,.16)}
+.pic img{width:94%;height:94%;object-fit:contain}
+.opt,.picopts button,.txtopts button,.sent,.gcard{border-color:#b4c9e4!important;box-shadow:0 5px 12px rgba(52,84,130,.14)}
+.opt.sel,.picopts button.sel,.txtopts button.sel{border-color:var(--gruen)!important}
+.hint{background:rgba(255,255,255,.72);border-radius:1em;padding:.15em .8em}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-6vh;color:#fff;text-shadow:0 0 3px #9FC3E2;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) translateX(var(--dx))}}
+.screen{position:relative;z-index:1}
+.bubble::before{border-right-color:#fff}
+#home .bubble::before{display:none}
+h1{color:var(--nacht)}
+
+/* Treppe */
+@media (max-height:830px) and (min-width:701px){#home h1{font-size:46px!important;margin:0!important;line-height:1.25}#home .bubble{font-size:26px!important;padding:8px 20px!important;line-height:1.4}#home .hello{margin:0 0 4px!important}#home{padding-top:8px!important;padding-bottom:8px!important}}
+.stairs{display:flex;align-items:flex-end;gap:18px;width:100%;max-width:1000px;margin-top:4px}
+.stairs .elke{width:clamp(110px,15vw,170px);flex:none;align-self:flex-end;position:relative;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.elke img{display:block;width:100%;height:auto}
+.elke img.hops{animation:hops .5s ease-out}
+@keyframes hops{35%{transform:translateY(-22px) rotate(-5deg)}70%{transform:translateY(0) scale(1.05,.94)}}
+.elke .sagt{position:absolute;z-index:6;bottom:calc(100% + 16px);left:0;width:max-content;max-width:min(430px,86vw);background:#fff;border:3px solid #f0b429;border-radius:24px;padding:12px 20px 14px;font-size:clamp(25px,3vw,34px);line-height:1.5;text-align:left;color:inherit;box-shadow:0 8px 20px rgba(52,84,130,.28);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(10px) scale(.92);transform-origin:60px 100%;transition:.22s}
+.elke .sagt.on{visibility:visible;opacity:1;transform:none}
+.elke .sagt::after{content:"";position:absolute;left:52px;bottom:-13px;width:20px;height:20px;background:#fff;border:solid #f0b429;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.flug{position:fixed;z-index:50;left:0;top:0;pointer-events:none}
+.step{flex:1;border:none;border-radius:22px 22px 10px 10px;background:linear-gradient(#fff,#e2edfa);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:30px 6px 14px;position:relative;color:var(--braun)}
+.step:active{transform:translateY(3px)}
+.step::before,.tile::before{content:"";position:absolute;left:-3%;width:106%;top:-15px;height:42px;background:var(--b-haube) 0 0/100% 100%;pointer-events:none}
+.step .flake img{width:62px;height:62px;object-fit:contain;display:block}
+.step{gap:4px}.step .ex{min-height:0!important}.step .n,.step .cnt{white-space:nowrap}.step .cnt{margin-top:auto;display:inline-flex;align-items:center;gap:.25em}.step .cnt img{width:1.2em;height:1.2em}
+.tiles{gap:30px 20px!important;margin-top:16px}.tile{padding-top:34px!important}
+.step .flake{font-size:clamp(34px,4.6vw,48px);line-height:1}
+.step .n{font-size:clamp(20px,2.6vw,26px)}
+.step .ex{font-size:clamp(24px,3.4vw,36px);line-height:1.15;text-align:center;min-height:2.4em;display:flex;align-items:center}
+.step .cnt{font-size:clamp(18px,2.2vw,22px);background:var(--eis);border-radius:1em;padding:.1em .7em}
+.step .cnt.full{background:var(--gold)}
+@media (max-width:700px){.stairs{flex-direction:column;align-items:stretch}.stairs .elke{align-self:center}.elke .sagt{left:50%;transform:translate(-50%,10px)}.elke .sagt.on{transform:translate(-50%,0)}.elke .sagt::after{left:calc(50% - 10px)}.step{min-height:0!important;flex-direction:row;justify-content:space-between;padding:24px 18px 10px}.step .ex{min-height:0}.stairs{gap:24px}.step .cnt{margin:0!important}}
+.albumbtn{margin-top:20px}
+
+/* Übungs-Kacheln */
+.tile{position:relative}
+.tile .sticker{position:absolute;top:-24px;right:6px;width:50px;height:50px;z-index:1;filter:grayscale(1);opacity:.3}
+.tile .sticker{display:none}.tile .sticker.got{display:block;filter:drop-shadow(0 2px 3px rgba(60,60,90,.4));opacity:1}
+.sticker img,.album img,.newsticker img{width:100%;height:100%;object-fit:contain;display:block}
+.pv>img{height:1.9em;width:auto}.pv .on{position:relative;display:inline-grid;place-items:center}.pv .on img{height:2em;width:auto}.pv .on b{position:absolute;inset:0;display:grid;place-items:center;line-height:1;font-weight:400;font-size:.8em}
+.pv .big{font-size:1.2em}
+
+/* Album */
+.album{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;width:100%;max-width:900px}
+@media (max-width:700px){.album{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.album div{aspect-ratio:1;background:#fff;border-radius:20px;display:grid;place-items:center;font-size:clamp(34px,6vw,56px);box-shadow:0 4px 0 #B7D2E8}
+.album div img{width:80%;height:80%}
+.album div.no{background:var(--eis);box-shadow:none;color:#B7D2E8;font-size:clamp(28px,4vw,40px)}
+
+/* Bilder-Antworten */
+.picopts{display:flex;gap:clamp(12px,3vw,26px);flex-wrap:wrap;justify-content:center;margin-top:16px}
+.picopts button{width:clamp(110px,18vw,170px);height:clamp(110px,18vw,170px);border:4px solid var(--rand);border-radius:26px;background:#fff;font-size:clamp(70px,11vw,110px);line-height:1;display:grid;place-items:center;padding:0}
+.picopts button.sel{border-color:var(--gruen);box-shadow:0 0 0 5px #CFEBD4}
+.picopts button img{width:92%;height:92%;object-fit:contain}
+.syl-big{font-size:clamp(70px,13vw,140px);line-height:1.15;margin:8px 0}
+.yn2 svg{width:clamp(46px,6vw,64px);height:auto}
+
+/* Ziehen */
+.dragzone{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:clamp(40px,6.5vw,68px);margin:14px 0 0;min-height:1.6em}
+.dz{min-width:2.1em;min-height:1.45em;border:4px dashed var(--nacht);opacity:.85;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:0 .15em}
+.dz.full{border-style:solid;border-color:var(--gold2);background:#fff;opacity:1}
+.dz.next{box-shadow:0 0 0 5px var(--gold)}
+.dz.words{min-width:2.4em;font-size:.6em}
+.drag{touch-action:none;cursor:grab}
+.drag.lift{position:fixed;z-index:50;pointer-events:none;box-shadow:0 10px 20px rgba(0,0,0,.2);transform:scale(1.08)}
+.opt.ghosted{visibility:hidden}
+
+/* Satz/Stimmt */
+.bigsent{background:#fff;border-radius:24px;padding:14px 24px;font-size:clamp(30px,4.6vw,48px);line-height:1.5;margin-top:10px;max-width:900px}
+
+/* Geschichte */
+.story{background:#fff;border-radius:26px;padding:16px 26px;font-size:clamp(24px,3.4vw,36px);line-height:1.65;max-width:920px;text-align:left;box-shadow:0 4px 0 #B7D2E8}
+.story h3{margin:0 0 6px;font-weight:400;font-size:1.15em;color:var(--nacht)}
+.q{font-size:clamp(24px,3.4vw,34px);margin:16px 0 0}
+.txtopts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.txtopts button{border:4px solid var(--rand);border-radius:22px;background:#fff;font-size:clamp(26px,3.8vw,40px);padding:.2em .7em}
+.txtopts button.sel{border-color:var(--gruen);box-shadow:0 0 0 5px #CFEBD4}
+.txtopts button .emo{font-size:1.3em}
+
+/* Schneebälle fangen */
+.field{position:relative;width:100%;max-width:900px;height:min(58vh,560px);background:var(--b-feld) 50% 100%/cover;border:4px solid #8fa9cf;border-radius:28px;overflow:hidden;touch-action:manipulation}
+.ball{position:absolute;width:clamp(74px,11vw,104px);height:clamp(74px,11vw,104px);border-radius:50%;background:var(--b-ball) 0 0/100% 100%;filter:drop-shadow(0 5px 5px rgba(20,35,80,.35));display:grid;place-items:center;font-size:clamp(34px,5.4vw,50px);border:none;padding:0;color:var(--braun);will-change:transform}
+.ball.hit{animation:pop .35s forwards}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+.ball.no{animation:wig .4s}
+.catch{display:flex;gap:6px;font-size:clamp(28px,4vw,40px);margin:6px 0}
+.catch img{width:1.3em;height:1.3em;display:block}.catch span{opacity:.3;filter:grayscale(1)}.catch span.on{opacity:1;filter:none}
+.target{display:inline-block;background:var(--gold);border-radius:.2em;padding:0 .25em;margin-left:.2em}
+
+/* Schneemann-Fortschritt */
+#gSnow{width:clamp(70px,9vw,100px);height:clamp(84px,11vw,120px);margin-top:-6px}
+#gSnow{position:relative;height:clamp(76px,10vh,104px)!important}
+#gSnow .pt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(-22px);transition:.5s}
+#gSnow .pt.on{opacity:1;transform:none}
+/* Memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,14px);width:min(96%,720px);margin-top:10px}
+.card{aspect-ratio:1;border:none;border-radius:20px;background:var(--b-karte) 50%/103% 103%;font-size:clamp(34px,6vw,56px);display:grid;place-items:center;padding:0;box-shadow:0 5px 10px rgba(36,56,100,.3);transition:transform .25s}
+.card.open,.card.done{background:#fff;color:var(--braun);-webkit-text-fill-color:var(--braun);box-shadow:0 0 0 3px #b4c9e4}
+.card.done{outline:4px solid var(--gold2);opacity:.85}
+.card img{width:90%;height:90%;object-fit:contain}
+/* Geschenke */
+.giftrow{display:flex;gap:clamp(14px,3vw,30px);justify-content:center;margin-top:14px}
+.gift{width:clamp(108px,19vw,190px);position:relative;border:none;background:none;padding:0;filter:drop-shadow(0 6px 6px rgba(52,84,130,.2))}
+.gift img{width:100%;height:auto;display:block}
+.gift b{position:absolute;left:0;right:0;top:69%;transform:translateY(-54%);text-align:center;font-weight:400;font-size:clamp(38px,6.4vw,64px);line-height:1}
+.gift.wig{animation:wig .4s}
+.gift.dz{border:none!important;min-width:0;min-height:0;opacity:1}
+.gcard{width:clamp(120px,18vw,170px);height:clamp(120px,18vw,170px);background:#fff;border-radius:24px;border:4px solid var(--rand);display:grid;place-items:center;padding:0}
+.gcard img{width:92%;height:92%;object-fit:contain}
+.gcard.into{transition:.5s;transform:translateY(160px) scale(.2);opacity:0}
+.gleft{font-size:clamp(20px,2.6vw,26px);margin:4px 0}
+/* Zug */
+.railscene{position:relative;width:100%;max-width:1000px;height:clamp(170px,29vh,260px);background:var(--b-gleis) 50% 100%/auto 120%;border:4px solid #8fa9cf;border-radius:28px;overflow:hidden;margin-top:12px}
+.stage:has(.railscene) .pic,.stage:has(.pond) .pic{width:clamp(110px,17vh,170px);height:clamp(110px,17vh,170px)}
+.train{position:absolute;left:0;right:0;bottom:10.6%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,.8vw,9px);transition:transform 1.5s cubic-bezier(.5,0,.9,.6)}
+.train.leave{transform:translateX(-110%)}
+.loco{position:relative;flex:none;width:4.15em}
+.loco img{width:100%;height:auto;display:block}
+.loco i,.train .dz::before,.train .dz::after{background:var(--b-rad) 0 0/100% 100%;position:absolute;aspect-ratio:1;content:"";bottom:0}
+.loco i:nth-of-type(1){width:15%;left:17.5%}.loco i:nth-of-type(2){width:20%;left:40%}.loco i:nth-of-type(3){width:20%;left:66%}
+.leave .loco i,.train.leave .dz::before,.train.leave .dz::after{animation:roll .55s linear infinite}
+@keyframes roll{to{transform:rotate(-360deg)}}
+.loco u{position:absolute;left:14%;top:-2%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 20%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 70%);animation:puff 2.4s linear infinite;opacity:0}
+.loco u:nth-of-type(2){animation-delay:.8s}.loco u:nth-of-type(3){animation-delay:1.6s}
+@keyframes puff{0%{opacity:0;transform:scale(.6)}15%{opacity:.95}100%{opacity:0;transform:translate(110%,-170%) scale(2.4)}}
+.train .dz{border:none!important;border-radius:0;background:none!important;box-shadow:none!important;opacity:1;min-width:2.75em;height:2.75em;min-height:0;padding:.4em .5em 0;position:relative;margin-bottom:.3em;align-items:center}
+.train .dz>*{position:relative;z-index:1}.train .dz .arc{font-size:.86em;line-height:1.05}
+.train .dz{background:var(--b-waggon) 50% 50%/100% 100% no-repeat!important}
+.train .dz.next{filter:drop-shadow(0 0 5px #ffd43b) drop-shadow(0 0 9px #ffd43b)}
+.train .dz::before,.train .dz::after{width:.72em;bottom:-.3em}
+.train .dz::before{left:13%}.train .dz::after{right:13%}
+/* Eisangeln */
+.pond{--fw:clamp(200px,30vw,320px);position:relative;width:100%;max-width:980px;height:clamp(320px,47vh,440px);background:var(--b-see) 50% 0/cover;border:4px solid #8fa9cf;border-radius:28px;margin-top:12px;overflow:hidden}
+.fish{position:absolute;width:var(--fw);border:none;background:none;padding:0;animation:swimR linear infinite alternate}
+.fish.lang{--fw:clamp(255px,36vw,370px)}
+.fish.r{animation-name:swimL}
+.fish .fi,.fish .bob{display:block;position:relative}.fish .bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1.5deg)}}
+.fish img{width:100%;height:auto;display:block;transform:scaleX(-1);transition:transform .35s}
+.fish.l img{transform:none}
+.fish .fw{position:absolute;top:47%;left:20%;right:20%;transform:translateY(-50%);display:flex;justify-content:center;font-size:min(38px,calc(var(--fw)*.93/var(--n)));line-height:1.1}
+.fish .line{position:absolute;bottom:52%;right:2.5%;width:3px;height:600px;background:#fdf6e0;transform:scaleY(0);transform-origin:top}
+.fish.l .line{right:auto;left:2.5%}
+.fish.caught{animation:catchup .8s .45s ease-in forwards;z-index:5}
+.fish.caught .line{transition:transform .35s;transform:none}
+@keyframes swimR{from{left:1%}to{left:calc(99% - var(--fw))}}@keyframes swimL{from{left:calc(99% - var(--fw))}to{left:1%}}
+@keyframes catchup{to{transform:translateY(-520px)}}
+.top{min-height:0}.task{margin:2px 0 6px}.screen{padding-bottom:14px}.pic{width:clamp(120px,min(30vw,21vh),230px);height:clamp(120px,min(30vw,21vh),230px)}
+.mem{width:min(96%,74vh,720px)!important}.field{height:min(52vh,540px)!important}.word{margin:4px 0}.hint{margin-top:8px}.sent{font-size:clamp(24px,min(3.6vw,4.6vh),40px)!important}
+@media (max-width:480px){.feedback{gap:8px!important}.feedback img{width:52px!important;height:auto}.feedback .bubble{padding:8px 12px!important;font-size:20px!important}.feedback .go{font-size:24px!important;padding:.4em .9em!important}}
+/* Blitzlesen */
+.flash{min-width:min(90%,560px);min-height:clamp(120px,18vh,170px);background:#fff;border-radius:28px;display:grid;place-items:center;font-size:clamp(56px,10vw,104px);box-shadow:0 5px 0 #B7D2E8;margin-top:8px}
+.flash img{height:clamp(80px,13vh,120px)}
+.flash.hid{background:linear-gradient(#5f80b8,#2c4374);color:#fff;font-size:clamp(50px,8vw,80px)}
+.small{font-size:clamp(20px,2.6vw,26px);padding:.3em 1em}
+/* Feier */
+.party{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.party i{position:absolute;top:-40px;font-style:normal;width:38px;animation:fall 2.4s ease-in forwards}.party img{width:100%}
+.newsticker{width:clamp(120px,20vw,180px);height:clamp(120px,20vw,180px);animation:jump 1s ease-out}
+@keyframes jump{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.3) rotate(10deg)}100%{transform:none}}
+.end img{animation:hop 1.2s ease-in-out 2}
+@keyframes hop{50%{transform:translateY(-18px) rotate(-4deg)}}
+.go.blue{background:var(--nacht);color:#fff;-webkit-text-fill-color:#fff}
+</style>
+<!-- Bilder: eigene Zeichnungen -->
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
+
+<section class="screen" id="home">
+  <h1>Winterlesen mit Elke</h1>
+  <div class="hello"><div class="bubble" style="--x:0"><span id="gruss">Frohe Weihnachten!</span> Steig die Schneeflocken-Treppe hoch. Fang dort an, wo du dich wohlfühlst.</div></div>
+  <div class="stairs" id="stairs"></div>
+  <button class="go blue albumbtn" id="toAlbum">Mein Winteralbum</button>
+</section>
+
+<section class="screen" id="level" hidden>
+  <div class="top"><button class="icon" id="lvBack" aria-label="zur Treppe">__HOMEICON__</button><div></div><div class="spacer"></div></div>
+  <h1 id="lvTitle"></h1>
+  <p class="task">Was möchtest du spielen?</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section class="screen" id="album" hidden>
+  <div class="top"><button class="icon" id="alBack" aria-label="zur Treppe">__HOMEICON__</button><div></div><div class="spacer"></div></div>
+  <h1>Mein Winteralbum</h1>
+  <p class="task" id="alInfo"></p>
+  <div class="album" id="alGrid"></div>
+</section>
+
+<section class="screen" id="game" hidden>
+  <div class="top">
+    <button class="icon" id="gBack" aria-label="zurück">__HOMEICON__</button>
+    <div class="prog" id="dots"></div>
+    <div id="gSnow" aria-hidden="true"></div>
+  </div>
+  <div class="task" id="task"></div>
+  <div class="stage" id="stage"></div>
+</section>
+
+<section class="screen end" id="end" hidden>
+  <img src="__ELKE__" alt="Elke" style="width:clamp(120px,18vw,180px)">
+  <div class="bubble" id="praise"></div>
+  <div class="newsticker" id="newSt"></div>
+  <p class="task" id="stInfo"></p>
+  <div class="endbtns">
+    <button class="go" id="again">Nochmal</button>
+    <button class="go dark" id="other">Andere Übung</button>
+  </div>
+</section>
+<div class="party" id="party"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const ELKE="__ELKE__";
+const SVG=__PICS__;
+const W={Stern:['','Stern'],Kerze:['','Ker-ze'],Mond:['','Mond'],Engel:['','En-gel'],Tanne:['','Tan-ne'],Geschenk:['','Ge-schenk'],Glocke:['','Glo-cke'],Pinguin:['','Pin-gu-in'],Apfel:['','Ap-fel'],Laterne:['','La-ter-ne'],Keks:['','Keks'],Schal:['','Schal'],Handschuh:['','Hand-schuh'],Schlitten:['','Schlit-ten'],Schneemann:['','Schnee-mann'],Kakao:['','Ka-ka-o'],Igel:['','I-gel'],Möhre:['','Möh-re'],Hut:['','Hut'],Kugel:['','Ku-gel'],Mütze:['','Müt-ze'],Hase:['','Ha-se'],Esel:['','E-sel'],Kamel:['','Ka-mel'],Krone:['','Kro-ne'],Wolke:['','Wol-ke'],Oma:['','O-ma'],Rakete:['','Ra-ke-te'],Schokolade:['','Scho-ko-la-de'],Taschenlampe:['','Ta-schen-lam-pe'],Banane:['','Ba-na-ne'],Tomate:['','To-ma-te'],Melone:['','Me-lo-ne'],Ananas:['','A-na-nas'],Kamin:['','Ka-min']};
+const T=__TEILE__;
+const im=n=>`<img src="${T[n]||SVG[n]}" alt="" draggable="false">`;
+/* Silbenwörter: alle mit eigenen Zeichnungen */
+const SYL=['Kerze','Kugel','Geschenk','Engel','Hase','Igel','Esel','Kamel','Krone','Laterne','Wolke','Oma','Kamin','Pinguin','Rakete','Schokolade','Taschenlampe','Banane','Tomate','Melone','Ananas'];
+const art=im;
+const pic=w=>`<div class="pic" role="img" aria-label="${w}">${art(w)}</div>`;
+const syl=t=>t.split(' ').map(w=>'<span class="arc">'+w.split('-').map(s=>`<span class="s">${s}</span>`).join('')+'</span>').join(' ');
+const plain=t=>t.replace(/-/g,'');
+const shake=el=>{el.classList.remove('no');void el.offsetWidth;el.classList.add('no')};
+const LOB=['Super!','Richtig!','Toll!','Prima!','Klasse!','Bienenstark!','Eiskalt gut!'];
+const lob=()=>pick(LOB);
+const VOK='aeiouäöü';
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#3E9B4F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#8b7b5c" stroke-width="3.4" stroke-linecap="round"/></svg>';
+
+/* ---------- Speicher (nur auf diesem Gerät) ---------- */
+const KEY='winterlesen-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+/* ---------- Ziehen & Ablegen (Antippen geht auch) ---------- */
+function draggable(btn,onDrop){
+ let sx,sy,moved=false,clone=null;
+ btn.classList.add('drag');
+ btn.addEventListener('pointerdown',e=>{if(btn.classList.contains('used'))return;sx=e.clientX;sy=e.clientY;moved=false;btn.setPointerCapture(e.pointerId)});
+ btn.addEventListener('pointermove',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(!moved&&Math.hypot(dx,dy)>10){moved=true;const r=btn.getBoundingClientRect();clone=btn.cloneNode(true);clone.classList.add('lift');
+   clone.style.left=r.left+'px';clone.style.top=r.top+'px';clone.style.width=r.width+'px';clone.style.height=r.height+'px';clone.dataset.ox=r.left;clone.dataset.oy=r.top;document.body.appendChild(clone);btn.classList.add('ghosted')}
+  if(moved){clone.style.left=(+clone.dataset.ox+dx)+'px';clone.style.top=(+clone.dataset.oy+dy)+'px'}});
+ const end=e=>{if(sx==null)return;sx=null;
+  if(!moved){onDrop(btn,null);return}
+  const hit=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.classList&&el.classList.contains('dz'));
+  clone.remove();clone=null;btn.classList.remove('ghosted');onDrop(btn,hit||'none')};
+ btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',()=>{sx=null;if(clone){clone.remove();clone=null}btn.classList.remove('ghosted')});
+}
+/* Teile in Reihenfolge in Felder bringen */
+function buildOrder(R,parts,cls='',train=false){let n=0;
+ const slots=parts.map((_,i)=>`<span class="dz ${cls}${i?'':' next'}"></span>`).join('');
+ R.stage2((train?`<div class="railscene"><div class="train" id="train" style="font-size:min(${parts.length>3?'5.4vw':parts.length>2?'6.6vw':'8vw'},clamp(32px,6.1vh,56px))">${LOCO}${slots}</div></div>`:`<div class="dragzone">${slots}</div>`)+`<div class="opts">${mix(parts.map((s,i)=>[s,i])).map(([s,i])=>`<button class="opt" data-s="${s}">${syl(s)}</button>`).join('')}</div>`);
+ $$('#stage .opt').forEach(b=>draggable(b,(b,zone)=>{if(R.isDone())return;
+  if(zone==='none')return;                       /* daneben fallen gelassen: zurück */
+  if(b.dataset.s===parts[n]){b.classList.add('used');const z=$$('#stage .dz');z[n].innerHTML=syl(parts[n]);z[n].classList.remove('next');z[n].classList.add('full');n++;
+   if(n<parts.length)z[n].classList.add('next');else if(train){R.lock();setTimeout(()=>$('#train').classList.add('leave'),300);setTimeout(()=>R.win(),1600)}else R.win()}else R.miss(b)}));
+}
+
+/* ---------- Schneemann wächst mit jeder richtigen Antwort ---------- */
+const SNOWMAN=[0,1,2,3,4].map(k=>`<img class="pt" src="${T['sm'+k]}" alt="">`).join('');
+const growSnow=(k,n)=>{const p=$$('#gSnow .pt'),c=n?Math.round(k/n*5):0;p.forEach((e,i)=>e.classList.toggle('on',i<c))};
+const LOCO=`<div class="loco"><u></u><u></u><u></u>${im('lok')}<i></i><i></i><i></i></div>`;
+
+
+/* ---------- Stufen und Übungen ---------- */
+const VOWELS=['a','e','i','o','u'];
+const firstSyl=w=>W[w][1].split('-')[0];
+const MULTI=SYL;
+const spots=w=>{const lo=w.toLowerCase(),r=[];for(let i=0;i<lo.length;i++){if(!'aeiou'.includes(lo[i]))continue;
+ const a=lo.slice(i-1,i+1),b=lo.slice(i,i+2);if(/^(ei|ie|au|eu|äu)$/.test(a)||/^(ei|ie|au|eu|äu)$/.test(b))continue;r.push(i)}return r};
+
+const LEVELS=[
+{n:1,name:'Buchstaben',ex:'Aa',ex2:[
+ {id:'anlaut',t:'Welchen Laut hörst du?',p:'<span class="big">M</span>ond',st:'⭐',h:'Sprich das Wort langsam. Welchen Laut hörst du am Anfang?',
+  pool:()=>['Kerze','Mond','Engel','Igel','Esel','Hase','Kugel','Geschenk','Laterne','Kamel','Wolke','Kamin','Pinguin'],
+  round(w,R){const r=w[0],o=mix([r,...mix('SKMETGPNARLFOIHB'.split('').filter(c=>c!==r)).slice(0,2)]);
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ {id:'fangen1',t:'Schneebälle fangen',p:'⚪ <span class="big">S</span>',st:'⛄',h:'',one:1,
+  pool:()=>[pick([['S','ZFE'],['K','HXR'],['M','NWV'],['T','FLI'],['E','FAB'],['L','IT'],['N','MHU'],['A','EOR']])],
+  round([X,D],R){catcher(R,X+' '+X.toLowerCase(),()=>{const ok=Math.random()<.45;const c=ok?X:pick(D.split(''));return [Math.random()<.5?c:c.toLowerCase(),ok]})}},
+ {id:'leuchter',t:'Welcher Leuchter fehlt?',p:'St<span class="gap"></span>rn',st:'🕯️',h:'Welcher Leuchter passt in die Lücke?',
+  pool:()=>['Stern','Kerze','Mond','Hut','Laterne','Kakao','Hase','Igel','Esel','Kamel','Kamin','Oma','Kugel','Geschenk','Krone'],
+  round(w,R){const s=spots(w),k=pick(s),r=w[k],first=k===0,o=mix([r.toLowerCase(),...mix(VOWELS.filter(v=>v!==r.toLowerCase())).slice(0,2)]).map(c=>first?c.toUpperCase():c);
+   R.stage(`${pic(w)}<div class="word">${w.slice(0,k)}<span class="gap" id="gp"></span>${w.slice(k+1)}</div><div class="opts">${o.map(c=>`<button class="opt" data-c="${c}" style="background:var(--gold);border-color:var(--gold2)">${c}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.c===r){b.classList.add('sel');const g=$('#gp');g.textContent=r;g.classList.add('fill');R.win()}else R.miss(b)})}},
+ {id:'geschenke',t:'Geschenke packen',p:'🎁 K',st:'🎀',h:'Sprich das Wort. Zieh das Bild in das Geschenk mit dem passenden Anfangslaut.',one:1,
+  pool:()=>{const G={K:['Kerze','Kugel','Kakao','Kamel','Kamin','Krone'],E:['Esel','Engel'],H:['Hase'],L:['Laterne'],M:['Mond'],W:['Wolke'],P:['Pinguin']};
+   const x=pick(['H','L','M','W','P']),L=mix(['K','E',x]);return [[L,mix([...mix(G.K).slice(0,3),...G.E,...G[x]])]]},
+  round([L,cards],R){let i=0;
+   R.stage(`<p class="gleft" id="gl"></p><div id="gc"></div><div class="giftrow">${L.map((c,k)=>`<button class="gift dz" data-c="${c}">${im('geschenk'+k)}<b>${c}</b></button>`).join('')}</div>`);
+   const next=()=>{if(i===cards.length)return R.win();const w=cards[i];$('#gl').textContent=`Noch ${cards.length-i} Bilder`;
+    $('#gc').innerHTML=`<button class="gcard opt" data-w="${w}" aria-label="${w}">${art(w)}</button>`;
+    const put=(gift)=>{if(!gift)return;if(gift.dataset.c===w[0]){const c=$('#gc .gcard');c.classList.add('into');gift.classList.add('wig');setTimeout(()=>gift.classList.remove('wig'),450);i++;setTimeout(next,450)}else{R.miss(gift)}};
+    draggable($('#gc .gcard'),(b,zone)=>{if(zone&&zone!=='none')put(zone.closest('.gift'))});
+    $$('.gift').forEach(g=>g.onclick=()=>put(g))};
+   next()}},
+ {id:'finden',t:'Finde den Buchstaben',p:'K<span class="lit">a</span>k<span class="lit">a</span>o',st:'🔔',h:'',
+  pool:()=>[['Kakao','a'],['Kakao','k'],['Laterne','e'],['Kerze','e'],['Engel','e'],['Esel','e'],['Pinguin','i'],['Pinguin','n'],['Kamel','a'],['Geschenk','e'],['Oma','m'],['Krone','o'],['Kamin','i'],['Laterne','a']],
+  round([w,x],R){const need=[...w].filter(c=>c.toLowerCase()===x).length;let lit=0;
+   R.stage(`${pic(w)}<p class="q">Tippe alle <span class="target">${x.toUpperCase()} ${x}</span> an.</p><div class="letters"${w.length>8?' style="font-size:.62em"':''}>${[...w].map(c=>`<button data-c="${c}"${w.length>8?' style="font-size:clamp(34px,5.6vw,56px)"':''}>${c}</button>`).join('')}</div>`);
+   R.on('.letters button',b=>{if(b.classList.contains('lit'))return;if(b.dataset.c.toLowerCase()===x){b.classList.add('lit');if(++lit===need)R.win()}else R.miss(b)})}}
+]},
+{n:2,name:'Silben',ex:syl('Ker'),ex2:[
+ {id:'anfang',t:'Welche Silbe passt?',p:syl('Ker-ze'),st:'🧣',h:'Lies die Silben. Welche passt zum Anfang vom Wort?',
+  pool:()=>MULTI.filter(w=>!/ei|eu|ee|au/i.test(firstSyl(w))),
+  round(w,R){const r=firstSyl(w),v=[...r].findIndex(c=>'aeiouäöü'.includes(c.toLowerCase()));
+   const alts=mix(VOWELS.filter(x=>x!==r[v].toLowerCase())).slice(0,2).map(x=>r.slice(0,v)+(v===0?x.toUpperCase():x)+r.slice(v+1));
+   R.stage(`${pic(w)}<div class="word" id="wd">&nbsp;</div><div class="opts">${mix([r,...alts]).map(s=>`<button class="opt" data-s="${s}">${syl(s)}</button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(b.dataset.s===r){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ {id:'silbebild',t:'Welches Bild passt?',p:syl('Ker')+' 🕯️',st:'🧤',h:'Lies die Silbe. Welches Wort fängt so an?',
+  pool:()=>MULTI,
+  round(w,R){const r=firstSyl(w),others=mix(MULTI.filter(x=>firstSyl(x)!==r&&x[0]!==w[0])).slice(0,2);
+   R.stage(`<div class="syl-big">${syl(r)}</div><div class="picopts">${mix([w,...others]).map(x=>`<button data-w="${x}" aria-label="${x}">${art(x)}</button>`).join('')}</div><div class="word" id="wd">&nbsp;</div>`);
+   R.on('.picopts button',b=>{if(b.dataset.w===w){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ {id:'fangen2',t:'Silben-Schneebälle',p:'⚪ '+syl('Ma'),st:'❄️',h:'',one:1,
+  pool:()=>[pick(['Ma','Ke','Lo','Ni','Su','Ta','Re','Fi','Mo','Le'])],
+  round(X,R){const c=X[0],v=X[1],others=VOWELS.filter(x=>x!==v);
+   catcher(R,X,()=>{const ok=Math.random()<.45;if(ok)return [X,true];
+    const r=Math.random();return [r<.6?c+pick(others):r<.8?v.toUpperCase()+c.toLowerCase():pick(['M','L','N','S','R','T','K','F'].filter(x=>x!==c))+v,false]})}},
+ {id:'memory',t:'Silben-Memory',p:'❄️ '+syl('Ra'),st:'🌟',h:'Finde immer ein Bild und seine erste Silbe.',one:1,
+  pool:()=>{const seen={},ws=[];for(const w of mix(SYL)){const f=firstSyl(w);if(!seen[f]){seen[f]=1;ws.push(w)}if(ws.length===6)break}return [ws]},
+  round(ws,R){const cards=mix([...ws.map(w=>[w,'p']),...ws.map(w=>[w,'s'])]);let open=[],pairs=0,busy=false;
+   R.stage(`<div class="mem">${cards.map(([w,t],i)=>`<button class="card" data-i="${i}" aria-label="Karte"></button>`).join('')}</div>`);
+   const face=([w,t])=>t==='p'?art(w):syl(firstSyl(w));
+   R.on('.card',b=>{if(busy||b.classList.contains('open')||b.classList.contains('done'))return;const c=cards[+b.dataset.i];
+    b.classList.add('open');b.innerHTML=face(c);open.push([b,c]);
+    if(open.length===2){const [[b1,c1],[b2,c2]]=open;open=[];
+     if(c1[0]===c2[0]&&c1[1]!==c2[1]){b1.classList.add('done');b2.classList.add('done');if(++pairs===ws.length)setTimeout(()=>R.win(),400)}
+     else{busy=true;setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove('open');x.innerHTML=''});busy=false},1100)}}})}}
+]},
+{n:3,name:'Wörter',ex:syl('Ker-ze'),ex2:[
+ {id:'bauen',t:'Silben-Zug',p:'🚂 '+syl('O-ma'),st:'🚂',h:'Zieh die Silben in die Waggons. Dann fährt der Zug los!',
+  pool:()=>MULTI,
+  round(w,R){R.stage(pic(w));buildOrder(R,W[w][1].split('-'),'',true)}},
+ {id:'angeln',t:'Eisangeln',p:'🎣 '+syl('Ha-se'),st:'🐟',h:'Angle den Fisch mit dem passenden Wort. Tippe ihn an.',
+  pool:()=>SYL,
+  round(w,R){const others=mix(SYL.filter(x=>x!==w)).sort((a,b)=>(b[0]===w[0])-(a[0]===w[0])).slice(0,2),fish=mix([w,...others]),cols=mix([0,1,2,3]);
+   R.stage(`${pic(w)}<div class="pond">${fish.map((x,i)=>{const dir=i%2,top=9+i*26,d=8+Math.random()*4;
+     return `<button class="fish${dir?' r l':''}${x.length>7?' lang':''}" data-w="${x}" aria-label="${x}" style="--n:${x.length};top:${top}%;animation-duration:${d}s;animation-delay:${-Math.random()*d}s"><span class="fi"><span class="bob">${im('fisch'+cols[i])}<span class="line"></span><span class="fw">${syl(W[x][1])}</span></span></span></button>`}).join('')}</div>`);
+   R.on('.fish',b=>{if(b.dataset.w===w){b.style.left=b.offsetLeft+'px';b.classList.add('caught');R.win()}else R.miss(b.querySelector('.fi'))});
+   /* am Rand umdrehen */
+   $$('#stage .fish').forEach(b=>b.addEventListener('animationiteration',e=>{if(e.target===b)b.classList.toggle('l')}))}},
+ {id:'blitz',t:'Blitzlesen',p:'⚡ '+syl('Ha-se'),st:'✨',h:'Lies schnell! Welches Bild passt zum Wort?',
+  pool:()=>[...SYL,'Stern','Mond'],
+  round(w,R){const others=mix([...SYL,'Stern','Mond'].filter(x=>x!==w&&x[0]!==w[0])).slice(0,2);
+   R.stage(`<div class="flash" id="fl" style="${w.length>9?"font-size:clamp(40px,7.4vw,84px)":""}">${syl(W[w][1])}</div><button class="go small" id="again2">Nochmal zeigen</button><div class="picopts">${mix([w,...others]).map(x=>`<button data-w="${x}" aria-label="${x}">${art(x)}</button>`).join('')}</div>`);
+   let t;const show=()=>{const f=$('#fl');f.classList.remove('hid');f.innerHTML=syl(W[w][1]);clearTimeout(t);t=setTimeout(()=>{if(!R.isDone()){f.classList.add('hid');f.innerHTML=im('Flocke')}},1800)};
+   show();$('#again2').onclick=show;
+   R.on('.picopts button',b=>{if(b.dataset.w===w){b.classList.add('sel');clearTimeout(t);const f=$('#fl');f.classList.remove('hid');f.innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}},
+ {id:'wortbild',t:'Lies das Wort',p:'📖 🎁',st:'🎁',h:'Lies das Wort. Tippe das passende Bild an.',
+  pool:()=>SYL,
+  round(w,R){const others=mix(SYL.filter(x=>x!==w&&x[0]!==w[0])).slice(0,2);
+   R.stage(`<div class="syl-big" style="font-size:clamp(50px,9vw,96px)">${syl(W[w][1])}</div><div class="picopts">${mix([w,...others]).map(x=>`<button data-w="${x}" aria-label="${x}">${art(x)}</button>`).join('')}</div>`);
+   R.on('.picopts button',b=>{if(b.dataset.w===w){b.classList.add('sel');R.win()}else R.miss(b)})}},
+ {id:'zaehlen',t:'Silben zählen',p:'👏 👏',st:'🦌',h:'Lies das Wort und klatsche mit. Wie viele Silben hat es?',
+  pool:()=>[...SYL,'Stern','Schal','Mond'],
+  round(w,R){const n=W[w][1].split('-').length;
+   R.stage(`${pic(w)}<div class="word" id="wd">${w}</div><div class="opts">${[1,2,3,4].map(k=>`<button class="opt" data-n="${k}"><span style="display:flex;gap:4px">${'<span class="arc"><span class="s">&nbsp;&nbsp;</span></span>'.repeat(k)}</span><small>${k}</small></button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(+b.dataset.n===n){b.classList.add('sel');$('#wd').innerHTML=syl(W[w][1]);R.win()}else R.miss(b)})}}
+]},
+{n:4,name:'Sätze',ex:'Es schneit.',ex2:[
+ {id:'satzbild',t:'Welcher Satz passt?',p:'🐧 ✓',st:'🎄',h:'Welcher Satz passt zum Bild?',
+  pool:()=>[['Pinguin','Der Pin-gu-in rutscht auf dem Po.','Das Ka-mel rutscht auf dem Po.'],['Hase','Der Ha-se hat kal-te Oh-ren.','Die Ku-gel hat kal-te Oh-ren.'],
+   ['Esel','Der E-sel singt ein Weih-nachts-lied.','Die Wol-ke singt ein Weih-nachts-lied.'],['Engel','Der En-gel lacht laut.','Der Ra-be lacht laut.'],
+   ['Kakao','Im Ka-ka-o schwimmt ein Keks.','Im Ka-min schwimmt ein Keks.'],['Pinguin','Der Pin-gu-in trägt ei-nen Schal.','Der I-gel trägt ei-nen Schal.'],
+   ['Kamel','Das Ka-mel will Ski fah-ren.','Der Ha-se will Ski fah-ren.'],['Igel','Der I-gel schnarcht im Laub.','Der E-sel schnarcht im Laub.'],
+   ['Krone','Die Kro-ne ist dem Kö-nig zu groß.','Die Ker-ze ist dem Kö-nig zu groß.'],['Wolke','Die Wol-ke niest Schnee.','Die Kro-ne niest Schnee.']],
+  round([w,a,b0],R){R.stage(`${pic(w)}<div class="sents">${mix([[a,1],[b0,0]]).map(([t,r])=>`<button class="sent" data-r="${r}"><span class="box"></span><span>${syl(t)}</span></button>`).join('')}</div>`);
+   R.on('.sent',b=>{if(b.dataset.r==='1'){b.classList.add('sel');b.querySelector('.box').innerHTML=CHECK;R.win()}else R.miss(b)})}},
+ {id:'stimmt',t:'Stimmt das?',p:CHECK.replace('<svg','<svg style="height:1em"')+' '+CROSS.replace('<svg','<svg style="height:1em"'),st:'🍪',h:'Lies den Satz. Stimmt das oder stimmt das nicht?',
+  pool:()=>[['Pin-gu-i-ne tra-gen Ba-de-ho-sen.',0],['Ein I-gel hat Sta-cheln.',1],['Ein Schnee-mann liebt die Son-ne.',0],['Ren-tie-re fah-ren Ski.',0],
+   ['Im Win-ter ist es kalt.',1],['Ei-ne Ker-ze ist aus Eis.',0],['El-ke trägt ei-ne Müt-ze.',1],['Der Mond ist aus Kä-se.',0],['Kek-se kann man es-sen.',1],
+   ['Ein Ha-se hat lan-ge Oh-ren.',1],['Schnee ist warm wie Sup-pe.',0],['Ein Ka-mel hat ei-nen Hö-cker.',1],['El-ke hat ei-nen Bart.',1],['Ein Ra-be kann ko-chen.',0]],
+  round([s,t],R){R.stage(`<div class="bigsent">${syl(s)}</div><div class="opts">${[[1,CHECK,'stimmt'],[0,CROSS,'stimmt nicht']].map(([v,i,l])=>`<button class="opt yn2" data-v="${v}">${i}<small>${l}</small></button>`).join('')}</div>`);
+   R.on('.opt',b=>{if(+b.dataset.v===t){b.classList.add('sel');R.win()}else R.miss(b)})}},
+ {id:'ordnen',t:'Satz bauen',p:syl('Es')+' '+syl('schneit.'),st:'☕',h:'Zieh die Wörter in die richtige Reihenfolge.',
+  pool:()=>['Der Ra-be isst Kek-se.','El-ke rutscht auf dem Po.','Der E-sel trägt So-cken.','Der Schnee-mann niest.','O-ma tanzt im Schnee.','Der I-gel schnarcht laut.','Das Ka-mel friert.','Ein Pin-gu-in spielt Ball.'],
+  round(s,R){R.stage('');buildOrder(R,s.split(' '),'words')}}
+]},
+{n:5,name:'Geschichten',ex:'📖',ex2:[]}
+];
+
+/* Geschichten: Text + Fragen (Antwort: Text oder Bild) */
+const STORIES=[
+ {id:'g1',st:'🎅',t:'El-ke baut ei-nen Schnee-mann',pic:'Schneemann',
+  text:'Es schneit. El-ke fliegt raus. Sie rollt drei Ku-geln. Als Na-se steckt sie ei-ne Möh-re rein. Der Schnee-mann be-kommt ei-nen Schal. El-ke ist froh.',
+  qs:[['Was rollt El-ke?',['drei Ku-geln','zwei Ku-geln','ei-nen Ball']],['Was ist die Na-se?',['Möhre','Apfel','Kerze'],1],['Was be-kommt der Schnee-mann?',['Schal','Handschuh','Hut'],1]]},
+ {id:'g2',st:'🐧',t:'Die Schlit-ten-fahrt',pic:'Schlitten',
+  text:'El-ke zieht den Schlit-ten auf den Berg. Dann saust sie run-ter. Hui! Un-ten fällt sie in den Schnee. El-ke lacht. Dann zieht sie den Schlit-ten wie-der hoch.',
+  qs:[['Wo-hin zieht El-ke den Schlit-ten?',['auf den Berg','in das Haus','zum See']],['Wo lan-det El-ke?',['im Schnee','im Bett','im Baum']],['Was macht El-ke dann?',['Sie lacht.','Sie weint.','Sie schläft.']]]},
+ {id:'g3',st:'🌙',t:'Kek-se ba-cken',pic:'Keks',
+  text:'El-ke backt mit O-ma Kek-se. Sie ma-chen Ster-ne und Mon-de. Der O-fen ist heiß. Die Kek-se rie-chen gut. El-ke isst ei-nen Stern. Le-cker!',
+  qs:[['Mit wem backt El-ke?',['mit O-ma','mit O-pa','mit Ma-ma']],['Wel-che Kek-se ma-chen sie?',['Ster-ne und Mon-de','Tan-nen und Glo-cken','Her-zen und En-gel']],['Was isst El-ke?',['Stern','Mond','Glocke'],1]]},
+ {id:'g4',st:'🦉',t:'Der Weih-nachts-baum',pic:'Tanne',
+  text:'El-ke und ih-re Freun-de schmü-cken die Tan-ne. Sie hän-gen ro-te Ku-geln auf. Oben auf die Spit-ze kommt ein gol-de-ner Stern. Un-ter dem Baum lie-gen Ge-schen-ke. Al-le sin-gen ein Lied.',
+  qs:[['Wel-che Far-be ha-ben die Ku-geln?',['rot','blau','grün']],['Was kommt auf die Spit-ze?',['Stern','Glocke','Kerze'],1],['Was liegt un-ter dem Baum?',['Ge-schen-ke','Schu-he','Äp-fel']]]}
+];
+LEVELS[4].ex2=STORIES.map(S=>({id:S.id,t:plain(S.t),p:art(S.pic),st:S.st,h:'',story:S,pool:()=>S.qs,keep:1,
+ round([q,opts,isPic],R){const r=opts[0];
+  R.stage(`<div class="story"><h3>${syl(S.t)}</h3>${syl(S.text)}</div><p class="q">${syl(q)}</p>`+(isPic
+   ?`<div class="picopts">${mix(opts).map(x=>`<button data-a="${x}" aria-label="${x}">${art(x)}</button>`).join('')}</div>`
+   :`<div class="txtopts">${mix(opts).map(x=>`<button data-a="${x}">${syl(x)}</button>`).join('')}</div>`));
+  R.on(isPic?'.picopts button':'.txtopts button',b=>{if(b.dataset.a===r){b.classList.add('sel');R.win()}else R.miss(b)})}}));
+/* Platzhalter-Vorschau Stufe 5 */
+const STEP_HINT=['Aa','Ma Me','Ker-ze','Sätze','Texte'];
+
+/* ---------- Schneebälle fangen ---------- */
+let rafId=null;
+function catcher(R,label,gen){
+ const NEED=5;let got=0,last=0,balls=[];
+ R.stage(`<p class="q">Fange alle Schneebälle mit <span class="target">${label}</span></p><div class="catch" id="cc">${`<span>${im('Flocke')}</span>`.repeat(NEED)}</div><div class="field" id="field"></div>`);
+ const f=$('#field');let t0=performance.now();
+ const spawn=()=>{const [txt,ok]=gen();const b=document.createElement('button');b.className='ball';b.textContent=txt;b.dataset.ok=ok?1:0;
+  const fw=f.clientWidth,bw=Math.min(104,Math.max(74,innerWidth*.11));const x=Math.random()*(fw-bw);
+  b.style.left=x+'px';b.style.transform='translateY(-120px)';f.appendChild(b);balls.push({b,y:-110,v:f.clientHeight/(7+Math.random()*2.5)});
+  b.addEventListener('pointerdown',()=>{if(b.classList.contains('hit'))return;
+   if(b.dataset.ok==='1'){b.classList.add('hit');got++;$$('#cc span')[got-1].classList.add('on');balls=balls.filter(o=>o.b!==b);setTimeout(()=>b.remove(),360);
+    if(got===NEED){cancelAnimationFrame(rafId);rafId=null;f.remove();R.win()}}
+   else shake(b)})};
+ const tick=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;
+  if(now-last>1100&&balls.length<6){last=now;spawn()}
+  /* immer genug richtige Bälle im Spiel */
+  for(const o of balls){o.y+=o.v*dt;o.b.style.transform=`translateY(${o.y}px)`}
+  balls=balls.filter(o=>{if(o.y>f.clientHeight){o.b.remove();return false}return true});
+  rafId=requestAnimationFrame(tick)};
+ if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(tick);
+}
+
+/* ---------- Ablauf ---------- */
+const ST={anlaut:'Stern',fangen1:'Schneemann',leuchter:'Kerze',geschenke:'Schleife',finden:'Glocke',anfang:'Schal',silbebild:'Handschuh',fangen2:'Flocke',memory:'Krone',bauen:'lokganz',angeln:'fisch0',blitz:'Rakete',wortbild:'Geschenk',zaehlen:'Kugel',satzbild:'Tanne',stimmt:'Keks',ordnen:'Kakao',g1:'Mütze',g2:'Pinguin',g3:'Mond',g4:'Engel'};
+const auf=(b,t)=>`<span class="on">${im(b)}<b>${t}</b></span>`;
+const PV={fangen1:auf('ball','S'),geschenke:`<span class="on">${im('geschenk0')}<b style="top:38%;font-size:.6em">K</b></span>`,silbebild:syl('Ker')+im('Kerze'),fangen2:auf('ball','Ma'),memory:im('karte')+syl('Ra'),bauen:im('lokganz')+syl('O-ma'),angeln:im('fisch0'),blitz:im('Rakete')+syl('Ha-se'),wortbild:im('Buch')+im('Geschenk'),zaehlen:syl('&nbsp;&nbsp;-&nbsp;&nbsp;-&nbsp;&nbsp;'),satzbild:im('Pinguin')+CHECK};
+LEVELS.forEach(L=>L.ex2.forEach(e=>{e.st=im(ST[e.id]);if(PV[e.id])e.p=PV[e.id]}));
+const ALL=LEVELS.flatMap(L=>L.ex2.map(e=>({...e,lv:L.n})));
+const view=v=>{['home','level','album','game','end'].forEach(k=>$('#'+k).hidden=k!==v);scrollTo(0,0);if(v!=='game'&&rafId){cancelAnimationFrame(rafId);rafId=null}};
+/* Elke antippen: Sprüche mit Silbenbögen, gemischt, nie zweimal hintereinander */
+const SPRUCH=['Ho, ho, ho!','Hal-lo, schön dich zu se-hen!','Hi, wol-len wir zu-sam-men le-sen?','Hi-hi, das kit-zelt!','Huch! Du hast mich ge-weckt!','Oh nein, mein Bart ist vol-ler Kek-se!','Hast du mei-ne Müt-ze ge-se-hen? Ach, da ist sie!','Brrr, mein Po ist kalt!','Summ, summ, ho, ho, summ!','Lies los, du kannst das!','Toll, dass du da bist!','Le-sen macht schlau!','Kannst du auch sum-men? Sssss!','Hüpf drei-mal hoch!','Mach mal ein lau-tes Ho, ho, ho!'];
+let sack=[],zuletzt='',tipps=0,fliegt=false,sagtT;
+const sagt=t=>{const b=$('#elke .sagt');if(!b)return;b.innerHTML=syl(t);b.classList.add('on');clearTimeout(sagtT);sagtT=setTimeout(()=>b.classList.remove('on'),9000)};
+const rundflug=()=>{const i=$('#elke img'),r=i.getBoundingClientRect(),w=innerWidth,h=innerHeight,f=i.cloneNode();
+ fliegt=true;$('#elke .sagt').classList.remove('on');f.className='flug';f.style.width=r.width+'px';document.body.append(f);i.style.visibility='hidden';
+ const at=(x,y,d,s=1)=>({transform:`translate(${x}px,${y}px) rotate(${d}deg) scale(${s})`}),R=w-r.width-10;
+ const ende=()=>{f.remove();i.style.visibility='';fliegt=false;sagt('Hui, mir ist ganz schwin-de-lig!')};
+ f.animate([at(r.left,r.top,0),at(w*.2,h*.12,-14),at(w*.55,h*.02,8),at(R,h*.2,24),at(R*.85,h*.55,200,.85),at(w*.45,h*.4,360,.8),at(w*.25,h*.1,345,.9),at(r.left,r.top,360)],{duration:3600,easing:'ease-in-out'}).onfinish=ende};
+document.addEventListener('click',e=>{const k=e.target.closest('#elke');
+ if(!k){const b=$('#elke .sagt');if(b)b.classList.remove('on');return}
+ if(fliegt)return;
+ if(++tipps%10===0&&!matchMedia('(prefers-reduced-motion:reduce)').matches)return rundflug();
+ if(!sack.length){sack=mix(SPRUCH);if(sack[sack.length-1]===zuletzt)sack.reverse()}
+ zuletzt=sack.pop();const i=k.querySelector('img');i.classList.remove('hops');void i.offsetWidth;i.classList.add('hops');sagt(zuletzt)});
+/* Gruß je nach Monat */
+{const m=new Date().getMonth();$('#gruss').textContent=m===11?'Frohe Weihnachten!':m===0?'Frohes neues Jahr!':'Hallo!'}
+const drawHome=()=>{$('#stairs').innerHTML=`<button class="elke" id="elke" aria-label="Elke antippen"><img src="${ELKE}" alt="Elke" draggable="false"><span class="sagt" aria-live="polite"></span></button>`+LEVELS.map((L,i)=>{const n=L.ex2.length,d=L.ex2.filter(e=>done[e.id]).length;
+  return `<button class="step" data-l="${i}" style="min-height:${252+i*28}px"><span class="flake">${im(['Stern','Schneemann','lokganz','Tanne','Buch'][i])}</span><span class="n">Stufe ${L.n}</span><span class="ex">${i===2?syl('Ker-ze'):i===1?syl('Ma')+'&nbsp;'+syl('Me'):STEP_HINT[i]}</span><span class="cnt${d===n?' full':''}">${im('Stern')} ${d} / ${n}</span></button>`}).join('');view('home')};
+$('#stairs').onclick=e=>{const s=e.target.closest('[data-l]');if(s)location.hash='s'+(+s.dataset.l+1)};
+let L=null,cur=null,items=[],ri=0,res=[];
+const showLevel=()=>{$('#lvTitle').textContent=`Stufe ${L.n}: ${L.name}`;
+ $('#tiles').innerHTML=L.ex2.map(e=>`<button class="tile" data-g="${e.id}"><span class="sticker${done[e.id]?' got':''}">${im("Stern")}</span><span class="pv">${e.p}</span><span class="t">${e.t}</span></button>`).join('');view('level')};
+$('#tiles').onclick=e=>{const c=e.target.closest('[data-g]');if(c)location.hash='s'+L.n+'/'+c.dataset.g};
+const showAlbum=()=>{const n=ALL.filter(e=>done[e.id]).length;$('#alInfo').textContent=`Du hast ${n} von ${ALL.length} Stickern gesammelt.`;
+ $('#alGrid').innerHTML=ALL.map(e=>done[e.id]?`<div title="${e.t}">${e.st}</div>`:`<div class="no">?</div>`).join('');view('album')};
+$('#toAlbum').onclick=()=>{location.hash='album'};
+$('#lvBack').onclick=$('#alBack').onclick=()=>{location.hash=''};
+$('#gBack').onclick=$('#other').onclick=()=>{location.hash='s'+L.n};
+const dots=()=>{growSnow(cur.one?res.length:res.length,cur.one?1:items.length);$('#dots').innerHTML=cur.one?'':items.map((_,i)=>`<i class="${i<res.length?(res[i]?'ok':'again'):(i===ri?'cur':'')}"></i>`).join('')};
+const start=id=>{cur=L.ex2.find(e=>e.id===id);$('#gSnow').innerHTML=SNOWMAN;const p=cur.pool();items=cur.keep||cur.one?p:mix(p).slice(0,5);ri=0;res=[];$('#task').textContent=cur.t;view('game');play()};
+const play=()=>{let missed=false,fin=false;dots();
+ const fb=()=>`<div class="feedback" id="fb">${cur.h?`<p class="hint">${cur.h}</p>`:''}</div>`;
+ const R={stage:h=>{$('#stage').innerHTML=h+fb()},stage2:h=>{$('#fb').insertAdjacentHTML('beforebegin',h)},
+  on:(sel,fn)=>$$('#stage '+sel).forEach(b=>b.onclick=()=>{if(!fin)fn(b)}),
+  isDone:()=>fin,lock:()=>{fin=true},miss:b=>{missed=true;shake(b)},
+  win:()=>{fin=true;res.push(!missed);dots();
+   $('#fb').innerHTML=`<img src="${ELKE}" alt=""><div class="bubble">${missed?'Geschafft!':lob()}</div><button class="go" id="nx">${ri<items.length-1&&!cur.one?'Weiter':'Fertig'}</button>`;
+   $('#nx').onclick=()=>{if(!cur.one&&++ri<items.length)play();else finish()};
+   try{$('#fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}};
+ cur.round(items[ri],R)};
+const party=()=>{const p=$('#party');p.innerHTML=Array.from({length:30},()=>`<i style="left:${Math.random()*100}%;--dx:${(Math.random()-.5)*80}px;animation-delay:${Math.random()*.8}s">${im(pick(['Flocke','Stern']))}</i>`).join('');setTimeout(()=>p.innerHTML='',3500)};
+const finish=()=>{const fresh=!done[cur.id];done[cur.id]=1;save();
+ $('#praise').textContent=fresh?'Super! Du hast einen neuen Sticker!':'Toll gemacht! Den Sticker hast du schon.';
+ $('#newSt').innerHTML=cur.st;$('#newSt').style.animation='none';void $('#newSt').offsetWidth;$('#newSt').style.animation='';
+ const n=ALL.filter(e=>done[e.id]).length;$('#stInfo').textContent=`Im Album: ${n} von ${ALL.length} Stickern`;view('end');party()};
+$('#again').onclick=()=>start(cur.id);
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
+ if(h==='album')return showAlbum();
+ const m=h.match(/^s(\d)(?:\/(\w+))?$/);
+ if(m&&LEVELS[m[1]-1]){L=LEVELS[m[1]-1];if(m[2]&&L.ex2.find(e=>e.id===m[2]))start(m[2]);else showLevel()}else drawHome()};
+addEventListener('hashchange',route);route();
+
+/* Schneefall im Hintergrund */
+$('#snow').innerHTML=Array.from({length:22},()=>`<i style="left:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*18}s;--dx:${(Math.random()-.5)*60}px">❄</i>`).join('');
+}
+</script>
+</body>
+</html>
